@@ -91,8 +91,8 @@ header{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:ce
 header .marca{min-width:0;line-height:1.25}
 header .menu-toggle{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 18px;border:1px solid #e8d1b4;border-radius:16px;background:#f8e4d0;color:#704a4a;font:800 1rem Nunito,sans-serif;white-space:nowrap}
 header .menu-glyph{font-size:1.25rem;line-height:1}
-#menu-clube{display:none;grid-column:1/-1;width:100%;margin:6px 0 0;padding:18px;background:#fffefa;border:1px solid #e8d8c3;border-radius:22px;box-shadow:0 12px 32px #4932461a;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-header.menu-open #menu-clube{display:grid}
+#menu-clube{display:none !important;grid-column:1/-1;width:100%;margin:6px 0 0;padding:18px;background:#fffefa;border:1px solid #e8d8c3;border-radius:22px;box-shadow:0 12px 32px #4932461a;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+header.menu-open #menu-clube{display:grid !important}
 #menu-clube .nav-intro{grid-column:1/-1;padding:2px 4px 10px;color:#947b83;font-size:.9rem;font-weight:800;border-bottom:1px dashed #e7d8c5}
 #menu-clube>button,#menu-clube>details>summary{width:100%;min-height:48px;display:flex;align-items:center;justify-content:flex-start;text-align:left;padding:11px 13px;border:1px solid #e9dcc9;border-radius:14px;background:#fff5e8;color:#664b52;font-size:.96rem;font-weight:800}
 #menu-clube>button:first-of-type{background:#eee5fa;border-color:#d9c9ed}
@@ -308,4 +308,4 @@ e.style.cssText=`left:${Math.random()*90}%;top:${10+Math.random()*85}%;--t:${(m?
 
 <script src="novas-funcoes.js"></script>
 
-</body></html></script></body></html>
+</body></html>

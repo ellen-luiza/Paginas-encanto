@@ -69,7 +69,10 @@ function menu(){const ap=eu?.status==='aprovado';
 async function rota(){const[h,id]=location.hash.slice(1).split('/');
  if(h==='sair'){await db.auth.signOut();eu=null;location.hash='';return}
  await carregar();menu();
- if(!eu&&h!=='entrar'&&h!=='inscrever')return location.replace('index.html');
+ if(!eu&&h!=='entrar'&&h!=='inscrever'){
+ location.hash='entrar';
+ return;
+}
  if(eu&&(h==='entrar'||h==='inscrever'))return location.hash='';
  if(eu&&!eu.foto)return semFoto();
  if(h==='entrar')return entrar(); if(h==='inscrever')return inscrever();

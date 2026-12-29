@@ -1,5 +1,5 @@
 const staff=()=>eu.papel!=='integrante';
-const POSES={integrantes:'deitada',amizade:'feliz',p:'estrela',votacoes:'pilha',leituras:'lendo',estante:'livro',feed:'feliz',eventos:'pilha','estrela',busca:'deitada',notas:'sono',admin:'pilha'};
+const POSES={integrantes:'deitada',amizade:'feliz',p:'estrela',votacoes:'pilha',leituras:'lendo',estante:'livro',feed:'feliz',eventos:'pilha',busca:'deitada',notas:'sono',admin:'pilha'};
 const pose=h=>`lexy-${POSES[h]||'estrela'}.jpg`;
 const g0=gestao;
 gestao=async()=>{await g0();

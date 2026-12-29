@@ -1,0 +1,48 @@
+let recuperando=false;
+document.head.insertAdjacentHTML('beforeend','<style>.voa{position:fixed;pointer-events:none;font-size:1.3rem;opacity:.6;animation:voa 14s ease-in-out infinite alternate}@keyframes voa{50%{transform:translate(30px,-60px) rotate(15deg)}}.rosto{display:block;margin:auto;width:170px;border-radius:24px;border:3px solid #e8d29a}@media(prefers-reduced-motion:reduce){.voa{animation:none}}</style>');
+['🦋 8% 20%','✨ 88% 45%','🦋 80% 82%'].forEach(s=>{const[e,l,t]=s.split(' '),i=document.createElement('span');i.className='voa';i.textContent=e;i.style.cssText=`left:${l};top:${t}`;i.setAttribute('aria-hidden','true');document.body.append(i)});
+
+async function depois(){const h=location.hash.slice(1).split('/')[0];
+ if(recuperando)return novaSenha();
+ if(eu?.status!=='aprovado')return;
+ await run(db.rpc('fechar_votacoes'));await run(db.rpc('conferir'));
+ const n=(await run(db.from('notificacoes').select('id').eq('lida',false))).length;
+ $('#sino')?.remove();$('nav').insertAdjacentHTML('beforeend',`<button id="sino" class="l" aria-label="Notificações" onclick="location.hash='notas'">🔔 ${n||''}</button>`);
+ if(!eu.boasvindas&&!h)return boasvindas();
+ if(h&&!app.querySelector('.rosto'))app.insertAdjacentHTML('afterbegin','<img class="rosto" src="'+pose(h)+'" alt="Lexy">');
+ if(h)return;
+ const hoje=new Date().toLocaleDateString('sv'),agora=new Date().toISOString();
+ const[l,v,p,d]=await Promise.all([run(db.from('leituras').select('*,livros(titulo,autor,capa)').lte('inicio',hoje).gte('fim',hoje)),run(db.from('votacoes').select().gt('fim',agora).order('fim')),run(db.from('posts').select('texto').order('criado',{ascending:false}).limit(3)),run(db.from('avisos').select().eq('destaque',true))]);
+ app.insertAdjacentHTML('beforeend',d.map(a=>`<div class="c" style="border-color:#6d35a0"><h3>⭐ ${x(a.titulo)}</h3>${x(a.texto)}</div>`).join('')
+ +l.map(r=>`<div class="c">${capa(r.livros.capa)}<h3>Lendo agora</h3><a href="#leituras/${r.id}">${x(r.livros.titulo)}</a>, ${x(r.livros.autor)}</div>`).join('')
+ +v.map(o=>`<div class="c"><a href="#votacoes">🗳️ ${x(o.titulo)}</a></div>`).join('')
+ +(p.length?'<h2>Novidades</h2>'+p.map(o=>`<div class="c"><a href="#feed">${x(o.texto.slice(0,100))}</a></div>`).join(''):''))}
+
+function boasvindas(){app.innerHTML=`<div class="c" style="text-align:center"><img class="hero" src="lexy-feliz.jpg" alt="Lexy"><h1>Bem-vindo(a), ${x(eu.nome)}! 💜</h1><p>A Lexy abriu as portas deste universo para você. Deixe um recado, escolha sua próxima leitura e procure os mimos escondidos.</p><button id="vamos">Começar</button></div>`;
+ $('#vamos').onclick=async()=>{await run(db.from('perfis').update({boasvindas:true}).eq('id',eu.id));eu.boasvindas=true;location.hash='p/'+eu.id}}
+
+async function sininho(){const l=await run(db.from('notificacoes').select().order('criado',{ascending:false}).limit(50));
+ app.innerHTML='<h2>Notificações 🔔</h2>'+(l.map(n=>`<div class="c">${n.lida?'':'● '}<a href="#${x(n.link)}">${x(n.texto)}</a><br><small>${new Date(n.criado).toLocaleString('pt-BR')}</small></div>`).join('')||'<p>Nada por aqui ainda.</p>');
+ await run(db.from('notificacoes').update({lida:true}).eq('lida',false))}
+
+function busca(){app.innerHTML=`<h2>Pesquisar 🔎</h2><form id="bs">${campo('q','O que você procura?')}${sel('f','Filtro',['Tudo','Livros e autores','Integrantes','Publicações','Eventos'].map(t=>[t,t]))}<button>Pesquisar</button></form><div id="rs"></div>`;
+ form('bs',async({q,f})=>{const t='%'+q.replace(/[%,()]/g,'')+'%',ou=(a,b)=>`${a}.ilike."${t}",${b}.ilike."${t}"`;
+  const fontes=[['Livros e autores',db.from('livros').select().or(ou('titulo','autor')),o=>['votacoes',o.titulo+', '+o.autor]],['Livros e autores',db.from('estante').select().or(ou('titulo','autor')),o=>['estante/'+o.usuario,o.titulo+', '+o.autor]],['Integrantes',db.from('perfis').select().eq('status','aprovado').or(ou('nome','usuario')),o=>['p/'+o.id,o.nome]],['Publicações',db.from('posts').select().ilike('texto',t),o=>['feed',o.texto.slice(0,80)]],['Eventos',db.from('eventos').select().ilike('titulo',t),o=>['eventos',o.titulo]]].filter(z=>f==='Tudo'||z[0]===f);
+  let out='';for(const[nome,c,m]of fontes)for(const o of await run(c)){const[h,r]=m(o);out+=`<div class="c"><small>${nome}</small><br><a href="#${h}">${x(r)}</a></div>`}
+  $('#rs').innerHTML=out||'<p>Nada encontrado.</p>'})}
+
+async function gestao(){const[ps,av,...tot]=await Promise.all([run(db.from('perfis').select().order('nome')),run(db.from('avisos').select().order('criado',{ascending:false}).limit(10)),...['posts','recados','livros','eventos'].map(async t=>(await db.from(t).select('*',{count:'exact',head:true})).count)]);
+ const dono=eu.papel==='principal',m=ps.filter(p=>p.papel!=='principal');
+ app.insertAdjacentHTML('beforeend',`<div class="c"><h3>Estatísticas</h3>${ps.filter(p=>p.status==='aprovado').length} integrantes · ${ps.filter(p=>p.status==='pendente').length} pendentes · ${tot[0]} publicações · ${tot[1]} recados · ${tot[2]} livros · ${tot[3]} eventos</div>`
+ +gaveta('Destacar comunicados',av.map(a=>`<p>${x(a.titulo)} <button class="l" data-d="${a.id}">${a.destaque?'Remover destaque':'Destacar'}</button></p>`).join(''))
+ +gaveta('Gerenciar integrantes',m.map(p=>`<div class="c">${img(p)}<b>${x(p.nome)}</b> (${p.papel})${dono?sel('papel-'+p.id,'Papel',['integrante','moderador','admin'].map(t=>[t,t]),p.papel):''}${p.papel==='integrante'?`<br><button class="l" data-ed="${p.id}">Editar</button> <button class="l" data-rm="${p.id}">Remover</button>`:''}</div>`).join('')));
+ const fim=async q=>{await run(q);location.hash='admin';rota().then(depois)};
+ app.querySelectorAll('select[name^="papel-"]').forEach(s=>s.onchange=()=>fim(db.rpc('definir_papel',{quem:s.name.slice(6),novo:s.value})));
+ acoes({d:id=>fim(db.from('avisos').update({destaque:!av.find(a=>a.id==id).destaque}).eq('id',id)),
+  rm:(id,b)=>{if(b.textContent!=='Confirmar remoção')return b.textContent='Confirmar remoção';return fim(db.rpc('remover',{quem:id}))},
+  ed:(id,b)=>{const p=m.find(p=>p.id===id);b.insertAdjacentHTML('beforebegin',`<form id="em">${campo('n','Nome',p.nome)}${campo('b','Biografia',p.bio,'text','')}<button>Salvar</button></form>`);form('em',d=>fim(db.rpc('editar_membro',{quem:id,...d})))}})}
+
+async function esqueci(){const e=$('[name=email]').value;if(!e)return aviso('Escreva seu e-mail no campo acima.');
+ await run(db.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname}));aviso('Enviamos um link para o seu e-mail.')}
+function novaSenha(){app.innerHTML='<h2>Nova senha</h2><form id="ns"><input name="password" type="password" minlength="8" aria-label="Nova senha" required><button>Salvar senha</button></form>';
+ form('ns',async d=>{await run(db.auth.updateUser(d));recuperando=false;aviso('Senha alterada 💜');location.hash=''})}

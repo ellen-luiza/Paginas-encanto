@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Páginas & Encantos</title>
+<link rel="apple-touch-icon" href="icone-180.png">
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--fundo:#fffaf0;--card:#fff;--texto:#43304f;--rosa:#f8c8dc;--lilas:#d9c8f5;--manteiga:#fff0b3;--verde:#cfe5c8;--botao:#6d4c9b;--sobre:#fff;--brilho:#d9a521}
@@ -92,7 +93,7 @@ dialog button{margin-top:.8rem;width:100%}
 </dialog>
 <dialog id="participar">
   <h3>Quero participar</h3>
-  <p>As inscrições ainda não abriram. A idade mínima é 17 anos.</p>
+  <p>A idade mínima é 17 anos. Como você quer participar?</p>
   <button data-aviso="integrante">Quero ser integrante</button>
   <button data-aviso="autora">Sou autora</button>
   <p id="aviso" role="status"></p>
@@ -101,10 +102,12 @@ dialog button{margin-top:.8rem;width:100%}
 
 <script>
 document.querySelectorAll('[data-abre]').forEach(b=>b.onclick=()=>{
+  if(b.dataset.abre==='entrar')return location.href='app.html#entrar';
   document.getElementById('aviso').textContent='';
   document.getElementById(b.dataset.abre).showModal();
 });
 document.querySelectorAll('[data-aviso]').forEach(b=>b.onclick=()=>{
+  if(b.dataset.aviso==='integrante')return location.href='app.html#inscrever';
   document.getElementById('aviso').textContent='O formulário de '+b.dataset.aviso+' abre em breve.';
 });
 const magia=document.getElementById('magia');

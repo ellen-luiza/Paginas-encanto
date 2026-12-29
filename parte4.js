@@ -13,5 +13,5 @@ gestao=async()=>{await g0();
  acoes({ap:(v,b)=>{if(b.textContent!=='Confirmar')return b.textContent='Confirmar';const[t,id]=v.split('-');return fim(db.from(t).delete().eq('id',id))}});
  if(eu.papel!=='principal')return;
  const ad=await run(db.from('perfis').select().eq('papel','admin'));
- app.insertAdjacentHTML('beforeend',gaveta('Permissões dos administradores',ad.map(a=>`<form id="pm${a.id}" class="c"><b>${x(a.nome)}</b>${['votacoes','leituras','eventos','avisos','mimos','membros'].map(k=>`<label style="display:block"><input type="checkbox" style="width:auto" name="${k}" ${a.perms.includes(k)?'checked':''}> ${k}</label>`).join('')}<button>Salvar permissões</button></form>`).join('')||'Nenhum administrador ainda.'));
+ app.insertAdjacentHTML('beforeend',gaveta('Permissões dos administradores',ad.map(a=>`<form id="pm${a.id}" class="c"><b>${x(a.nome)}</b>${['votacoes','leituras','eventos','avisos','membros'].map(k=>`<label style="display:block"><input type="checkbox" style="width:auto" name="${k}" ${a.perms.includes(k)?'checked':''}> ${k}</label>`).join('')}<button>Salvar permissões</button></form>`).join('')||'Nenhum administrador ainda.'));
  ad.forEach(a=>form('pm'+a.id,v=>fim(db.rpc('definir_perms',{quem:a.id,p:Object.keys(v)}))))};

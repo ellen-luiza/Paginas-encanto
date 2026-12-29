@@ -27,7 +27,7 @@ async function eventos(){const[l,m]=await Promise.all([run(db.from('eventos').se
 async function selos(id){const l=await run(db.from('ganhas').select('conquistas(*)').eq('usuario',id));
  $('#cq').innerHTML='<h3>Conquistas</h3>'+(l.map(g=>`<p>${x(g.conquistas.icone)} <b>${x(g.conquistas.nome)}</b> ${x(g.conquistas.descricao)}</p>`).join('')||'<p>Nenhuma ainda.</p>')}
 
-
+async function procurar(){}
  let html='<h2>Mimos Secretos da Lexy 🎁</h2>'+(meus.map(m=>`<div class="c">${x(m.icone)} ${x(m.mensagem)}${m.imagem?`<img src="${x(m.imagem)}" alt="Presente" style="width:100%">`:''}${m.certificado?`<br><button class="l" onclick="certificado('${x(m.quando)}')">Ver certificado</button>`:''}<br><small>${new Date(m.quando).toLocaleString('pt-BR')}</small></div>`).join('')||'<p>Explore o site para encontrar o primeiro.</p>');
  if(!adm()){app.innerHTML=html;return}
  const[ps,cq,l]=await Promise.all([run(db.from('perfis').select().eq('status','aprovado')),run(db.from('conquistas').select()),run(db.from('mimos').select('*,achados(quando,perfis(usuario))'))]);

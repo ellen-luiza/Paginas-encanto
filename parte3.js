@@ -1,4 +1,22 @@
 let recuperando=false;
+async function ativarPush(){
+ try{
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){aviso('Este navegador não oferece notificações push. No iPhone, adicione o clube à Tela de Início e abra pelo ícone.');return}
+  if(!eu?.id){aviso('Entre na sua conta para ativar os avisos.');return}
+  const permission=await Notification.requestPermission();
+  if(permission!=='granted'){aviso('As notificações não foram autorizadas nas configurações do celular.');return}
+  const reg=await navigator.serviceWorker.register('/Paginas-encanto/sw.js',{scope:'/Paginas-encanto/'});
+  const key='BMB48M7MCTWJ_-mXoQB72ZnQAmuiDhVKP5pjbb5xr_qX3ObcYp7EcoArQLEQmjx_ILZbZnnegz26Uw_iL680Nns';
+  const bytes=Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  let sub=await reg.pushManager.getSubscription();
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes});
+  const result=await db.from('push_subscriptions').upsert({usuario:eu.id,endpoint:sub.endpoint,subscription:sub.toJSON()},{onConflict:'endpoint'});
+  if(result.error)throw result.error;
+  aviso('Prontinho! Você receberá os avisos do clube neste aparelho. 💜');
+  $('#push-ativar').textContent='🔔 Avisos ativados';
+ }catch(e){console.error(e);aviso('Não foi possível ativar: '+(e.message||'verifique as permissões do navegador.'))}
+}
+
 document.head.insertAdjacentHTML('beforeend','<style>.voa{position:fixed;pointer-events:none;font-size:1.3rem;opacity:.6;animation:voa 14s ease-in-out infinite alternate}@keyframes voa{50%{transform:translate(30px,-60px) rotate(15deg)}}.rosto{display:block;margin:auto;width:170px;border-radius:24px;border:3px solid #e8d29a}@media(prefers-reduced-motion:reduce){.voa{animation:none}}</style>');
 ['🦋 8% 20%','✨ 88% 45%','🦋 80% 82%'].forEach(s=>{const[e,l,t]=s.split(' '),i=document.createElement('span');i.className='voa';i.textContent=e;i.style.cssText=`left:${l};top:${t}`;i.setAttribute('aria-hidden','true');document.body.append(i)});
 
@@ -8,6 +26,7 @@ async function depois(){const h=location.hash.slice(1).split('/')[0];
  await run(db.rpc('fechar_votacoes'));await run(db.rpc('conferir'));
  const n=(await run(db.from('notificacoes').select('id').eq('lida',false))).length;
  $('#sino')?.remove();$('nav').insertAdjacentHTML('beforeend',`<button id="sino" class="l" aria-label="Notificações" onclick="location.hash='notas'">🔔 ${n||''}</button>`);
+ $('#push-ativar')?.remove();$('nav').insertAdjacentHTML('beforeend','<button id="push-ativar" class="l" type="button">🔔 Ativar avisos</button>');$('#push-ativar').onclick=ativarPush;
  if(!eu.boasvindas&&!h)return boasvindas();
  if(h&&!app.querySelector('.rosto'))app.insertAdjacentHTML('afterbegin','<img class="rosto" src="'+pose(h)+'" alt="Lexy">');
  if(h)return;

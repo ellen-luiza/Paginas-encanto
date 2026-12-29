@@ -265,8 +265,8 @@ const aviso=t=>{$('#m').textContent=t;setTimeout(()=>$('#m').textContent='',5000
 const run=async q=>{const{data,error}=await q;if(error){aviso('Não deu certo: '+error.message);throw error}return data};
 const adm=()=>eu&&eu.status==='aprovado'&&eu.papel!=='integrante';
 const campo=(n,l,v='',t='text',req='required')=>`<label>${l}<input name="${n}" type="${t}" value="${x(v)}" ${req}></label>`;
-function form(id,fn){const f=$('#'+id);f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;
- try{await fn(Object.fromEntries(new FormData(f)))}finally{b.disabled=false}}}
+function form(id,fn){const f=$('#'+id);if(!f){console.error('Formulário não encontrado:',id);return}f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');if(b)b.disabled=true;
+ try{await fn(Object.fromEntries(new FormData(f)))}catch(error){console.error('Erro no formulário '+id,error);aviso('Não foi possível concluir. '+(error?.message||'Confira os campos e tente novamente.'))}finally{if(b)b.disabled=false}}}
 async function enviar(file){if(file.size>5e6){aviso('A foto precisa ter até 5 MB.');throw 0}
  const nome=eu.id+'/'+Date.now();await run(db.storage.from('fotos').upload(nome,file,{contentType:file.type}));
  const url=db.storage.from('fotos').getPublicUrl(nome).data.publicUrl;

@@ -14,10 +14,26 @@ window.PaginasExtras = (() => {
   }
   function voltar(){ location.hash=''; }
   async function conquistas(){
-    const [all,mine]=await Promise.all([
+    const [all,mine0]=await Promise.all([
       ctx.run(ctx.db.from('conquistas').select('*').order('id')),
       ctx.run(ctx.db.from('ganhas').select('*,conquistas(*)').eq('usuario',ctx.eu.id).order('criado',{ascending:false}))
     ]);
+    const mine=mine0.slice();
+    for(const medal of all){
+      if(mine.some(m=>m.conquista===medal.id)||medal.criterio_tipo==='manual')continue;
+      let total=0;
+      if(medal.criterio_tipo==='leituras'){
+        const r=await ctx.run(ctx.db.from('progresso').select('leitura').eq('usuario',ctx.eu.id).eq('pct',100));
+        total=new Set(r.map(v=>v.leitura)).size;
+      }else if(medal.criterio_tipo==='eventos'){
+        const r=await ctx.run(ctx.db.from('inscricoes').select('evento').eq('usuario',ctx.eu.id).eq('feito',true));
+        total=r.length;
+      }
+      if(total>=Math.max(1,Number(medal.criterio_valor||1))){
+        await ctx.run(ctx.db.from('ganhas').upsert({conquista:medal.id,usuario:ctx.eu.id},{onConflict:'conquista,usuario'}));
+        mine.push({conquista:medal.id,conquistas:medal});
+      }
+    }
     root.innerHTML='<h2>🏆 Coleção de Conquistas</h2><p>Suas medalhas e lembranças da jornada literária.</p>'+
       card('<h3>Minhas medalhas ('+mine.length+')</h3>'+(mine.map(m=>'<p>'+esc(m.conquistas.icone)+' <b>'+esc(m.conquistas.nome)+'</b> — '+esc(m.conquistas.descricao)+'</p>').join('')||'Ainda não há medalhas conquistadas. Continue participando!'))+
       card('<h3>Galeria do clube</h3>'+(all.map(a=>'<p>'+esc(a.icone)+' <b>'+esc(a.nome)+'</b> — '+esc(a.descricao)+(a.rara?' ✨ Rara':'')+'</p>').join('')||'A administração ainda não cadastrou medalhas.'));

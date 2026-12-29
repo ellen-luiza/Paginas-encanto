@@ -27,7 +27,7 @@ async function eventos(){const[l,m]=await Promise.all([run(db.from('eventos').se
 async function selos(id){const l=await run(db.from('ganhas').select('conquistas(*)').eq('usuario',id));
  $('#cq').innerHTML='<h3>Conquistas</h3>'+(l.map(g=>`<p>${x(g.conquistas.icone)} <b>${x(g.conquistas.nome)}</b> ${x(g.conquistas.descricao)}</p>`).join('')||'<p>Nenhuma ainda.</p>')}
 
-async function mimos(){const meus=await run(db.rpc('meus_mimos'));
+
  let html='<h2>Mimos Secretos da Lexy 🎁</h2>'+(meus.map(m=>`<div class="c">${x(m.icone)} ${x(m.mensagem)}${m.imagem?`<img src="${x(m.imagem)}" alt="Presente" style="width:100%">`:''}${m.certificado?`<br><button class="l" onclick="certificado('${x(m.quando)}')">Ver certificado</button>`:''}<br><small>${new Date(m.quando).toLocaleString('pt-BR')}</small></div>`).join('')||'<p>Explore o site para encontrar o primeiro.</p>');
  if(!adm()){app.innerHTML=html;return}
  const[ps,cq,l]=await Promise.all([run(db.from('perfis').select().eq('status','aprovado')),run(db.from('conquistas').select()),run(db.from('mimos').select('*,achados(quando,perfis(usuario))'))]);
@@ -41,7 +41,7 @@ async function mimos(){const meus=await run(db.rpc('meus_mimos'));
  form('nm',async({arq,...d})=>{d.imagem=await subir(arq);d.certificado=!!d.certificado;for(const k of['para','vagas','conquista'])d[k]=d[k]||null;return salvar(db.from('mimos').insert(d))});
  acoes({pausa:id=>salvar(db.from('mimos').update({ativo:!l.find(m=>m.id===id).ativo}).eq('id',id)),del:id=>salvar(db.from('mimos').delete().eq('id',id))})}
 
-async function procurar(){document.querySelectorAll('.mimo').forEach(e=>e.remove());if(eu?.status!=='aprovado')return;
+
  const l=await run(db.rpc('mimos_aqui',{p:location.hash.slice(1).split('/')[0]||'inicio'}));
  l.forEach(m=>{const b=document.createElement('button');b.className='mimo l';b.textContent=m.icone;b.setAttribute('aria-label','Mimo secreto');
   b.style.cssText=`position:fixed;right:12px;bottom:${20+Math.random()*50}%;z-index:3`;

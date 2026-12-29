@@ -6,7 +6,7 @@ async function ativarPush(){
   const permission=await Notification.requestPermission();
   if(permission!=='granted'){aviso('As notificações não foram autorizadas nas configurações do celular.');return}
   const reg=await navigator.serviceWorker.register('/Paginas-encanto/sw.js',{scope:'/Paginas-encanto/'});
-  const key='BMB48M7MCTWJ_-mXoQB72ZnQAmuiDhVKP5pjbb5xr_qX3ObcYp7EcoArQLEQmjx_ILZbZnnegz26Uw_iL680Nns';
+  const key='BG6grXI33xDQMoYc-Arejlpf90DmYT-RfvBu_SuNDq_ebIw3BwAlUr6WsPaz0Tgf8KIkMYfmmdVL9jD3_M1TH5w';
   const bytes=Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
   let sub=await reg.pushManager.getSubscription();
   if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes});
@@ -65,3 +65,10 @@ async function esqueci(){const e=$('[name=email]').value;if(!e)return aviso('Esc
  await run(db.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname}));aviso('Enviamos um link para o seu e-mail.')}
 function novaSenha(){app.innerHTML='<h2>Nova senha</h2><form id="ns"><input name="password" type="password" minlength="8" aria-label="Nova senha" required><button>Salvar senha</button></form>';
  form('ns',async d=>{await run(db.auth.updateUser(d));recuperando=false;aviso('Senha alterada 💜');location.hash=''})}
+
+
+async function painelPush(){
+ if(!adm()){app.innerHTML='<p>Acesso restrito à administração.</p>';return}
+ app.innerHTML='<h2>🔔 Enviar notificações</h2><p>Envie um aviso para todos os aparelhos que ativaram as notificações do Páginas &amp; Encantos.</p><form id="push-form" class="c">'+campo('titulo','Título da notificação','🐉 A Lexy deixou um rastro!')+area('mensagem','Mensagem','Tem um novo tesouro escondido no clube. Venha descobrir!')+'<button type="submit">Enviar notificação agora</button></form><div class="c"><b>Como funciona</b><p>As integrantes precisam entrar no clube e tocar em “Ativar avisos”. O envio só alcança aparelhos que autorizaram as notificações.</p></div>';
+ form('push-form',async d=>{const b=$('#push-form button');b.disabled=true;b.textContent='Enviando…';try{const r=await db.functions.invoke('send-push-notification',{body:{title:d.titulo,message:d.mensagem,url:'/Paginas-encanto/app.html#mimos'}});if(r.error)throw r.error;if(r.data?.error)throw new Error(r.data.error);aviso('Enviado para '+r.data.sent+' aparelho(s). Falhas: '+r.data.failed+'.');}finally{b.disabled=false;b.textContent='Enviar notificação agora'}});
+}

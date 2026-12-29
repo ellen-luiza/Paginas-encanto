@@ -3,90 +3,320 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f8f0ff">
 <title>Acesso | Páginas & Encantos</title>
+
 <style>
-:root{--purple:#9574bd;--deep:#70518f;--ink:#665477}
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;padding:25px 15px;
- display:flex;align-items:center;justify-content:center;
- font-family:Georgia,serif;color:var(--ink);
- background:
- radial-gradient(ellipse at 10% 15%,#f0e1ff,transparent 35%),
- radial-gradient(ellipse at 90% 80%,#fce5ef,transparent 35%),
- linear-gradient(145deg,#fffaf8,#f8f1ff 55%,#fff8f0);
+:root{
+  --purple:#9574bd;
+  --deep:#70518f;
+  --lilac:#dfc9f3;
+  --pink:#f6dce9;
+  --cream:#fffaf5;
+  --gold:#e7c879;
+  --ink:#665477;
 }
-.magia{position:fixed;inset:0;overflow:hidden;pointer-events:none}
-.brilho{position:absolute;top:-20px;color:#c5a0e2;animation:cair linear infinite;opacity:0}
-@keyframes cair{10%,85%{opacity:.8}100%{transform:translateY(110vh) rotate(300deg);opacity:0}}
-.conteudo{width:100%;max-width:460px;position:relative;z-index:1}
-.voltar{display:inline-block;margin-bottom:18px;color:var(--deep);text-decoration:none;font:13px Arial,sans-serif}
-.caixa{background:#fffaf5ef;border:1px solid #eadcf1;border-radius:30px;padding:30px 25px;box-shadow:0 18px 55px #a889bd25;backdrop-filter:blur(12px)}
-.logo{text-align:center;margin-bottom:20px}
-.logo img{width:105px;height:105px;object-fit:contain;object-position:center;border-radius:50%;clip-path:circle(50%)}
-.logo h1{font-size:27px;font-weight:normal;color:var(--deep);margin:8px 0}
-.logo p{font:13px Arial,sans-serif;color:#8b7a96;margin:0}
-.troca{display:flex;gap:8px;margin:25px 0}
-.troca button{flex:1;padding:12px 8px;border:1px solid #e4d3ed;background:#fff;border-radius:20px;color:var(--deep);font:13px Arial,sans-serif;cursor:pointer}
-.troca button.ativo{background:linear-gradient(135deg,#a98bcf,#8463aa);color:white;border-color:transparent}
-label{display:block;margin:15px 0 7px;font:12px Arial,sans-serif;color:var(--deep)}
-input,select{width:100%;padding:14px;border:1px solid #e3d4eb;border-radius:13px;background:white;outline:none;color:var(--ink);font:14px Arial,sans-serif}
-input:focus,select:focus{border-color:#a98bcf;box-shadow:0 0 0 3px #dfc9f355}
-.acao{width:100%;padding:15px;margin-top:23px;border:0;border-radius:25px;background:linear-gradient(135deg,#a98bcf,#8463aa);color:white;font:14px Arial,sans-serif;cursor:pointer;box-shadow:0 5px 15px #9b79b030}
-.acao:disabled{opacity:.6;cursor:wait}
-.aviso{display:none;margin-top:18px;padding:15px;border-radius:15px;background:#f5ecfa;border:1px solid #e5d4ee;color:#70518f;font:13px/1.6 Arial,sans-serif;text-align:center}
-.aviso.erro{background:#fff0f1;border-color:#f0d0d6;color:#925568}
-.pe{text-align:center;margin-top:20px;color:#a18cae;font:12px Arial,sans-serif}
-.escondido{display:none!important}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  padding:28px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:Georgia,serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 15% 15%,#fff 0 2px,transparent 3px),
+    radial-gradient(circle at 85% 75%,#fff 0 2px,transparent 3px),
+    linear-gradient(145deg,#fffaf5,#f6eaff 50%,#fceaf2);
+  overflow-x:hidden;
+}
+
+.fundo{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.brilho{
+  position:absolute;
+  color:#c5a4df;
+  opacity:.65;
+  animation:cair 9s linear infinite;
+}
+
+@keyframes cair{
+  from{transform:translateY(-30px) rotate(0deg);opacity:0}
+  20%{opacity:.7}
+  to{transform:translateY(110vh) rotate(300deg);opacity:0}
+}
+
+.painel{
+  width:100%;
+  max-width:440px;
+  position:relative;
+  z-index:1;
+  padding:30px 25px;
+  border:1px solid #eadcf3;
+  border-radius:28px;
+  background:#fffdfbf0;
+  box-shadow:0 15px 45px #9475ad25;
+  text-align:center;
+}
+
+.marca{
+  font-size:27px;
+  color:var(--deep);
+  margin:0 0 8px;
+}
+
+.subtitulo{
+  font-size:14px;
+  line-height:1.6;
+  margin:0 0 23px;
+  color:#927fa2;
+}
+
+.orbita{
+  width:125px;
+  height:125px;
+  margin:0 auto 15px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(145deg,#f2e3ff,#fff0f5);
+  border:2px solid #e7d3f3;
+  overflow:hidden;
+}
+
+.orbita img{
+  width:85%;
+  height:85%;
+  object-fit:contain;
+  object-position:center;
+  border-radius:50%;
+  clip-path:circle(50%);
+  filter:drop-shadow(0 12px 15px #9372aa40);
+}
+
+.troca{
+  display:flex;
+  gap:8px;
+  padding:5px;
+  border-radius:30px;
+  background:#f5edf9;
+  margin-bottom:23px;
+}
+
+.troca label{
+  flex:1;
+  padding:12px 8px;
+  border-radius:25px;
+  cursor:pointer;
+  font-family:Arial,sans-serif;
+  font-size:14px;
+  font-weight:bold;
+  color:#917ca3;
+  transition:.2s;
+}
+
+input[name="modo"]{
+  position:absolute;
+  opacity:0;
+  pointer-events:none;
+}
+
+#modoEntrar:checked ~ .troca label[for="modoEntrar"],
+#modoCadastro:checked ~ .troca label[for="modoCadastro"]{
+  background:var(--purple);
+  color:white;
+  box-shadow:0 4px 12px #9574bd40;
+}
+
+.campo{
+  text-align:left;
+  margin-bottom:15px;
+}
+
+.campo label{
+  display:block;
+  font-size:13px;
+  margin:0 0 7px 3px;
+  color:var(--deep);
+}
+
+.campo input,
+.campo select{
+  width:100%;
+  padding:14px;
+  border:1px solid #e5d8ed;
+  border-radius:13px;
+  background:#fff;
+  color:var(--ink);
+  font-size:15px;
+  outline:none;
+}
+
+.campo input:focus,
+.campo select:focus{
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px #9574bd18;
+}
+
+.campos-cadastro{display:none}
+
+#modoCadastro:checked ~ .formulario .campos-cadastro{
+  display:block;
+}
+
+#modoCadastro:checked ~ .formulario .somente-login{
+  display:none;
+}
+
+#modoEntrar:checked ~ .formulario .somente-login{
+  display:block;
+}
+
+.botao{
+  width:100%;
+  border:0;
+  border-radius:25px;
+  padding:15px;
+  background:linear-gradient(110deg,var(--purple),#b18bd0);
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 6px 15px #9574bd35;
+  margin-top:8px;
+}
+
+.botao:disabled{opacity:.6}
+
+.aviso{
+  display:none;
+  margin-top:16px;
+  padding:12px;
+  border-radius:12px;
+  background:#f6effb;
+  font-family:Arial,sans-serif;
+  font-size:13px;
+  line-height:1.5;
+}
+
+.voltar{
+  display:inline-block;
+  margin-top:22px;
+  color:#987eaa;
+  font-size:13px;
+  text-decoration:none;
+}
+
+.voltar:hover{color:var(--deep)}
+
+.rodape{
+  font-size:11px;
+  color:#b09cbd;
+  margin-top:18px;
+}
+
+@media(max-width:400px){
+  .painel{padding:25px 19px}
+  .marca{font-size:24px}
+}
 </style>
 </head>
+
 <body>
 
-<div class="magia" id="magia"></div>
+<div class="fundo" id="magia"></div>
 
-<div class="conteudo">
-<a class="voltar" href="novo-app.html">← Voltar ao início</a>
+<main class="painel">
 
-<div class="caixa">
-<div class="logo">
-<img src="lexy-capa.jpg" alt="Lexy">
-<h1>Páginas & Encantos</h1>
-<p>Seu próximo capítulo começa aqui. 🦋</p>
-</div>
+  <div class="orbita">
+    <img src="lexy-capa.jpg" alt="Lexy, mascote do Páginas & Encantos">
+  </div>
 
-<div class="troca">
-<button type="button" id="btnLogin" class="ativo">Entrar</button>
-<button type="button" id="btnCadastro">Fazer parte</button>
-</div>
+  <h1 class="marca">Páginas & Encantos</h1>
+  <p class="subtitulo">
+    Um mundo de histórias, amizades e encantos espera por você.
+  </p>
 
-<form id="formulario">
-<div id="camposCadastro" class="escondido">
-<label for="nome">Como podemos chamar você?</label>
-<input id="nome" type="text" placeholder="Seu nome" autocomplete="name">
+  <input type="radio" name="modo" id="modoEntrar" checked>
+  <input type="radio" name="modo" id="modoCadastro">
 
-<label for="papel">Quero participar como:</label>
-<select id="papel">
-<option value="participante">Participante do clube</option>
-<option value="autora">Autora</option>
-</select>
-</div>
+  <div class="troca">
+    <label for="modoEntrar">Entrar</label>
+    <label for="modoCadastro">Fazer parte</label>
+  </div>
 
-<label for="email">E-mail</label>
-<input id="email" type="email" placeholder="Seu e-mail" autocomplete="email" required>
+  <form class="formulario" id="formulario">
 
-<label for="senha">Senha</label>
-<input id="senha" type="password" placeholder="Sua senha" minlength="6" autocomplete="current-password" required>
+    <div class="campos-cadastro">
 
-<button class="acao" id="enviar" type="submit">Entrar no clube</button>
-</form>
+      <div class="campo">
+        <label for="nome">Nome completo</label>
+        <input id="nome" type="text" placeholder="Como podemos chamar você?" autocomplete="name">
+      </div>
 
-<div class="aviso" id="aviso" role="status"></div>
-</div>
+      <div class="campo">
+        <label for="papel">Quero participar como</label>
+        <select id="papel">
+          <option value="participante">Participante do clube</option>
+          <option value="autora">Autora</option>
+        </select>
+      </div>
 
-<div class="pe">✧ Feito com carinho, magia e muitas histórias. 💜</div>
-</div>
+      <div class="campo">
+        <label for="emailCadastro">E-mail</label>
+        <input id="emailCadastro" type="email" placeholder="Seu e-mail" autocomplete="email">
+      </div>
+
+      <div class="campo">
+        <label for="senhaCadastro">Crie sua senha</label>
+        <input id="senhaCadastro" type="password" placeholder="Mínimo de 6 caracteres" autocomplete="new-password">
+      </div>
+
+      <div class="campo">
+        <label for="confirmarSenha">Confirme sua senha</label>
+        <input id="confirmarSenha" type="password" placeholder="Digite a senha novamente" autocomplete="new-password">
+      </div>
+
+    </div>
+
+    <div class="somente-login">
+
+      <div class="campo">
+        <label for="emailLogin">E-mail</label>
+        <input id="emailLogin" type="email" placeholder="Seu e-mail" autocomplete="email">
+      </div>
+
+      <div class="campo">
+        <label for="senhaLogin">Senha</label>
+        <input id="senhaLogin" type="password" placeholder="Sua senha" autocomplete="current-password">
+      </div>
+
+    </div>
+
+    <button class="botao" id="enviar" type="submit">
+      Entrar no clube
+    </button>
+
+    <div class="aviso" id="aviso" role="status"></div>
+
+  </form>
+
+  <a class="voltar" href="novo-app.html">← Voltar para a página inicial</a>
+
+  <div class="rodape">Feito com carinho para quem ama livros ✨</div>
+
+</main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -96,124 +326,164 @@ input:focus,select:focus{border-color:#a98bcf;box-shadow:0 0 0 3px #dfc9f355}
 "use strict";
 
 const formulario=document.getElementById("formulario");
-const btnLogin=document.getElementById("btnLogin");
-const btnCadastro=document.getElementById("btnCadastro");
-const camposCadastro=document.getElementById("camposCadastro");
+const modoEntrar=document.getElementById("modoEntrar");
+const modoCadastro=document.getElementById("modoCadastro");
+const aviso=document.getElementById("aviso");
+const enviar=document.getElementById("enviar");
+
 const nome=document.getElementById("nome");
 const papel=document.getElementById("papel");
-const email=document.getElementById("email");
-const senha=document.getElementById("senha");
-const enviar=document.getElementById("enviar");
-const aviso=document.getElementById("aviso");
+const emailLogin=document.getElementById("emailLogin");
+const senhaLogin=document.getElementById("senhaLogin");
+const emailCadastro=document.getElementById("emailCadastro");
+const senhaCadastro=document.getElementById("senhaCadastro");
+const confirmarSenha=document.getElementById("confirmarSenha");
 
-let modo="login";
 let db=null;
 
-function mensagem(texto,erro=false){
- aviso.textContent=texto;
- aviso.classList.toggle("erro",erro);
- aviso.style.display="block";
+function mensagem(texto){
+  aviso.textContent=texto;
+  aviso.style.display="block";
 }
 
-function trocarModo(novoModo){
- modo=novoModo;
- aviso.style.display="none";
- btnLogin.classList.toggle("ativo",modo==="login");
- btnCadastro.classList.toggle("ativo",modo==="cadastro");
- camposCadastro.classList.toggle("escondido",modo==="login");
- nome.required=modo==="cadastro";
- enviar.textContent=modo==="login"?"Entrar no clube":"Enviar solicitação";
- senha.autocomplete=modo==="login"?"current-password":"new-password";
+function atualizarModo(){
+  const cadastro=modoCadastro.checked;
+
+  nome.required=cadastro;
+  emailCadastro.required=cadastro;
+  senhaCadastro.required=cadastro;
+  confirmarSenha.required=cadastro;
+
+  emailLogin.required=!cadastro;
+  senhaLogin.required=!cadastro;
+
+  enviar.textContent=cadastro
+    ?"Enviar solicitação"
+    :"Entrar no clube";
+
+  aviso.style.display="none";
 }
 
-btnLogin.addEventListener("click",()=>trocarModo("login"));
-btnCadastro.addEventListener("click",()=>trocarModo("cadastro"));
+modoEntrar.addEventListener("change",atualizarModo);
+modoCadastro.addEventListener("change",atualizarModo);
+atualizarModo();
 
 try{
- if(!window.supabase) throw new Error("A biblioteca de acesso não carregou.");
- if(typeof URL_SB==="undefined"||typeof CHAVE==="undefined") throw new Error("Não foi possível carregar config.js.");
- db=window.supabase.createClient(URL_SB,CHAVE);
-}catch(e){
- mensagem(e.message+" Verifique o arquivo config.js.",true);
+  if(!window.supabase || !window.URL_SB || !window.CHAVE){
+    throw new Error("Configuração do Supabase não encontrada.");
+  }
+
+  db=window.supabase.createClient(window.URL_SB,window.CHAVE);
+
+}catch(erro){
+  console.error(erro);
 }
 
 formulario.addEventListener("submit",async function(event){
- event.preventDefault();
- if(!db){
- mensagem("A conexão ainda não está disponível. Confira config.js.",true);
- return;
- }
- enviar.disabled=true;
- aviso.style.display="none";
+  event.preventDefault();
 
- try{
-  if(modo==="cadastro"){
-   if(!nome.value.trim()){
-    mensagem("Informe seu nome para continuar.",true);
+  if(!db){
+    mensagem("Não foi possível conectar ao clube. Verifique a configuração do Supabase.");
     return;
-   }
-   const {data,error}=await db.auth.signUp({
-    email:email.value.trim(),
-    password:senha.value,
-    options:{data:{nome:nome.value.trim(),papel:papel.value}}
-   });
-   if(error)throw error;
-   if(data.user){
-    mensagem("Sua solicitação foi recebida! 💜 Seu cadastro aguarda aprovação da administradora. Confira seu e-mail caso seja solicitada confirmação.");
-    formulario.reset();
-    trocarModo("login");
-   }
-  }else{
-   const {data,error}=await db.auth.signInWithPassword({
-    email:email.value.trim(),
-    password:senha.value
-   });
-   if(error)throw error;
-
-   const {data:perfil,error:erroPerfil}=await db
-    .from("perfis")
-    .select("papel,status")
-    .eq("id",data.user.id)
-    .single();
-
-   if(erroPerfil||!perfil){
-    await db.auth.signOut();
-    mensagem("Não encontramos seu perfil. Verifique a configuração do cadastro.",true);
-    return;
-   }
-
-   if(perfil.status!=="aprovado"){
-    await db.auth.signOut();
-    mensagem(perfil.status==="pendente"
-     ?"Sua solicitação ainda está aguardando aprovação. 💜"
-     :"Seu acesso não está aprovado. Entre em contato com a administradora.",
-     perfil.status!=="pendente");
-    return;
-   }
-
-   mensagem("Acesso autorizado! ✨ Abrindo seu espaço literário...");
-   setTimeout(()=>window.location.href="app.html",1200);
   }
- }catch(error){
-  mensagem(error.message||"Não foi possível concluir. Confira seus dados.",true);
- }finally{
-  enviar.disabled=false;
- }
+
+  enviar.disabled=true;
+
+  try{
+
+    if(modoCadastro.checked){
+
+      const nomeValor=nome.value.trim();
+      const email=emailCadastro.value.trim();
+      const senha=senhaCadastro.value;
+      const confirmacao=confirmarSenha.value;
+
+      if(!nomeValor){
+        throw new Error("Informe seu nome completo.");
+      }
+
+      if(senha.length<6){
+        throw new Error("A senha precisa ter pelo menos 6 caracteres.");
+      }
+
+      if(senha!==confirmacao){
+        throw new Error("As senhas não são iguais.");
+      }
+
+      const {data,error}=await db.auth.signUp({
+        email:email,
+        password:senha,
+        options:{
+          data:{
+            nome:nomeValor,
+            papel:papel.value
+          }
+        }
+      });
+
+      if(error) throw error;
+
+      if(data.session){
+        await db.auth.signOut();
+      }
+
+      mensagem("Sua solicitação foi enviada! Aguarde a aprovação da administração do Páginas & Encantos.");
+
+      formulario.reset();
+      modoEntrar.checked=true;
+      atualizarModo();
+
+    }else{
+
+      const email=emailLogin.value.trim();
+      const senha=senhaLogin.value;
+
+      const {data,error}=await db.auth.signInWithPassword({
+        email:email,
+        password:senha
+      });
+
+      if(error) throw error;
+
+      const {data:perfil,error:erroPerfil}=await db
+        .from("perfis")
+        .select("papel,status")
+        .eq("id",data.user.id)
+        .single();
+
+      if(erroPerfil) throw erroPerfil;
+
+      if(perfil.status!=="aprovado"){
+        await db.auth.signOut();
+        throw new Error("Sua inscrição ainda está aguardando aprovação da administração.");
+      }
+
+      window.location.href="app.html";
+    }
+
+  }catch(erro){
+    mensagem(erro.message || "Não foi possível concluir. Tente novamente.");
+  }finally{
+    enviar.disabled=false;
+  }
 });
 
 const magia=document.getElementById("magia");
-const simbolos=["✧","✦","⋆","·","✩"];
+const simbolos=["✧","✨","⋆","🦋"];
+
 for(let i=0;i<25;i++){
- const brilho=document.createElement("span");
- brilho.className="brilho";
- brilho.textContent=simbolos[Math.floor(Math.random()*simbolos.length)];
- brilho.style.left=Math.random()*100+"%";
- brilho.style.fontSize=(8+Math.random()*13)+"px";
- brilho.style.animationDuration=(8+Math.random()*14)+"s";
- brilho.style.animationDelay=(-Math.random()*20)+"s";
- magia.appendChild(brilho);
+  const brilho=document.createElement("span");
+  brilho.className="brilho";
+  brilho.textContent=simbolos[Math.floor(Math.random()*simbolos.length)];
+  brilho.style.left=Math.random()*100+"%";
+  brilho.style.animationDelay=Math.random()*9+"s";
+  brilho.style.animationDuration=(7+Math.random()*8)+"s";
+  brilho.style.fontSize=(12+Math.random()*12)+"px";
+  magia.appendChild(brilho);
 }
+
 })();
 </script>
+
 </body>
 </html>

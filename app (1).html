@@ -1,0 +1,219 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Páginas &amp; Encantos</title>
+<link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-192.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Encantos"><meta name="theme-color" content="#fffaf0">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--rosa:#fbdbe6;--lilas:#d5c2f3;--manteiga:#ffefa8;--creme:#fffaf0;--verde:#d8ecd3;--ameixa:#3f2a5c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:600 16px/1.6 Nunito,sans-serif;color:var(--ameixa);background:linear-gradient(180deg,var(--manteiga),var(--rosa) 45%,var(--lilas)) fixed}
+h1,h2,h3,header b{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.2;margin:.4em 0}h1{font-size:2.2rem}
+main{max-width:640px;margin:14px auto;padding:20px 18px 70px;background:var(--creme);border-radius:36px;width:calc(100% - 20px)}
+button,input,textarea,select{font:inherit;color:var(--ameixa);border:2px solid var(--lilas);border-radius:12px;padding:10px 14px;background:#fff}
+input,textarea{width:100%;margin:4px 0 10px}
+button{background:var(--ameixa);border-color:var(--ameixa);color:#fff;cursor:pointer;border-radius:99px}
+button.l{background:var(--manteiga);border-color:var(--manteiga);color:var(--ameixa)}
+a{color:#6a3fa8;cursor:pointer}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:var(--creme);border-bottom:3px solid var(--lilas)}
+header>img{width:46px;height:46px;border-radius:14px;object-fit:cover}
+header>div{flex:1;line-height:1.2}header b{display:block;margin:0}
+nav{width:100%;display:flex;flex-wrap:wrap;gap:6px}
+nav button,summary{padding:7px 12px;font-size:.9rem}
+summary{cursor:pointer;list-style:none;border-radius:99px;background:var(--rosa)}summary::-webkit-details-marker{display:none}
+nav details[open]>summary{background:var(--lilas)}
+.sub{position:absolute;top:100%;left:12px;right:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;background:var(--creme);border:3px solid var(--lilas);border-radius:22px}
+.hero{display:block;width:min(290px,100%);aspect-ratio:1;object-fit:cover;margin:4px auto 16px;border-radius:50%;border:8px solid var(--manteiga);box-shadow:0 0 0 6px var(--rosa),0 0 36px 10px var(--lilas)}
+.hero+h1{text-align:center}.hero+h1+p{text-align:center}
+.c{margin:14px 0;padding:14px 16px;background:#fff;border-radius:8px 22px 22px 8px;border-left:12px solid var(--lilas);box-shadow:0 2px 0 var(--lilas);overflow-wrap:anywhere}
+.c:nth-of-type(3n+2){border-left-color:#f4a9c4}.c:nth-of-type(3n){border-left-color:#f0d35c}
+.f{width:46px;height:46px;border-radius:16px;object-fit:cover;vertical-align:middle;margin-right:8px}.g{width:130px;height:130px}
+.r{margin-left:28px}progress{accent-color:#8a5cc9}
+#m{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:16px;right:16px;z-index:9;text-align:center;border-radius:18px}
+#m:not(:empty){background:var(--manteiga);padding:12px}
+.ola{display:flex;background:var(--lilas);border:0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}.tiles div{padding:14px;border-radius:22px;background:var(--verde)}.tiles div+div{background:var(--manteiga)}.tiles b{display:block;font:2rem 'Young Serif',serif}
+.luzes{display:none}
+.pop{position:fixed;inset:0;z-index:20;background:#3f2a5c99;display:grid;place-items:center;padding:20px}.pop>div{background:var(--creme);border-radius:28px;padding:18px;max-width:400px;text-align:center}.pop img{width:120px;height:120px;border-radius:50%;object-fit:cover}
+body .rosto{width:150px;height:150px;object-fit:cover;border-radius:50%;border:6px solid var(--rosa)}
+body .voa{display:none}
+#ceu{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+.b{position:absolute;animation:voo var(--t) ease-in-out infinite alternate}.b svg{display:block;animation:asa .45s ease-in-out infinite alternate}
+.s{position:absolute;width:12px;height:12px;background:#f2b92e;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:pisca var(--t) infinite}
+.dentro .b:nth-child(n+5),.dentro .s:nth-child(n+25){display:none}
+@keyframes voo{50%{transform:translate(30px,-48px) rotate(12deg)}100%{transform:translate(-24px,-85px) rotate(-10deg)}}
+@keyframes asa{to{transform:scaleX(.35)}}@keyframes pisca{0%,100%{opacity:0}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--creme:#211a2b;--ameixa:#f6edf8;--rosa:#6e3f58;--lilas:#493a68;--manteiga:#5c5030;--verde:#3d5238}.c,input,textarea,select{background:#2e243b}button{background:#d9c8f5;border-color:#d9c8f5;color:#2a1c3d}button.l{background:var(--manteiga);border-color:var(--manteiga);color:var(--ameixa)}a{color:#d9c8f5}}
+</style></head><body><div id="m" role="status"></div><nav></nav><main>Abrindo o livro… 🦋</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="Config.js"></script><script src="parte1.js"></script><script src="parte2.js"></script><script src="parte3.js"></script><script src="parte4.js"></script><script src="magia.js"></script>
+<script>
+let db, eu=null;
+const $=s=>document.querySelector(s), app=$('main');
+const x=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const img=(p,g='')=>p.foto?`<img class="f ${g}" src="${x(p.foto)}" alt="Foto de ${x(p.usuario)}">`:'📷 ';
+const aviso=t=>{$('#m').textContent=t;setTimeout(()=>$('#m').textContent='',5000)};
+const run=async q=>{const{data,error}=await q;if(error){aviso('Não deu certo: '+error.message);throw error}return data};
+const adm=()=>eu&&eu.status==='aprovado'&&eu.papel!=='integrante';
+const campo=(n,l,v='',t='text',req='required')=>`<label>${l}<input name="${n}" type="${t}" value="${x(v)}" ${req}></label>`;
+function form(id,fn){const f=$('#'+id);f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;
+ try{await fn(Object.fromEntries(new FormData(f)))}finally{b.disabled=false}}}
+async function enviar(file){if(file.size>5e6){aviso('A foto precisa ter até 5 MB.');throw 0}
+ const nome=eu.id+'/'+Date.now();await run(db.storage.from('fotos').upload(nome,file,{contentType:file.type}));
+ await run(db.from('perfis').update({foto:db.storage.from('fotos').getPublicUrl(nome).data.publicUrl}).eq('id',eu.id))}
+async function carregar(){const{data}=await db.auth.getSession();eu=null;
+ if(data.session)eu=await run(db.from('perfis').select().eq('id',data.session.user.id).single())}
+function menu(){const ap=eu?.status==='aprovado';
+ $('nav').innerHTML=[['','Início'],...(ap?[['integrantes','Integrantes'],['amizade','Mural da Amizade'],['votacoes','Votações'],['leituras','Leituras'],['estante','Estante'],['feed','Feed'],['eventos','Eventos'],['busca','Pesquisar'],['p/'+eu.id,'Meu perfil']]:[]),...(adm()?[['admin','Painel']]:[]),...(eu?[['sair','Sair']]:[['entrar','Entrar'],['inscrever','Inscrever-se']])]
+ .map(([h,t])=>`<button class="l" onclick="location.hash='${h}'">${t}</button>`).join('')}
+async function rota(){const[h,id]=location.hash.slice(1).split('/');
+ if(h==='sair'){await db.auth.signOut();eu=null;location.hash='';return}
+ await carregar();menu();
+ if(!eu&&h!=='entrar'&&h!=='inscrever'){
+ location.hash='entrar';
+ return;
+}
+ if(eu&&(h==='entrar'||h==='inscrever'))return location.hash='';
+ 
+ if(h==='entrar')return entrar(); if(h==='inscrever')return inscrever();
+ if(eu&&eu.status!=='aprovado')return app.innerHTML=`<img class="hero" src="lexy-sono.jpg" alt="Lexy dormindo"><div class="c"><h2>${eu.status==='pendente'?'Sua solicitação está pendente':'Sua solicitação foi recusada'}</h2><p>${eu.status==='pendente'?'A administração vai analisar. Volte em breve 💜':'Fale com a administração do clube.'}</p></div>`;
+ if(eu){if(h==='notas')return sininho();if(h==='busca')return busca();if(h==='boasvindas')return boasvindas();if(h==='feed')return feed();if(h==='eventos')return eventos();if(h==='votacoes')return votacoes();if(h==='leituras')return leituras(id);if(h==='estante')return estante(id);if(h==='integrantes')return integrantes();if(h==='amizade')return amizade();if(h==='p')return perfil(id);if(h==='admin'&&adm())return painel().then(gestao)}
+ inicio().then(vitrine)}
+async function inicio(){const[n,av,eq]=await Promise.all([run(db.rpc('total')),run(db.from('avisos').select().order('criado',{ascending:false}).limit(5)),eu?run(db.from('perfis').select().neq('papel','integrante')):[]]);
+ app.innerHTML=`<img class="hero" src="lexy-estrela.jpg" alt="Lexy, dragãozinha lilás do clube"><h1>Páginas &amp; Encantos 🦋</h1>
+ <p>${eu?`Que bom te ver, ${x(eu.nome)}! ✨`:'Onde cada página guarda um encanto e cada leitora faz parte da história.'}</p><p><b>${n}</b> integrante(s) no clube</p>
+ <h2>Comunicados</h2>${av.map(a=>`<div class="c"><h3>${x(a.titulo)}</h3>${x(a.texto)}</div>`).join('')||'<p>Nenhum comunicado por enquanto.</p>'}
+ ${eq.length?'<h2>Administração</h2>'+eq.map(p=>`<p>${img(p)}${x(p.nome)}</p>`).join(''):''}`}
+async function vitrine(){if(eu||!$('.hero'))return;const l=await run(db.rpc('vitrine'));app.insertAdjacentHTML('beforeend',l.map(o=>`<div class="c"><b>${x(o.tipo)}:</b> ${x(o.titulo)}</div>`).join(''))}
+function entrar(){app.innerHTML=`<h2>Entrar</h2><form id="e">${campo('email','E-mail','','email')}${campo('password','Senha','','password')}<button>Entrar</button></form>`;
+ form('e',async d=>{await run(db.auth.signInWithPassword(d));location.hash=''});app.insertAdjacentHTML('beforeend','<p><a onclick="esqueci()">Esqueci minha senha</a></p>')}
+function inscrever(){app.innerHTML=`<h2>Pedir para participar</h2><form id="s">${campo('nome','Nome completo')}${campo('usuario','Nome de usuário')}${campo('email','E-mail','','email')}
+ <label>Senha (mínimo 8)<input name="senha" type="password" minlength="8" required></label><label>Foto de perfil<input name="arq" type="file" accept="image/*" required></label>
+ ${campo('idade','Idade (mínimo 17)','','number','required min="17"')}${campo('cidade','Cidade e estado')}${campo('generos','Gêneros favoritos')}${campo('livro','Livro favorito')}${campo('redes','Redes sociais (opcional)','','text','')}
+ <label>Por que deseja participar?<textarea name="motivo" required></textarea></label><button>Enviar solicitação</button></form>`;
+ form('s',async({arq,email,senha,...m})=>{if(arq.size>5e6)return aviso('A foto precisa ter até 5 MB.');
+ await run(db.auth.signUp({email,password:senha,options:{data:m}}));await carregar();await enviar(arq);aviso('Solicitação enviada 💜');location.hash=''})}
+function semFoto(){app.innerHTML=`<h2>Falta sua foto</h2><form id="ff"><input name="arq" type="file" accept="image/*" required><button>Enviar foto</button></form>`;
+ form('ff',async d=>{await enviar(d.arq);rota()})}
+async function integrantes(){const l=await run(db.from('perfis').select().eq('status','aprovado').order('nome'));
+ app.innerHTML=`<h2>Integrantes</h2><input id="b" placeholder="Pesquisar integrante" aria-label="Pesquisar integrante">`+l.map(p=>`<div class="c">${img(p)}<a href="#p/${p.id}">${x(p.nome)}</a> @${x(p.usuario)}</div>`).join('');
+ $('#b').oninput=e=>document.querySelectorAll('.c').forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(e.target.value.toLowerCase()))}
+const SEL='*,a:perfis!recados_autor_fkey(usuario,foto),m:perfis!recados_mural_fkey(usuario),curtidas(usuario)';
+function cartao(r,resp){const meu=r.autor===eu.id;return `<div class="c ${r.pai?'r':''}">${img(r.a)}<a href="#p/${r.autor}">@${x(r.a.usuario)}</a> → <a href="#p/${r.mural}">@${x(r.m.usuario)}</a><br><small>${new Date(r.criado).toLocaleString('pt-BR')}</small><p>${x(r.texto)}</p>
+ <button class="l" data-a="curtir" data-id="${r.id}">${r.curtidas.some(c=>c.usuario===eu.id)?'💜':'🤍'} ${r.curtidas.length}</button>
+ ${resp&&!r.pai&&r.mural===eu.id?`<button class="l" data-a="resp" data-id="${r.id}">Responder</button>`:''}${meu?`<button class="l" data-a="edit" data-id="${r.id}">Editar</button>`:''}
+ ${meu||r.mural===eu.id||staff()?`<button class="l" data-a="del" data-id="${r.id}">Excluir</button>`:''}</div>`}
+function caixa(rot,valor,fn){$('#cx')?.remove();app.insertAdjacentHTML('afterbegin',`<form id="cx" class="c"><label>${rot}<textarea name="t" maxlength="1000" required>${x(valor)}</textarea></label><button>Salvar</button></form>`);
+ form('cx',async d=>{await fn(d.t);rota()});$('#cx').scrollIntoView()}
+function ligar(lista){app.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const r=lista.find(r=>r.id==b.dataset.id),a=b.dataset.a,t=db.from('recados');
+ if(a==='curtir'){const c=db.from('curtidas');await run(r.curtidas.some(c=>c.usuario===eu.id)?c.delete().match({recado:r.id,usuario:eu.id}):c.insert({recado:r.id}))}
+ else if(a==='resp')return caixa('Sua resposta pública','',v=>run(t.insert({mural:r.mural,pai:r.id,texto:v})));
+ else if(a==='edit')return caixa('Editar recado',r.texto,v=>run(t.update({texto:v}).eq('id',r.id)));
+ else{if(b.textContent!=='Confirmar exclusão'){b.textContent='Confirmar exclusão';return}await run(t.delete().eq('id',r.id))}
+ rota()})}
+async function amizade(){const l=await run(db.from('recados').select(SEL).order('criado',{ascending:false}).limit(50));
+ app.innerHTML='<h2>Mural da Amizade 💌</h2>'+(l.map(r=>cartao(r)).join('')||'<p>Visite um perfil e deixe o primeiro carinho.</p>');ligar(l)}
+async function perfil(id){const p=await run(db.from('perfis').select().eq('id',id).single()),l=await run(db.from('recados').select(SEL).eq('mural',id).order('criado',{ascending:false}));
+ const meu=id===eu.id;
+ app.innerHTML=`<div class="c" style="text-align:center">${img(p,'g')}<h2>${x(p.nome)}</h2>@${x(p.usuario)} · ${x(p.cidade)}<p>${x(p.bio)}</p><p>Gêneros: ${x(p.generos)}<br>Livro favorito: ${x(p.livro)}</p><p><a href="#estante/${p.id}">Ver estante 📚</a></p><small>No clube desde ${new Date(p.criado).toLocaleDateString('pt-BR')}</small></div>
+ <div id="cq" class="c"></div>
+ ${meu?`<details class="c"><summary>Editar perfil</summary><form id="ed">${campo('nome','Nome',p.nome)}${campo('bio','Biografia',p.bio,'text','')}${campo('cidade','Cidade e estado',p.cidade)}${campo('generos','Gêneros',p.generos)}${campo('livro','Livro favorito',p.livro)}<label>Nova foto<input name="arq" type="file" accept="image/*"></label><button>Salvar perfil</button></form></details>`:''}
+ <h2>Mural de recados</h2><form id="n"><textarea name="t" maxlength="1000" aria-label="Recado" placeholder="Deixe um recado com carinho 💜" required></textarea><button>Publicar recado</button></form>
+ ${l.filter(r=>!r.pai).map(r=>cartao(r,1)+l.filter(f=>f.pai===r.id).reverse().map(f=>cartao(f)).join('')).join('')}`;
+ selos(id);ligar(l);form('n',async d=>{await run(db.from('recados').insert({mural:id,texto:d.t}));rota()});
+ if(meu)form('ed',async({arq,...d})=>{await run(db.from('perfis').update(d).eq('id',eu.id));if(arq.size)await enviar(arq);aviso('Perfil salvo');rota()})}
+async function painel(){const l=await run(db.from('perfis').select('*,solicitacoes(*)').order('criado',{ascending:false}));
+ app.innerHTML=`<h2>Painel</h2><form id="av" class="c">${campo('titulo','Título do comunicado')}<textarea name="texto" aria-label="Texto" required></textarea><button>Publicar comunicado</button></form>`+
+ l.filter(p=>p.papel==='integrante').map(p=>{const s=p.solicitacoes||{};return `<div class="c">${img(p)}<b>${x(p.nome)}</b> @${x(p.usuario)}: ${p.status}<p>${x(s.idade)} anos, ${x(p.cidade)}. ${x(s.motivo)} ${x(s.redes)}</p><button data-q="${p.id}" data-s="aprovado">Aprovar</button> <button class="l" data-q="${p.id}" data-s="recusado">${p.status==='aprovado'?'Suspender':'Recusar'}</button></div>`}).join('');
+ app.querySelectorAll('[data-q]').forEach(b=>b.onclick=async()=>{await run(db.rpc('avaliar',{quem:b.dataset.q,novo:b.dataset.s}));rota()});
+ form('av',async d=>{await run(db.from('avisos').insert(d));aviso('Comunicado publicado');rota()})}
+// visual novo, wishlist e recadinhos da Lexy
+const cab=document.createElement('header');
+cab.innerHTML='<img src="lexy-estrela.jpg" alt="Lexy"><div><b>Páginas &amp; Encantos</b><small>Clube de leitura</small></div>';
+document.body.insertBefore(cab,$('nav'));cab.append($('nav'));
+$('nav').onclick=e=>{const b=e.target.closest('[data-h]');if(b){$('nav').querySelectorAll('details').forEach(d=>d.open=false);location.hash=b.dataset.h}};
+menu=()=>{const ap=eu?.status==='aprovado';document.body.classList.toggle('dentro',!!eu);if(!ap)$('#sino')?.remove();
+ const bt=([h,t])=>`<button class="l" data-h="${h}">${t}</button>`;
+ const gr=(t,l)=>`<details name="g"><summary>${t}</summary><div class="sub">${l.map(bt).join('')}</div></details>`;
+ $('nav').innerHTML=bt(['','Início'])+(ap?gr('Clube',[['leituras','Leituras coletivas'],['eventos','Eventos'],['votacoes','Votações']])+gr('Livros',[['estante','Estante'],['busca','Pesquisar']])+gr('Comunidade',[['feed','Feed'],['amizade','Mural da Amizade'],['integrantes','Integrantes']])+gr('Meu cantinho',[['p/'+eu.id,'Meu perfil']]):'')+(adm()?bt(['admin','Painel']):'')+(eu?bt(['sair','Sair']):bt(['entrar','Entrar'])+bt(['inscrever','Quero participar']))};
+
+const ini0=inicio;
+inicio=async()=>{await ini0();if(eu?.status!=='aprovado'||location.hash.slice(1))return;
+ const[l,g]=await Promise.all([run(db.from('estante').select('id').eq('usuario',eu.id).eq('status','Lidos')),run(db.from('ganhas').select('usuario').eq('usuario',eu.id))]);
+ const h=$('.hero');if(!h)return;const t=h.nextElementSibling;t.nextElementSibling.remove();t.remove();
+ h.insertAdjacentHTML('afterend',`<div class="c ola"><div><small>✦ Cantinho oficial do clube</small><h1>Oi, ${x(eu.nome.split(' ')[0])}! 💜</h1>Que tal abrir uma nova página hoje?</div></div><div class="luzes"></div><div class="tiles"><div>📖<b>${l.length}</b>Livros lidos</div><div>✦<b>${g.length}</b>Conquistas</div></div>`)};
+
+function recadinho(t){$('.pop')?.remove();document.body.insertAdjacentHTML('beforeend',`<div class="pop" role="dialog" aria-modal="true"><div><h2>Recadinho da Lexy 🐉</h2><img src="lexy-estrela.jpg" alt="Lexy"><p>${t}</p><button>Fechar</button></div></div>`);$('.pop button').onclick=()=>$('.pop').remove()}
+async function novidades(){if(eu?.status!=='aprovado')return;
+ const{data}=await db.from('presentes').select('id,para').gte('dia',new Date(Date.now()-3*864e5).toISOString().slice(0,10)).order('id',{ascending:false}).limit(20);
+ if(!data?.length)return;const k='presente-'+eu.id;let v=0;try{v=+localStorage.getItem(k)||0}catch{}
+ const n=data.filter(p=>p.id>v);if(!n.length)return;try{localStorage.setItem(k,data[0].id)}catch{}
+ recadinho(n.some(p=>p.para===eu.id)?'Você foi presenteada! 🎁 Alguém comprou um mimo da sua lista. Que carinho! 💜':'A lista de alguém foi presenteada! 🎁 Dessa vez não foi a sua 😭 Mantenha sua wishlist atualizada, vai que na próxima é você 👀')}
+
+const perf0=perfil;
+perfil=async id=>{await perf0(id);
+ const{data,error}=await db.from('wishlists').select().eq('usuario',id).maybeSingle();
+ if(error||location.hash!=='#p/'+id)return;const meu=id===eu.id,u=data?.url;if(!meu&&!u)return;
+ $('#cq').insertAdjacentHTML('beforebegin',`<div class="c"><h3>Wishlist da Amazon 🎁</h3>${u?`<p><a href="${x(u)}" target="_blank" rel="noopener">Abrir na Amazon ↗</a></p>`:''}${meu?`<form id="wl">${campo('url','Link da sua lista',u,'url')}<button>Salvar link</button></form>`:'<button id="dei">Já presenteei 🎁</button>'}</div>`);
+ if(meu)return form('wl',async d=>{await run(db.from('wishlists').upsert({usuario:eu.id,url:d.url.trim()}));aviso('Wishlist salva 💜');rota()});
+ $('#dei').onclick=async e=>{const b=e.target;if(b.textContent!=='Confirmar presente')return b.textContent='Confirmar presente';
+  const{error}=await db.from('presentes').insert({para:id});
+  aviso(!error?'A Lexy vai avisar o clube 🎁':error.code==='23505'?'Você já avisou hoje 💜':'Não deu certo: '+error.message);novidades()}};
+
+const dep0=depois;
+depois=async()=>{await dep0();const s=$('#sino');if(s)cab.insertBefore(s,$('#bm'));await novidades()};
+
+// recadinhos dos mimos: achou, ou já tinha sido encontrado
+procurar=async()=>{document.querySelectorAll('.mimo').forEach(e=>e.remove());if(eu?.status!=='aprovado')return;
+ const pag=()=>location.hash.slice(1).split('/')[0]||'inicio',p=pag(),k='mimos-vistos-'+eu.id;
+ let vistos=[];try{vistos=JSON.parse(localStorage.getItem(k))||[]}catch{}
+ const livres=await run(db.rpc('mimos_aqui',{p})),fim=(await db.rpc('mimos_esgotados',{p})).data||[];
+ if(p!==pag())return;document.querySelectorAll('.mimo').forEach(e=>e.remove());
+ [...livres,...fim.filter(f=>!livres.some(l=>String(l.id)===f.id))].filter(m=>!vistos.includes(String(m.id))).forEach(m=>{
+  const b=document.createElement('button');b.className='mimo l';b.textContent=m.icone;b.setAttribute('aria-label','Mimo secreto');
+  b.style.cssText=`position:fixed;right:12px;bottom:${20+Math.random()*50}%;z-index:3`;
+  b.onclick=async()=>{b.disabled=true;
+   let foi=(await db.rpc('mimos_esgotados',{p})).data?.some(f=>f.id===String(m.id)),t;
+   if(!foi){const r=await db.rpc('pegar',{q:m.id});if(r.error){b.disabled=false;return aviso('Não deu certo: '+r.error.message)}t=r.data;foi=!t}
+   b.remove();
+   if(foi){try{localStorage.setItem(k,JSON.stringify([...vistos,String(m.id)]))}catch{}
+    return recadinho('Ahh, esse mimo já foi encontrado! 😭 Continue procurando, ainda tem segredo por aí 👀')}
+   recadinho(`${x(m.icone)} <b>Você encontrou um mimo secreto!</b><br>${x(t)}<br>Ele ficou guardado em Mimos 💜`)};
+  document.body.append(b)})};
+
+// novo Início (dashboard)
+const antes=inicio;
+inicio=async()=>{
+ if(eu?.status!=='aprovado')return antes();
+ const aqui=location.hash;
+ const q=async p=>{const{data}=await p;return data||[]};
+ const[livros,selosG,avisos,recados]=await Promise.all([
+  q(db.from('estante').select('id').eq('usuario',eu.id).eq('status','Lidos')),
+  q(db.from('ganhas').select('usuario').eq('usuario',eu.id)),
+  q(db.from('avisos').select().order('criado',{ascending:false}).limit(3)),
+  q(db.from('recados').select(SEL).order('criado',{ascending:false}).limit(3))]);
+ if(location.hash!==aqui)return;
+ const cartaz=(t,txt,h,b)=>`<div class="c"><h3>${t}</h3><p>${txt}</p><a href="#${h}">${b} →</a></div>`;
+ app.innerHTML=`<div style="text-align:center">${eu.foto?`<img class="rosto" src="${x(eu.foto)}" alt="Sua foto">`:'<img class="rosto" src="lexy-estrela.jpg" alt="Lexy">'}
+ <h1>Olá, ${x(eu.nome.split(' ')[0])}! 💜</h1><p>Que tal abrir uma nova página hoje?</p>
+ ${eu.foto?'':`<p><a href="#p/${eu.id}">Adicionar sua foto 📷</a></p>`}</div>
+ <div class="tiles"><div>📖<b>${livros.length}</b>Livros lidos</div><div>✦<b>${selosG.length}</b>Conquistas</div></div>
+ ${cartaz('Leitura coletiva 📚','Veja o que o clube está lendo.','leituras','Acessar')}
+ ${cartaz('Votação 🗳️','Ajude a escolher o próximo livro.','votacoes','Votar')}
+ <h2>Avisos</h2>${avisos.map(a=>`<div class="c"><h3>${x(a.titulo)}</h3>${x(a.texto)}</div>`).join('')||'<p>Nenhum aviso por enquanto.</p>'}
+ <h2>No mural</h2>${recados.map(r=>`<div class="c"><b>@${x(r.a?.usuario)}</b><p>${x(r.texto)}</p></div>`).join('')||'<p>Nenhum recado ainda.</p>'}
+ <a href="#amizade">Abrir o mural →</a>
+ ${cartaz('Próximos eventos 🗓️','Confira o calendário do clube.','eventos','Ver eventos')}
+ ${cartaz('Minha estante ✨','Atualize suas leituras.','estante','Abrir')}<p><button class="l" onclick="magia(true)">Ver a magia da Lexy de novo ✨</button></p>`;
+ window.magia?.();
+};
+// sem Mimos Secretos
+procurar=async()=>{};
+
+if(!URL_SB||!CHAVE)app.innerHTML='<img class="hero" src="lexy-capa.jpg" alt="Lexy"><h1>Quase pronto 🦋</h1><p>Falta ligar o banco: preencha o config.js (passos no banco.sql).</p>';
+else{db=supabase.createClient(URL_SB,CHAVE);db.auth.onAuthStateChange(e=>{if(e==='PASSWORD_RECOVERY'){recuperando=true;setTimeout(novaSenha,800)}});onhashchange=()=>rota().then(procurar).then(depois);onhashchange()}
+</script><div id="ceu" aria-hidden="true"></div><script>
+for(let i=0;i<50;i++){const e=document.createElement('span'),m=i<16,w=18+Math.random()*16,c=['#a47be0','#ee86ae','#efbd2c'][i%3];
+e.className=m?'b':'s';if(m)e.innerHTML=`<svg width="${w}" height="${w}" viewBox="0 0 40 40" fill="${c}"><path d="M19 20C10 0-2 4 3 15c2 5 8 6 16 5C8 22 6 34 13 35c5 0 6-8 6-15zM21 20C30 0 42 4 37 15c-2 5-8 6-16 5 11 2 13 14 6 15-5 0-6-8-6-15z"/></svg>`;
+e.style.cssText=`left:${Math.random()*90}%;top:${10+Math.random()*85}%;--t:${(m?6:2)+Math.random()*4}s;animation-delay:-${Math.random()*8}s`;ceu.append(e)}
+</script></body></html>

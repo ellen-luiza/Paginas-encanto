@@ -236,6 +236,23 @@ main{max-width:1060px!important;width:calc(100% - 32px)!important;padding:24px 1
 .quadro-novidades h2{font:500 clamp(1.7rem,3vw,2.5rem)/1.1 Georgia,serif;color:#29483d;margin:13px 0}.quadro-novidades>div>p{color:#7b867b;line-height:1.6;font-size:.9rem}
 .lista-novidades article{padding:12px 0;border-bottom:1px solid #d1d6ca}.lista-novidades article:first-child{padding-top:0}.lista-novidades small{font-size:.62rem;letter-spacing:.14em;color:#a5684e;font-weight:900}.lista-novidades h3{margin:5px 0;color:#31594b;font-size:1rem}.lista-novidades p,.sem-novidade{margin:0;color:#6c7b70;line-height:1.7;white-space:pre-wrap}.casa-rodape{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 0;color:#8b644d;font-size:.65rem;letter-spacing:.12em;font-weight:900}.casa-rodape span+span{letter-spacing:0;font-weight:500;color:#738075}
 @media(max-width:620px){main{width:calc(100% - 18px)!important;padding:14px 3px 40px!important}.casa-aberta{padding:21px 17px;border-radius:0 32px 0 32px}.casa-kicker{font-size:.56rem}.casa-layout{grid-template-columns:1fr;gap:10px;padding:26px 0}.casa-lexy{grid-row:1;min-height:195px}.casa-lexy img{width:180px}.casa-estrela{right:15%;top:0}.casa-copy h1{font-size:2.55rem}.casa-botoes a{flex:1;text-align:center}.quadro-novidades{grid-template-columns:1fr;gap:12px;margin:30px 0}.casa-meta{font-size:.58rem}#menu-clube{grid-template-columns:1fr!important}}
+</style><style>
+/* Acessibilidade visual: texto mais suave, legível e consistente em todas as telas */
+body{color:#52665d!important}
+main{color:#52665d!important}
+main h1,main h2,main h3,main b,strong{color:#456153}
+main p,main small,main label{color:#62756b}
+main a{color:#527a68;text-decoration-thickness:1px;text-underline-offset:3px}
+main .c{color:#52665d}
+main .c p,main .c small{color:#65766d}
+main input,main textarea,main select{color:#4f6259;background:#fffefa;border-color:#c7d3c5}
+main input::placeholder,main textarea::placeholder{color:#849188;opacity:1}
+main button{color:#f9f8ef;background:#496b59;border-color:#496b59}
+main button.l{color:#3e5e4d;background:#e5ecdf;border-color:#c7d4c3}
+#menu-clube>button{color:#3f5e4d!important}
+#menu-clube .nav-section{color:#9b684e!important}
+.pop>div{color:#52665d}.pop h2{color:#456153}
+@media(prefers-color-scheme:dark){body,main{color:#52665d!important;background:#f1eee5!important}main h1,main h2,main h3,main b,strong{color:#456153!important}main p,main small,main label{color:#62756b!important}}
 </style></head><body><div id="m" role="status"></div><nav></nav><main>Abrindo o livro… 🦋</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script><script src="parte1.js"></script><script src="parte2.js"></script><script src="parte3.js"></script><script src="parte4.js"></script>
@@ -358,7 +375,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
 menu=()=>{const ap=eu?.status==='aprovado';document.body.classList.toggle('dentro',!!eu);if(!ap)$('#sino')?.remove();
  const bt=([h,t])=>`<button class="l" data-h="${h}">${t}</button>`;
  const sec=(t)=>`<div class="nav-section">${t}</div>`;
- $('nav').innerHTML=sec('NAVEGAÇÃO')+bt(['','Início'])+(ap?sec('CLUBE')+bt(['leituras','Leituras coletivas'])+bt(['eventos','Encontros literários'])+bt(['votacoes','Votações'])+bt(['integrantes','Integrantes'])+bt(['feed','Mural da amizade'])+bt(['amizade','Conversas do clube'])+sec('BIBLIOTECA')+bt(['estante','Minha estante'])+bt(['busca','Pesquisar livros'])+sec('EXPERIÊNCIAS — ALÉM DAS PÁGINAS')+bt(['alem/book','O Livro que Escolhe Você'])+bt(['alem/story','O Clube Decide o Destino'])+bt(['alem/case','O Caso da Página Perdida'])+bt(['alem/court','Tribunal dos Personagens'])+bt(['alem/letters','Correspondência de Outro Reino'])+bt(['alem/shelf','A Estante Impossível'])+bt(['alem/whatif','E Se Fosse Diferente?'])+sec('OUTROS ESPAÇOS')+bt(['conquistas','Coleção de conquistas'])+bt(['reacoes','Diário de reações'])+bt(['teorias','Laboratório de teorias'])+bt(['lexy','Cantinho da Lexy'])+bt(['portais','Portais secretos'])+bt(['mimos','Mimos secretos'])+bt(['p/'+eu.id,'Meu perfil']):'')+(adm()?sec('ADMINISTRAÇÃO')+bt(['admin','Painel administrativo']):'')+sec('CONTA')+(eu?bt(['sair','Sair da conta']):bt(['entrar','Entrar'])+bt(['inscrever','Ser integrante']))};
+ $('nav').innerHTML=sec('NAVEGAÇÃO')+bt(['','Início'])+(ap?sec('CLUBE')+bt(['leituras','Leituras coletivas'])+bt(['eventos','Encontros literários'])+bt(['votacoes','Votações'])+bt(['integrantes','Integrantes'])+bt(['feed','Mural da amizade'])+bt(['amizade','Conversas do clube'])+sec('BIBLIOTECA')+bt(['estante','Minha estante'])+bt(['busca','Pesquisar livros'])+sec('EXPERIÊNCIAS — ALÉM DAS PÁGINAS')+bt(['alem/book','O Livro que Escolhe Você'])+bt(['alem/story','O Clube Decide o Destino'])+bt(['alem/case','O Caso da Página Perdida'])+bt(['alem/court','Tribunal dos Personagens'])+bt(['alem/letters','Correspondência de Outro Reino'])+bt(['alem/shelf','A Estante Impossível'])+bt(['alem/whatif','E Se Fosse Diferente?'])+sec('OUTROS ESPAÇOS')+bt(['conquistas','Coleção de conquistas'])+bt(['reacoes','Diário de reações'])+bt(['teorias','Laboratório de teorias'])+bt(['lexy','Cantinho da Lexy'])+bt(['portais','Portais secretos'])+bt(['mimos','Rastros da Lexy'])+bt(['p/'+eu.id,'Meu perfil']):'')+(adm()?sec('ADMINISTRAÇÃO')+bt(['admin','Painel administrativo']):'')+sec('CONTA')+(eu?bt(['sair','Sair da conta']):bt(['entrar','Entrar'])+bt(['inscrever','Ser integrante']))};
 
 
 inicio=async()=>{
@@ -405,22 +422,32 @@ depois=async()=>{
 };
  
 // recadinhos dos mimos: achou, ou já tinha sido encontrado
+async function escolhaLivroDoMes(mimoId,mensagem){
+ const livros=await run(db.from('livros').select('id,titulo,autor').order('titulo'));
+ if(!livros.length)return recadinho('Você encontrou a Lexy! '+x(mensagem)+'<br><br>A escolha do livro do mês será aberta assim que a administração cadastrar os livros.');
+ $('.pop')?.remove();
+ document.body.insertAdjacentHTML('beforeend',`<div class="pop" role="dialog" aria-modal="true"><div><h2>📚 Você encontrou a Lexy!</h2><p>${x(mensagem)}</p><p>Agora escolha qual livro você gostaria de ver na votação do mês:</p><select id="livro-rastro" style="width:100%;margin:10px 0">${livros.map(l=>'<option value="'+l.id+'">'+x(l.titulo)+' — '+x(l.autor)+'</option>').join('')}</select><button id="salvar-livro-rastro">Enviar minha escolha</button><button type="button" class="l" id="fechar-rastro">Depois</button></div></div>`);
+ $('#fechar-rastro').onclick=()=>$('.pop')?.remove();
+ $('#salvar-livro-rastro').onclick=async()=>{const livro=Number($('#livro-rastro').value);const r=await db.from('achados').update({livro_escolhido:livro}).eq('mimo',mimoId).eq('usuario',eu.id);if(r.error)return aviso('Não foi possível salvar sua escolha: '+r.error.message);$('.pop')?.remove();recadinho('Sua indicação foi registrada! A administração poderá usar as escolhas para montar o livro do mês. 💜')};
+}
 procurar=async()=>{document.querySelectorAll('.mimo').forEach(e=>e.remove());if(eu?.status!=='aprovado')return;
- const pag=()=>location.hash.slice(1).split('/')[0]||'inicio',p=pag(),k='mimos-vistos-'+eu.id;
+ const pag=()=>location.hash.slice(1).split('/')[0]||'inicio',p=pag(),k='rastros-lexy-vistos-'+eu.id;
  if(p==='inicio')return;
  let vistos=[];try{vistos=JSON.parse(localStorage.getItem(k))||[]}catch{}
  const livres=await run(db.rpc('mimos_aqui',{p})),fim=(await db.rpc('mimos_esgotados',{p})).data||[];
  if(p!==pag())return;document.querySelectorAll('.mimo').forEach(e=>e.remove());
  [...livres,...fim.filter(f=>!livres.some(l=>String(l.id)===f.id))].filter(m=>!vistos.includes(String(m.id))).forEach(m=>{
-  const b=document.createElement('button');b.className='mimo l';b.textContent=m.icone;b.setAttribute('aria-label','Mimo secreto');
-  b.style.cssText=`position:fixed;right:12px;bottom:${20+Math.random()*50}%;z-index:3`;
+  const b=document.createElement('button');b.className='mimo l';b.textContent=m.icone||'🔎';b.setAttribute('aria-label','Rastro escondido da Lexy');b.title='Um rastro escondido da Lexy';
+  b.style.cssText=`position:fixed;right:12px;bottom:${20+Math.random()*50}%;z-index:8;border-radius:50%;width:52px;height:52px;font-size:1.35rem;box-shadow:0 6px 18px #263a3533`;
   b.onclick=async()=>{b.disabled=true;
    let foi=(await db.rpc('mimos_esgotados',{p})).data?.some(f=>f.id===String(m.id)),t;
    if(!foi){const r=await db.rpc('pegar',{q:m.id});if(r.error){b.disabled=false;return aviso('Não deu certo: '+r.error.message)}t=r.data;foi=!t}
    b.remove();
    if(foi){try{localStorage.setItem(k,JSON.stringify([...vistos,String(m.id)]))}catch{}
-    return recadinho('Ahh, esse mimo já foi encontrado! 😭 Continue procurando, ainda tem segredo por aí 👀')}
-   recadinho(`${x(m.icone)} <b>Você encontrou um mimo secreto!</b><br>${x(t)}<br>Ele ficou guardado em Mimos 💜`)};
+    return recadinho('Esse símbolo já foi descoberto por outra integrante. Continue procurando! 👀')}
+   try{localStorage.setItem(k,JSON.stringify([...vistos,String(m.id)]))}catch{}
+   if(m.livro_mes)return escolhaLivroDoMes(m.id,t||'Você encontrou um rastro especial.');
+   recadinho(`${x(m.icone)} <b>Você encontrou um rastro da Lexy!</b><br>${x(t)}<br>Essa descoberta ficou guardada em Rastros da Lexy. 💜`)};
   document.body.append(b)})};
 
 if(!URL_SB||!CHAVE)app.innerHTML='<img class="hero" src="lexy-capa.jpg" alt="Lexy"><h1>Quase pronto 🦋</h1><p>Falta ligar o banco: preencha o config.js (passos no banco.sql).</p>';

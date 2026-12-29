@@ -117,8 +117,9 @@ function inscrever(){app.innerHTML=`<h2>Pedir para participar</h2><form id="s">
   if(!arq||!arq.size)return aviso('Envie uma foto de perfil.');
   if(arq.size>5e6)return aviso('A foto precisa ter até 5 MB.');
   m.idade=idade;m.papel='integrante';m.data_nascimento=nascimento;m.aceite_regras=true;m.aceite_em=new Date().toISOString();
-  await run(db.auth.signUp({email,password:senha,options:{data:m}}));
-  await carregar();await enviar(arq);aviso('Solicitação enviada! Aguarde a aprovação da administração. 💜');location.hash='';
+  const cadastro=await run(db.auth.signUp({email,password:senha,options:{data:m}}));
+  if(cadastro.session){await carregar();await enviar(arq);aviso('Solicitação enviada! Aguarde a aprovação da administração. 💜');location.hash=''}
+  else{aviso('Cadastro criado! Confirme seu e-mail. Depois, entre no clube para enviar sua foto de perfil e aguardar a aprovação. 💜');location.hash='entrar'}
  })}
 function semFoto(){app.innerHTML=`<h2>Falta sua foto</h2><form id="ff"><input name="arq" type="file" accept="image/*" required><button>Enviar foto</button></form>`;
  form('ff',async d=>{await enviar(d.arq);rota()})}

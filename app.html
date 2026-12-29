@@ -345,7 +345,7 @@ function menu(){const ap=eu?.status==='aprovado';
  $('nav').innerHTML=[['','Início'],...(ap?[['integrantes','Integrantes'],['amizade','Mural da Amizade'],['votacoes','Votações'],['leituras','Leituras'],['estante','Estante'],['feed','Feed'],['eventos','Eventos'],['mimos','Rastros da Lexy'],['notificacoes','Ativar notificações'],['busca','Pesquisar'],['p/'+eu.id,'Meu perfil']]:[]),...(adm()?[['admin','Painel'],['avisos-push','Enviar notificações']]:[]),...(eu?[['sair','Sair']]:[['entrar','Entrar'],['inscrever','Inscrever-se']])]
  .map(([h,t])=>`<button class="l" onclick="location.hash='${h}'">${t}</button>`).join('')}
 
-const VAPID_PUBLIC_KEY='BJ0sEBBKMa7EXRd_lzHs7YegJE9YDOllES5djwRuf2B2VUYXSZno0xdhN8gQd2Wej9GzuSF_DxlB2zHCkT-l074';
+const VAPID_PUBLIC_KEY='BGNpWfZPN9D-cW3kT4ap6iTLytAmjGayea-POodJ7AcgzBpUV_odNLXF3LD20BeLlTsfpSF7OsxQCkvRaqUUmlE';
 function chavePush(s){const p='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob((s+p).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))}
 async function notificacoes(){
  app.innerHTML='<h2>🦋 Avisos do clube</h2><div class="c"><p>Ative as notificações para receber novidades, novos Rastros da Lexy e avisos dos encontros, mesmo quando não estiver com o site aberto.</p><button id="ativar-push">Ativar notificações neste celular</button><p id="push-status" aria-live="polite"></p></div>';

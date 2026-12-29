@@ -10,7 +10,8 @@ window.PaginasExtras = (() => {
     const pages = {
       conquistas, reacoes, teorias, lexy, portais, encontros, alem
     };
-    if(pages[id]) await pages[id]();
+    if(id==='alem' && context.sub) await subAlem(context.sub);
+    else if(pages[id]) await pages[id]();
   }
   function voltar(){ location.hash=''; }
   async function conquistas(){

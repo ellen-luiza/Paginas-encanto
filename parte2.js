@@ -28,22 +28,24 @@ async function selos(id){const l=await run(db.from('ganhas').select('conquistas(
  $('#cq').innerHTML='<h3>Conquistas</h3>'+(l.map(g=>`<p>${x(g.conquistas.icone)} <b>${x(g.conquistas.nome)}</b> ${x(g.conquistas.descricao)}</p>`).join('')||'<p>Nenhuma ainda.</p>')}
 
 async function procurar(){}
- let html='<h2>Mimos Secretos da Lexy 🎁</h2>'+(meus.map(m=>`<div class="c">${x(m.icone)} ${x(m.mensagem)}${m.imagem?`<img src="${x(m.imagem)}" alt="Presente" style="width:100%">`:''}${m.certificado?`<br><button class="l" onclick="certificado('${x(m.quando)}')">Ver certificado</button>`:''}<br><small>${new Date(m.quando).toLocaleString('pt-BR')}</small></div>`).join('')||'<p>Explore o site para encontrar o primeiro.</p>');
- if(!adm()){app.innerHTML=html;return}
+
+async function mimos(){
+ const meus=await run(db.from('achados').select('*,mimos(*)').eq('usuario',eu.id).order('quando',{ascending:false}));
+ const html='<h2>Mimos Secretos da Lexy 🎁</h2>'+(meus.map(a=>{const m=a.mimos||{};return `<div class="c">${x(m.icone||'🎁')} ${x(m.mensagem||'Mimo encontrado')}${m.imagem?`<img src="${x(m.imagem)}" alt="Presente" style="width:100%">`:''}${m.certificado?`<br><button class="l" type="button" data-cert="${x(a.quando)}">Ver certificado</button>`:''}<br><small>${new Date(a.quando).toLocaleString('pt-BR')}</small></div>`}).join('')||'<p>Explore o site para encontrar o primeiro. 💜</p>');
+ if(!adm()){app.innerHTML=html;app.querySelectorAll('[data-cert]').forEach(b=>b.onclick=()=>certificado(b.dataset.cert));return}
  const[ps,cq,l]=await Promise.all([run(db.from('perfis').select().eq('status','aprovado')),run(db.from('conquistas').select()),run(db.from('mimos').select('*,achados(quando,perfis(usuario))'))]);
  const pes=ps.map(p=>[p.id,p.nome]),med=cq.map(c=>[c.id,c.icone+' '+c.nome]);
  app.innerHTML=html+gaveta('Criar conquista',`<form id="nc">${campo('icone','Ícone (emoji)')}${campo('nome','Nome')}${campo('descricao','Descrição')}<button>Criar conquista</button></form>`)
  +(med.length?gaveta('Entregar conquista',`<form id="dc">${sel('conquista','Conquista',med)}${sel('usuario','Integrante',pes)}<button>Entregar</button></form>`):'')
- +gaveta('Esconder mimo',`<form id="nm">${sel('icone','Ícone',['⭐','🦋','📚','💎','💜','🐉','🎁'].map(i=>[i,i]))}${area('mensagem','Mensagem surpresa')}${sel('pagina','Página',['inicio','integrantes','amizade','p','votacoes','leituras','estante','feed','eventos'].map(i=>[i,i==='p'?'perfis':i]))}${sel('para','Para quem',[['','Todos'],...pes])}${campo('vagas','Limite de descobridores (raro; vazio = sem limite)','','number','min="1"')}${sel('conquista','Recompensa',[['','Nenhuma'],...med])}<label>Imagem do presente (opcional)<input name="arq" type="file" accept="image/*"></label><label><input type="checkbox" name="certificado" style="width:auto"> Dá certificado</label><button>Esconder</button></form>`)
- +l.map(m=>`<div class="c">${x(m.icone)} ${x(m.mensagem)} <small>(${m.pagina}${m.ativo?'':', pausado'})</small><p>${m.achados.map(a=>'@'+x(a.perfis.usuario)+' em '+new Date(a.quando).toLocaleString('pt-BR')).join('<br>')}</p>${botao('pausa',m.id,m.ativo?'Pausar':'Ativar')}${botao('del',m.id,'Excluir')}</div>`).join('');
+ +gaveta('Esconder mimo',`<form id="nm">${sel('icone','Ícone',['⭐','🦋','📚','💎','💜','🐉','🎁'].map(i=>[i,i]))}${area('mensagem','Mensagem surpresa')}${sel('pagina','Página',['inicio','integrantes','amizade','p','votacoes','leituras','estante','feed','eventos'].map(i=>[i,i==='p'?'perfis':i]))}${sel('para','Para quem',[['','Todos'],...pes])}${campo('vagas','Limite de descobridores (raro; vazio = sem limite)','','number','min="1"')}${sel('conquista','Recompensa',[['','Nenhuma],...med])}<label>Imagem do presente (opcional)<input name="arq" type="file" accept="image/*"></label><label><input type="checkbox" name="certificado" style="width:auto"> Dá certificado</label><button>Esconder</button></form>`)
+ +l.map(m=>`<div class="c">${x(m.icone)} ${x(m.mensagem)} <small>(${m.pagina}${m.ativo?'':', pausado'})</small><p>${(m.achados||[]).map(a=>'@'+x(a.perfis?.usuario||'integrante')+' em '+new Date(a.quando).toLocaleString('pt-BR')).join('<br>')}</p>${botao('pausa',m.id,m.ativo?'Pausar':'Ativar')}${botao('del',m.id,'Excluir')}</div>`).join('');
  const salvar=async q=>{await run(q);aviso('Salvo 💜');mimos()};
  form('nc',d=>salvar(db.from('conquistas').insert(d)));if($('#dc'))form('dc',d=>salvar(db.from('ganhas').upsert(d)));
  form('nm',async({arq,...d})=>{d.imagem=await subir(arq);d.certificado=!!d.certificado;for(const k of['para','vagas','conquista'])d[k]=d[k]||null;return salvar(db.from('mimos').insert(d))});
- acoes({pausa:id=>salvar(db.from('mimos').update({ativo:!l.find(m=>m.id===id).ativo}).eq('id',id)),del:id=>salvar(db.from('mimos').delete().eq('id',id))})}
-
-
- const l=await run(db.rpc('mimos_aqui',{p:location.hash.slice(1).split('/')[0]||'inicio'}));
- l.forEach(m=>{const b=document.createElement('button');b.className='mimo l';b.textContent=m.icone;b.setAttribute('aria-label','Mimo secreto');
-  b.style.cssText=`position:fixed;right:12px;bottom:${20+Math.random()*50}%;z-index:3`;
-  b.onclick=async()=>{b.disabled=true;const t=await run(db.rpc('pegar',{q:m.id}));b.style.cssText='position:fixed;inset:25% 10% auto;z-index:4;font-size:1.3rem;padding:30px';b.textContent=m.icone+' '+t+' Veja em Mimos. (toque para fechar)';b.disabled=false;b.onclick=()=>b.remove()};
-  document.body.append(b)})}
+ acoes({pausa:id=>salvar(db.from('mimos').update({ativo:!l.find(m=>m.id===id).ativo}).eq('id',id)),del:id=>salvar(db.from('mimos').delete().eq('id',id))});
+ app.querySelectorAll('[data-cert]').forEach(b=>b.onclick=()=>certificado(b.dataset.cert));
+}
+function certificado(quando){
+ const data=new Date(quando).toLocaleDateString('pt-BR');
+ recadinho('✨ Certificado de descoberta da Lexy<br><b>Páginas &amp; Encantos</b><br>Conquistado em '+data+' 💜');
+}

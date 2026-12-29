@@ -171,6 +171,7 @@ header.menu-open #menu-clube{display:grid !important}
 @media(max-width:620px){.capa-editorial{margin:12px 0 0;padding:22px 18px;border-radius:3px 28px 3px 28px;box-shadow:8px 8px 0 #e8def1}.capa-topo{font-size:.56rem}.capa-centro{grid-template-columns:1fr;gap:26px;padding:35px 0 28px}.capa-texto h1{font-size:2.65rem}.capa-mascote img{width:190px}.capa-mascote{grid-row:1}.capa-frase{font-size:.85rem}.painel-editorial{grid-template-columns:1fr;margin-top:32px}.painel-numero{border-right:0;border-bottom:1px solid #d8c9dc;padding:14px 0}.painel-numero strong{font-size:2.3rem}.painel-aviso{padding:17px 0}.atalhos-editoriais{margin-top:32px}.atalhos-editoriais a{font-size:1rem}.rodape-editorial{font-size:.58rem}}
 </style><style>
 /* Redesign integral da home: editorial noturno, sem scrapbook, cartões ou paleta pastel */
+#ceu{display:none!important}
 html,body{background:#111c25!important;color:#e9e1d4!important}
 body{background-image:radial-gradient(ellipse at 78% 12%,#263c47 0,transparent 34%),linear-gradient(145deg,#111c25,#17252c 55%,#202a31)!important}
 header{background:#111c25!important;border-bottom:1px solid #a98a5a!important;box-shadow:none!important}
@@ -381,6 +382,7 @@ depois=async()=>{
 // recadinhos dos mimos: achou, ou já tinha sido encontrado
 procurar=async()=>{document.querySelectorAll('.mimo').forEach(e=>e.remove());if(eu?.status!=='aprovado')return;
  const pag=()=>location.hash.slice(1).split('/')[0]||'inicio',p=pag(),k='mimos-vistos-'+eu.id;
+ if(p==='inicio')return;
  let vistos=[];try{vistos=JSON.parse(localStorage.getItem(k))||[]}catch{}
  const livres=await run(db.rpc('mimos_aqui',{p})),fim=(await db.rpc('mimos_esgotados',{p})).data||[];
  if(p!==pag())return;document.querySelectorAll('.mimo').forEach(e=>e.remove());

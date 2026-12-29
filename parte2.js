@@ -54,10 +54,11 @@ async function mimos(){
   ${campo('vagas','Quantidade de descobertas (vazio = sem limite)','','number','min="1"')}
   <label><input type="checkbox" name="livro_mes" style="width:auto"> Ao encontrar, liberar escolha do livro do mês</label>
   <label><input type="checkbox" name="certificado" style="width:auto"> Gerar lembrança de descoberta</label>
-  <button>Publicar rastro</button></form>`)
+  <button>Publicar rastro</button></form>`)+gaveta('Enviar notificação aos integrantes',`<form id="push-form">${campo('titulo','Título da notificação','🐉 A Lexy deixou um rastro!')}${area('mensagem','Mensagem','Tem um novo tesouro escondido no clube. Venha descobrir!') }<button type="submit">Enviar notificação push</button><small>O aviso chegará aos aparelhos que autorizaram as notificações.</small></form>`)
  +all.map(m=>`<article class="c"><b style="font-size:1.4rem">${x(m.icone)}</b> ${x(m.mensagem)}<p><small>Área: ${x(m.pagina)} · ${m.ativo?'Ativo':'Pausado'} · ${(m.achados||[]).length} descoberta(s)${m.livro_mes?' · libera voto do livro do mês':''}</small></p><p>${(m.achados||[]).map(a=>'@'+x(a.perfis?.usuario||'integrante')+' · '+new Date(a.quando).toLocaleString('pt-BR')).join('<br>')}</p>${botao('pausa',m.id,m.ativo?'Pausar':'Ativar')}${botao('del',m.id,'Excluir')}</article>`).join('');
  const salvar=async q=>{await run(q);aviso('Rastro atualizado!');mimos()};
  form('nm',async d=>{d.livro_mes=!!d.livro_mes;d.certificado=!!d.certificado;d.para=d.para||null;d.vagas=d.vagas?+d.vagas:null;await salvar(db.from('mimos').insert(d))});
+ form('push-form',async d=>{const r=await db.functions.invoke('send-push-notification',{body:{title:d.titulo,message:d.mensagem,url:'/Paginas-encanto/app.html#mimos'}});if(r.error)throw r.error;if(r.data?.error)throw new Error(r.data.error);aviso('Notificação enviada! '+r.data.sent+' aparelho(s) receberam o aviso.');});
  acoes({pausa:id=>salvar(db.from('mimos').update({ativo:!all.find(m=>m.id==id).ativo}).eq('id',id)),del:id=>salvar(db.from('mimos').delete().eq('id',id))});
  app.querySelectorAll('[data-cert]').forEach(b=>b.onclick=()=>certificado(b.dataset.cert));
 }

@@ -210,4 +210,6 @@ window.PaginasExtras = (() => {
   }
 
   return { areas, painel, abrir };
-})();
+})();window.addEventListener("load", () => {
+  console.log("Páginas & Encantos: funcionalidades extras carregadas! 🦋");
+});

@@ -7,11 +7,16 @@ window.PaginasExtras = (() => {
   const q = s => root.querySelector(s);
   async function open(id, app, context) {
     ctx=context; root=app;
-    const pages = {
-      conquistas, reacoes, teorias, lexy, portais, encontros, alem
-    };
-    if(id==='alem' && context.sub) await subAlem(context.sub);
-    else if(pages[id]) await pages[id]();
+    const pages = { conquistas, reacoes, teorias, lexy, portais, encontros, alem };
+    try {
+      if(id==='alem' && context.sub) await subAlem(context.sub);
+      else if(pages[id]) await pages[id]();
+      else root.innerHTML='<section class="c"><h2>Esta área ainda não está disponível</h2><p>Volte ao menu e escolha outra experiência.</p><button type="button" onclick="location.hash=\'\'">Voltar ao início</button></section>';
+    } catch(error) {
+      console.error('Erro ao abrir módulo Páginas & Encantos:', id, error);
+      root.innerHTML='<section class="c"><h2>Não foi possível abrir esta área</h2><p>'+esc(error?.message || 'Ocorreu um erro ao carregar os dados.')+'</p><p>Confira sua conexão e tente novamente.</p><button type="button" id="extra-retry">Tentar novamente</button><button type="button" class="l" onclick="location.hash=\'\'">Voltar ao início</button></section>';
+      root.querySelector('#extra-retry')?.addEventListener('click',()=>open(id,app,context));
+    }
   }
   function voltar(){ location.hash=''; }
   async function conquistas(){

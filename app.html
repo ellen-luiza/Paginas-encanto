@@ -212,7 +212,7 @@ inicio=async()=>{
   run(db.from('avisos').select().order('criado',{ascending:false}).limit(5)),
   eu?run(db.from('ganhas').select('conquista').eq('usuario',eu.id)):[]
  ]);
- const primeiro=eu?.nome?.trim().split(/\\s+/)[0]||'leitora';
+ const primeiro=eu?.nome?.trim().split(/\s+/)[0]||'leitora';
  app.innerHTML=`
   <section class="scrap-welcome">
    <div class="scrap-copy"><small>✦ CANTINHO OFICIAL DA COMUNIDADE</small>

@@ -46,7 +46,7 @@ body .voa{display:none}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--creme:#211a2b;--ameixa:#f6edf8;--rosa:#6e3f58;--lilas:#493a68;--manteiga:#5c5030;--verde:#3d5238}.c,input,textarea,select{background:#2e243b}button{background:#d9c8f5;border-color:#d9c8f5;color:#2a1c3d}button.l{background:var(--manteiga);border-color:var(--manteiga);color:var(--ameixa)}a{color:#d9c8f5}}
 </style></head><body><div id="m" role="status"></div><nav></nav><main>Abrindo o livro… 🦋</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="Config.js"></script><script src="parte1.js"></script><script src="parte2.js"></script><script src="parte3.js"></script><script src="parte4.js"></script>
+<script src="config.js"></script><script src="parte1.js"></script><script src="parte2.js"></script><script src="parte3.js"></script><script src="parte4.js"></script>
 <script>
 let db, eu=null;
 const $=s=>document.querySelector(s), app=$('main');
@@ -74,7 +74,7 @@ async function rota(){const[h,id]=location.hash.slice(1).split('/');
  return;
 }
  if(eu&&(h==='entrar'||h==='inscrever'))return location.hash='';
- if(eu&&!eu.foto)return semFoto();
+ if(eu&&!eu.foto&&h!=='p'&&h!=='admin')return semFoto();
  if(h==='entrar')return entrar(); if(h==='inscrever')return inscrever();
  if(eu&&eu.status!=='aprovado')return app.innerHTML=`<img class="hero" src="lexy-sono.jpg" alt="Lexy dormindo"><div class="c"><h2>${eu.status==='pendente'?'Sua solicitação está pendente':'Sua solicitação foi recusada'}</h2><p>${eu.status==='pendente'?'A administração vai analisar. Volte em breve 💜':'Fale com a administração do clube.'}</p></div>`;
  if(eu){if(h==='notas')return sininho();if(h==='busca')return busca();if(h==='boasvindas')return boasvindas();if(h==='feed')return feed();if(h==='eventos')return eventos();if(h==='mimos')return mimos();if(h==='votacoes')return votacoes();if(h==='leituras')return leituras(id);if(h==='estante')return estante(id);if(h==='integrantes')return integrantes();if(h==='amizade')return amizade();if(h==='p')return perfil(id);if(h==='admin'&&adm())return painel().then(gestao)}

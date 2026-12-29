@@ -87,12 +87,39 @@ async function inicio(){const[n,av,eq]=await Promise.all([run(db.rpc('total')),r
 async function vitrine(){if(eu||!$('.hero'))return;const l=await run(db.rpc('vitrine'));app.insertAdjacentHTML('beforeend',l.map(o=>`<div class="c"><b>${x(o.tipo)}:</b> ${x(o.titulo)}</div>`).join(''))}
 function entrar(){app.innerHTML=`<h2>Entrar</h2><form id="e">${campo('email','E-mail','','email')}${campo('password','Senha','','password')}<button>Entrar</button></form>`;
  form('e',async d=>{await run(db.auth.signInWithPassword(d));location.hash=''});app.insertAdjacentHTML('beforeend','<p><a onclick="esqueci()">Esqueci minha senha</a></p>')}
-function inscrever(){app.innerHTML=`<h2>Pedir para participar</h2><form id="s">${campo('nome','Nome completo')}${campo('usuario','Nome de usuário')}${campo('email','E-mail','','email')}
- <label>Senha (mínimo 8)<input name="senha" type="password" minlength="8" required></label><label>Foto de perfil<input name="arq" type="file" accept="image/*" required></label>
- ${campo('idade','Idade (mínimo 17)','','number','required min="17"')}${campo('cidade','Cidade e estado')}${campo('generos','Gêneros favoritos')}${campo('livro','Livro favorito')}${campo('redes','Redes sociais (opcional)','','text','')}
- <label>Por que deseja participar?<textarea name="motivo" required></textarea></label><button>Enviar solicitação</button></form>`;
- form('s',async({arq,email,senha,...m})=>{if(arq.size>5e6)return aviso('A foto precisa ter até 5 MB.');
- await run(db.auth.signUp({email,password:senha,options:{data:m}}));await carregar();await enviar(arq);aviso('Solicitação enviada 💜');location.hash=''})}
+function inscrever(){app.innerHTML=`<h2>Pedir para participar</h2><form id="s">
+ ${campo('nome','Nome completo')}
+ ${campo('usuario','Nome de usuário (único)')}
+ ${campo('email','E-mail','','email')}
+ <label>Senha (mínimo 8 caracteres)<input name="senha" type="password" minlength="8" autocomplete="new-password" required></label>
+ <label>Confirmar senha<input name="confirmar" type="password" minlength="8" autocomplete="new-password" required></label>
+ <label>Foto de perfil<input name="arq" type="file" accept="image/*" required></label>
+ <label>Data de nascimento<input name="nascimento" type="date" required max="${new Date().toISOString().slice(0,10)}"></label>
+ <label>Idade calculada automaticamente<input name="idade_exibida" type="text" readonly placeholder="Informe sua data de nascimento"></label>
+ ${sel('papel','Quero participar como',[['integrante','Participante do clube'],['autora','Autora']])}
+ ${campo('cidade','Cidade e estado')}
+ ${campo('generos','Gêneros literários favoritos')}
+ ${campo('livro','Livro favorito')}
+ ${campo('redes','Redes sociais (opcional)','','text','')}
+ ${area('bio','Apresentação pessoal')}
+ <label>Por que deseja participar?<textarea name="motivo" required></textarea></label>
+ <label style="display:flex;gap:9px;align-items:flex-start"><input name="aceite" type="checkbox" required style="width:auto;margin-top:5px"> Li e aceito as regras do clube Páginas &amp; Encantos.</label>
+ <button>Enviar solicitação</button></form>`;
+ const nascimento=$('#s [name=nascimento]'),idade=$('#s [name=idade_exibida]');
+ const calcular=()=>{if(!nascimento.value){idade.value='';return}const d=new Date(nascimento.value+'T00:00:00'),h=new Date();let a=h.getFullYear()-d.getFullYear();if(h.getMonth()<d.getMonth()||(h.getMonth()===d.getMonth()&&h.getDate()<d.getDate()))a--;idade.value=a>=0?a+' anos':''};
+ nascimento.addEventListener('change',calcular);
+ form('s',async({arq,email,senha,confirmar,nascimento,idade_exibida,aceite,...m})=>{
+  if(senha!==confirmar)return aviso('As senhas não são iguais.');
+  if(!nascimento||!aceite)return aviso('Informe seu nascimento e aceite as regras.');
+  const d=new Date(nascimento+'T00:00:00'),hoje=new Date();let idade=hoje.getFullYear()-d.getFullYear();
+  if(hoje.getMonth()<d.getMonth()||(hoje.getMonth()===d.getMonth()&&hoje.getDate()<d.getDate()))idade--;
+  if(idade<17)return aviso('É necessário ter pelo menos 17 anos para se inscrever.');
+  if(!arq||!arq.size)return aviso('Envie uma foto de perfil.');
+  if(arq.size>5e6)return aviso('A foto precisa ter até 5 MB.');
+  m.idade=idade;m.data_nascimento=nascimento;m.aceite_regras=true;m.aceite_em=new Date().toISOString();
+  await run(db.auth.signUp({email,password:senha,options:{data:m}}));
+  await carregar();await enviar(arq);aviso('Solicitação enviada! Aguarde a aprovação da administração. 💜');location.hash='';
+ })}
 function semFoto(){app.innerHTML=`<h2>Falta sua foto</h2><form id="ff"><input name="arq" type="file" accept="image/*" required><button>Enviar foto</button></form>`;
  form('ff',async d=>{await enviar(d.arq);rota()})}
 async function integrantes(){const l=await run(db.from('perfis').select().eq('status','aprovado').order('nome'));

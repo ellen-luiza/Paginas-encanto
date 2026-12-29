@@ -280,7 +280,7 @@ menu=()=>{const ap=eu?.status==='aprovado';document.body.classList.toggle('dentr
 
 inicio=async()=>{
  const [n,av]=await Promise.all([run(db.rpc('total')),run(db.from('avisos').select().order('criado',{ascending:false}).limit(3))]);
- const primeiro=eu?.nome?.trim().split(/\\s+/)[0]||'leitora';
+ const primeiro=eu?.nome?.trim().split(/\s+/)[0]||'leitora';
  app.innerHTML=`
  <section class="entrada-livro">
   <div class="entrada-marca"><span>PÁGINAS &amp; ENCANTOS</span><i>um clube para quem vive muitas histórias</i></div>

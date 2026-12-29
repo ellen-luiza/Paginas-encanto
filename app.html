@@ -169,6 +169,43 @@ header.menu-open #menu-clube{display:grid !important}
 .atalhos-editoriais{max-width:1020px;margin:40px auto 0}.atalhos-editoriais>p{font-size:.67rem;letter-spacing:.2em;color:#9a7e91;font-weight:900;margin-bottom:12px}.atalhos-editoriais a{display:grid;grid-template-columns:45px 1fr 25px;align-items:center;gap:10px;padding:17px 4px;border-bottom:1px solid #e2d7e3;text-decoration:none;color:#55415e;font:600 1.12rem Georgia,serif}.atalhos-editoriais a span{font:800 .68rem Nunito,sans-serif;color:#b18ba5}.atalhos-editoriais a b{color:#98749b}
 .rodape-editorial{max-width:1020px;margin:30px auto 15px;padding-top:15px;border-top:1px solid #e2d7e3;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#72567d;font-size:.65rem;letter-spacing:.14em;font-weight:900}.rodape-editorial span{letter-spacing:0;font-weight:500;color:#9a8795}
 @media(max-width:620px){.capa-editorial{margin:12px 0 0;padding:22px 18px;border-radius:3px 28px 3px 28px;box-shadow:8px 8px 0 #e8def1}.capa-topo{font-size:.56rem}.capa-centro{grid-template-columns:1fr;gap:26px;padding:35px 0 28px}.capa-texto h1{font-size:2.65rem}.capa-mascote img{width:190px}.capa-mascote{grid-row:1}.capa-frase{font-size:.85rem}.painel-editorial{grid-template-columns:1fr;margin-top:32px}.painel-numero{border-right:0;border-bottom:1px solid #d8c9dc;padding:14px 0}.painel-numero strong{font-size:2.3rem}.painel-aviso{padding:17px 0}.atalhos-editoriais{margin-top:32px}.atalhos-editoriais a{font-size:1rem}.rodape-editorial{font-size:.58rem}}
+</style><style>
+/* Redesign integral da home: editorial noturno, sem scrapbook, cartões ou paleta pastel */
+html,body{background:#111c25!important;color:#e9e1d4!important}
+body{background-image:radial-gradient(ellipse at 78% 12%,#263c47 0,transparent 34%),linear-gradient(145deg,#111c25,#17252c 55%,#202a31)!important}
+header{background:#111c25!important;border-bottom:1px solid #a98a5a!important;box-shadow:none!important}
+header b{color:#f1e7d5!important}header small{color:#b9aa94!important}
+header .menu-toggle{background:#b38b58!important;border-color:#b38b58!important;color:#17232a!important;border-radius:3px!important}
+#menu-clube{background:#182832!important;border:1px solid #9b7b50!important;border-radius:3px!important;box-shadow:none!important}
+#menu-clube>button,#menu-clube>details>summary{background:#22343d!important;border:1px solid #4b5b5c!important;color:#f1e7d5!important;border-radius:3px!important}
+#menu-clube .sub{background:#17252c!important;border-color:#806944!important;border-radius:3px!important}
+#menu-clube .sub button{color:#e9dfcf!important}
+main{max-width:1040px!important;width:calc(100% - 28px)!important;background:transparent!important;padding:18px 12px 60px!important}
+.noite-capa{background:#192a33;color:#eee5d6;padding:clamp(22px,5vw,54px);border:1px solid #92764f;position:relative;overflow:hidden}
+.noite-linha,.noite-base{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;font-size:.65rem;letter-spacing:.2em;color:#c4a77a;font-weight:900}
+.noite-linha{padding-bottom:16px;border-bottom:1px solid #806c50}
+.noite-conteudo{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;padding:clamp(36px,6vw,76px) 0}
+.noite-selo{font-size:.7rem;letter-spacing:.2em;color:#c5a16c;font-weight:900}
+.noite-copy h1{font:500 clamp(2.4rem,6vw,4.6rem)/1.03 Georgia,serif;color:#f5eddf;margin:18px 0;max-width:650px}
+.noite-copy>p{max-width:460px;color:#c6c3b9;font-size:1rem;line-height:1.85}
+.noite-acessos{display:grid;gap:0;margin-top:30px;max-width:420px}
+.noite-acessos a{display:flex;justify-content:space-between;gap:15px;padding:14px 0;border-top:1px solid #536064;text-decoration:none;color:#e8d6b6;font-weight:800}
+.noite-acessos a span{color:#c79b5e}
+.noite-arte{position:relative;display:grid;justify-items:center;align-items:center;min-height:290px}
+.noite-orbita{position:absolute;width:min(100%,300px);aspect-ratio:1;border:1px solid #b38b58;border-radius:50%;box-shadow:0 0 0 24px #b38b580b,0 0 0 52px #b38b5808}
+.noite-arte img{position:relative;width:min(78%,245px);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 15px 22px #0009)}
+.noite-arte>span{position:relative;margin-top:10px;color:#c5a16c;font-size:.62rem;letter-spacing:.18em;font-weight:900}
+.noite-base{padding-top:16px;border-top:1px solid #806c50}.noite-base strong{font:500 1.7rem Georgia,serif;color:#f3e4c8}.noite-base small{font:800 .58rem Nunito,sans-serif;letter-spacing:.15em;color:#c5a16c}
+.mural-limpo{display:grid;grid-template-columns:.75fr 1.25fr;gap:25px;margin:48px 0 0;padding:25px 0;border-top:1px solid #526064;border-bottom:1px solid #526064}
+.mural-titulo>span,.mapa-clube>span{font-size:.65rem;letter-spacing:.2em;color:#c5a16c;font-weight:900}
+.mural-titulo h2{font:500 clamp(1.6rem,3vw,2.3rem)/1.15 Georgia,serif;color:#f0e7d9;margin-top:14px}
+.mural-lista article{display:grid;grid-template-columns:35px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid #43535a}
+.mural-lista article>span{font-size:.7rem;color:#c5a16c}.mural-lista h3{font:800 1rem Nunito,sans-serif;color:#f0e7d9;margin:0 0 5px}.mural-lista p,.mural-vazio{color:#bcbdb6;margin:0;line-height:1.65;white-space:pre-wrap}
+.mapa-clube{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;margin:38px 0}
+.mapa-clube>span{grid-column:1/-1;margin-bottom:14px}.mapa-clube a{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid #526064;color:#eee3d1;text-decoration:none;font:500 1.05rem Georgia,serif}.mapa-clube a b{color:#c5a16c}
+.noite-rodape{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:18px 0;border-top:1px solid #526064;color:#c5a16c;font-size:.65rem;letter-spacing:.15em;font-weight:900}.noite-rodape span{color:#aab1ae;letter-spacing:0;font-weight:500}
+.c,.scrap-welcome,.scrap-paper,.scrap-stats>div,.home-orbita,.home-bulletin,.entrada-livro{box-shadow:none!important}
+@media(max-width:620px){main{width:calc(100% - 18px)!important;padding:12px 3px 45px!important}.noite-capa{padding:22px 17px}.noite-conteudo{grid-template-columns:1fr;gap:22px;padding:35px 0 25px}.noite-arte{grid-row:1;min-height:210px}.noite-arte img{width:165px}.noite-orbita{width:205px}.noite-copy h1{font-size:2.65rem}.mural-limpo{grid-template-columns:1fr;gap:5px;margin-top:30px}.mapa-clube{grid-template-columns:1fr;gap:0}.mapa-clube>span{grid-column:auto}.noite-linha{font-size:.56rem}}
 </style></head><body><div id="m" role="status"></div><nav></nav><main>Abrindo o livro… 🦋</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script><script src="parte1.js"></script><script src="parte2.js"></script><script src="parte3.js"></script><script src="parte4.js"></script>
@@ -295,34 +332,28 @@ menu=()=>{const ap=eu?.status==='aprovado';document.body.classList.toggle('dentr
 
 
 inicio=async()=>{
- const [n,av]=await Promise.all([run(db.rpc('total')),run(db.from('avisos').select().order('criado',{ascending:false}).limit(3))]);
+ const [n,av]=await Promise.all([run(db.rpc('total')),run(db.from('avisos').select().order('criado',{ascending:false}).limit(4))]);
  const primeiro=eu?.nome?.trim().split(/\s+/)[0]||'leitora';
  app.innerHTML=`
- <main class="capa-editorial">
-  <div class="capa-topo"><span>P&amp;E / CLUBE DE LEITURA</span><span>EDIÇÃO DE HOJE · ✦</span></div>
-  <section class="capa-centro">
-   <div class="capa-texto">
-    <p class="capa-sobretitulo">UM LUGAR ENTRE HISTÓRIAS</p>
-    <h1>${eu?'Olá, '+x(primeiro)+'.':'Entre. Sua próxima história começa aqui.'}</h1>
-    <p class="capa-descricao">${eu?'Sua estante, suas conversas e suas próximas descobertas continuam esperando por você.':'Um clube independente para dividir leituras, inventar teorias e encontrar gente que ama livros tanto quanto você.'}</p>
-    <div class="capa-links">${eu?'<a href="#p/'+eu.id+'">MEU PERFIL ↗</a><a href="#estante/'+eu.id+'">MINHA ESTANTE ↗</a>':'<a href="#entrar">ENTRAR ↗</a><a href="#inscrever">FAZER PARTE ↗</a>'}</div>
+ <section class="noite-capa">
+  <div class="noite-linha"><span>PÁGINAS &amp; ENCANTOS</span><span>CLUBE DE LEITURA / BR</span></div>
+  <div class="noite-conteudo">
+   <div class="noite-copy">
+    <span class="noite-selo">UM CLUBE, INÚMEROS UNIVERSOS</span>
+    <h1>${eu?'Que bom ter você por aqui, '+x(primeiro)+'.':'Seu próximo mundo começa numa página.'}</h1>
+    <p>${eu?'As histórias continuam. Encontre sua próxima leitura, participe das conversas e descubra o que o clube preparou.':'Leituras compartilhadas, conversas sem fim e experiências criadas por quem ama mergulhar nos livros.'}</p>
+    <div class="noite-acessos">${eu?'<a href="#leituras">Explorar leituras <span>↗</span></a><a href="#p/'+eu.id+'">Abrir meu perfil <span>↗</span></a>':'<a href="#entrar">Já faço parte <span>↗</span></a><a href="#inscrever">Quero entrar no clube <span>↗</span></a>'}</div>
    </div>
-   <figure class="capa-mascote"><img src="lexy-feliz.jpg" alt="Lexy, mascote do Páginas & Encantos"><figcaption>LEXy · guardiã das boas histórias</figcaption></figure>
-  </section>
-  <div class="capa-frase"><span>“Toda leitora carrega um universo na estante.”</span><span>✧</span></div>
- </main>
- <section class="painel-editorial">
-  <div class="painel-numero"><strong>${n}</strong><span>LEITORAS<br>NO CLUBE</span></div>
-  <div class="painel-aviso"><span class="painel-etiqueta">NO MURAL</span>${av.length?av.map(a=>'<article><b>'+x(a.titulo)+'</b><p>'+x(a.texto)+'</p></article>').join(''):'<p class="painel-vazio">Ainda não há comunicados. Quando houver novidade, ela aparece aqui.</p>'}</div>
+   <div class="noite-arte"><div class="noite-orbita"></div><img src="lexy-feliz.jpg" alt="Lexy, mascote do Páginas & Encantos"><span>LEXy / MASCOTE OFICIAL</span></div>
+  </div>
+  <div class="noite-base"><span>UM ESPAÇO PARA LER, SENTIR E IMAGINAR</span><strong>${n.toString().padStart(2,'0')} <small>INTEGRANTES</small></strong></div>
  </section>
- <section class="atalhos-editoriais">
-  <p>CONTINUE A EXPLORAR</p>
-  <a href="#leituras"><span>01</span> Leituras coletivas <b>↗</b></a>
-  <a href="#integrantes"><span>02</span> Conheça as integrantes <b>↗</b></a>
-  <a href="#eventos"><span>03</span> Próximos encontros <b>↗</b></a>
-  <a href="#alem/book"><span>04</span> Experiências literárias <b>↗</b></a>
+ <section class="mural-limpo">
+  <div class="mural-titulo"><span>01 / COMUNICADOS</span><h2>O que acontece no clube</h2></div>
+  <div class="mural-lista">${av.length?av.map((a,i)=>'<article><span>'+String(i+1).padStart(2,'0')+'</span><div><h3>'+x(a.titulo)+'</h3><p>'+x(a.texto)+'</p></div></article>').join(''):'<p class="mural-vazio">Nenhum comunicado novo. Volte em breve para conferir as novidades.</p>'}</div>
  </section>
- <footer class="rodape-editorial">PÁGINAS &amp; ENCANTOS <span>feito de leitoras, para leitoras · 💜</span></footer>`;
+ <section class="mapa-clube"><span>02 / EXPLORE</span><a href="#leituras">Leituras coletivas <b>↗</b></a><a href="#integrantes">Pessoas do clube <b>↗</b></a><a href="#eventos">Agenda literária <b>↗</b></a><a href="#alem/book">Experiências especiais <b>↗</b></a></section>
+ <footer class="noite-rodape">PÁGINAS &amp; ENCANTOS <span>Histórias aproximam pessoas.</span></footer>`;
 };
 function recadinho(t){$('.pop')?.remove();document.body.insertAdjacentHTML('beforeend',`<div class="pop" role="dialog" aria-modal="true"><div><h2>Recadinho da Lexy 🐉</h2><img src="lexy-estrela.jpg" alt="Lexy"><p>${t}</p><button>Fechar</button></div></div>`);$('.pop button').onclick=()=>$('.pop').remove()}
 async function novidades(){if(eu?.status!=='aprovado')return;

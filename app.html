@@ -274,7 +274,7 @@ async function enviar(file){if(file.size>5e6){aviso('A foto precisa ter até 5 M
 async function carregar(){const{data}=await db.auth.getSession();eu=null;
  if(data.session)eu=await run(db.from('perfis').select().eq('id',data.session.user.id).single())}
 function menu(){const ap=eu?.status==='aprovado';
- $('nav').innerHTML=[['','Início'],...(ap?[['integrantes','Integrantes'],['amizade','Mural da Amizade'],['votacoes','Votações'],['leituras','Leituras'],['estante','Estante'],['feed','Feed'],['eventos','Eventos'],['mimos','Mimos'],['busca','Pesquisar'],['p/'+eu.id,'Meu perfil']]:[]),...(adm()?[['admin','Painel']]:[]),...(eu?[['sair','Sair']]:[['entrar','Entrar'],['inscrever','Inscrever-se']])]
+ $('nav').innerHTML=[['','Início'],...(ap?[['integrantes','Integrantes'],['amizade','Mural da Amizade'],['votacoes','Votações'],['leituras','Leituras'],['estante','Estante'],['feed','Feed'],['eventos','Eventos'],['mimos','Rastros da Lexy'],['busca','Pesquisar'],['p/'+eu.id,'Meu perfil']]:[]),...(adm()?[['admin','Painel']]:[]),...(eu?[['sair','Sair']]:[['entrar','Entrar'],['inscrever','Inscrever-se']])]
  .map(([h,t])=>`<button class="l" onclick="location.hash='${h}'">${t}</button>`).join('')}
 async function rota(){const[h,id]=location.hash.slice(1).split('/');
  if(h==='sair'){await db.auth.signOut();eu=null;location.hash='';return}
@@ -421,7 +421,7 @@ depois=async()=>{
  if(s&&cab&&!s.parentElement?.isSameNode(cab))cab.append(s);
 };
  
-// recadinhos dos mimos: achou, ou já tinha sido encontrado
+// caça aos rastros da Lexy: achou, ou já tinha sido encontrado
 async function escolhaLivroDoMes(mimoId,mensagem){
  const livros=await run(db.from('livros').select('id,titulo,autor').order('titulo'));
  if(!livros.length)return recadinho('Você encontrou a Lexy! '+x(mensagem)+'<br><br>A escolha do livro do mês será aberta assim que a administração cadastrar os livros.');

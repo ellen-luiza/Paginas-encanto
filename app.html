@@ -113,7 +113,6 @@ function inscrever(){app.innerHTML=`<h2>Pedir para participar</h2><form id="s">
   if(!nascimento||!aceite)return aviso('Informe seu nascimento e aceite as regras.');
   const d=new Date(nascimento+'T00:00:00'),hoje=new Date();let idade=hoje.getFullYear()-d.getFullYear();
   if(hoje.getMonth()<d.getMonth()||(hoje.getMonth()===d.getMonth()&&hoje.getDate()<d.getDate()))idade--;
-  if(idade<17)return aviso('É necessário ter pelo menos 17 anos para se inscrever.');
   if(!arq||!arq.size)return aviso('Envie uma foto de perfil.');
   if(arq.size>5e6)return aviso('A foto precisa ter até 5 MB.');
   m.idade=idade;m.papel='integrante';m.data_nascimento=nascimento;m.aceite_regras=true;m.aceite_em=new Date().toISOString();
@@ -150,9 +149,9 @@ async function perfil(id){const p=await run(db.from('perfis').select().eq('id',i
  ${l.filter(r=>!r.pai).map(r=>cartao(r,1)+l.filter(f=>f.pai===r.id).reverse().map(f=>cartao(f)).join('')).join('')}`;
  selos(id);ligar(l);form('n',async d=>{await run(db.from('recados').insert({mural:id,texto:d.t}));rota()});
  if(meu)form('ed',async({arq,...d})=>{await run(db.from('perfis').update(d).eq('id',eu.id));if(arq.size)await enviar(arq);aviso('Perfil salvo');rota()})}
-async function painel(){const l=await run(db.from('perfis').select('*,solicitacoes(*)').order('criado',{ascending:false}));
+async function painel(){const l=await run(db.from('perfis').select('*').order('criado',{ascending:false}));
  app.innerHTML=`<h2>Painel</h2><form id="av" class="c">${campo('titulo','Título do comunicado')}<textarea name="texto" aria-label="Texto" required></textarea><button>Publicar comunicado</button></form>`+
- l.filter(p=>p.papel==='integrante').map(p=>{const s=p.solicitacoes||{};return `<div class="c">${img(p)}<b>${x(p.nome)}</b> @${x(p.usuario)}: ${p.status}<p><b>Inscrição:</b> ${x(s.tipo_inscricao||'Participante do clube')}<br><b>Nascimento:</b> ${x(s.data_nascimento||'Não informado')} · ${x(s.idade)} anos<br><b>Cidade:</b> ${x(p.cidade)}<br><b>Gêneros:</b> ${x(p.generos)}<br><b>Livro favorito:</b> ${x(p.livro)}<br><b>Apresentação:</b> ${x(p.bio)}<br><b>Motivo:</b> ${x(s.motivo)}<br><b>Redes:</b> ${x(s.redes)}<br><b>Aceitou as regras:</b> ${s.aceite_regras?'Sim':'Verificar'}</p><button data-q="${p.id}" data-s="aprovado">Aprovar</button> <button class="l" data-q="${p.id}" data-s="recusado">${p.status==='aprovado'?'Suspender':'Recusar'}</button></div>`}).join('');
+ l.filter(p=>p.papel==='integrante').map(p=>{return `<div class="c">${img(p)}<b>${x(p.nome)}</b> @${x(p.usuario)}: ${p.status}<p><b>Inscrição:</b> ${x(p.tipo_inscricao||'Participante do clube')}<br><b>Nascimento:</b> ${x(p.data_nascimento||'Não informado')} · ${x(p.idade)} anos<br><b>Cidade:</b> ${x(p.cidade)}<br><b>Gêneros:</b> ${x(p.generos)}<br><b>Livro favorito:</b> ${x(p.livro)}<br><b>Apresentação:</b> ${x(p.bio)}<br><b>Motivo:</b> ${x(p.motivo)}<br><b>Redes:</b> ${x(p.redes)}<br><b>Aceitou as regras:</b> ${p.aceite_regras?'Sim':'Verificar'}</p><button data-q="${p.id}" data-s="aprovado">Aprovar</button> <button class="l" data-q="${p.id}" data-s="recusado">${p.status==='aprovado'?'Suspender':'Recusar'}</button></div>`}).join('');
  app.querySelectorAll('[data-q]').forEach(b=>b.onclick=async()=>{await run(db.rpc('avaliar',{quem:b.dataset.q,novo:b.dataset.s}));rota()});
  form('av',async d=>{await run(db.from('avisos').insert(d));aviso('Comunicado publicado');rota()})}
 // visual novo, wishlist e recadinhos da Lexy

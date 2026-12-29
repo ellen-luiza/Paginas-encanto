@@ -38,12 +38,15 @@ async function mimos(){
  const historico=meus.map(a=>{const m=a.mimos||{},l=livroEscolhido(a);return `<article class="c"><span style="font-size:1.6rem">${x(m.icone||'🔎')}</span> <b>${x(m.mensagem||'Pista encontrada')}</b><p><small>${new Date(a.quando).toLocaleString('pt-BR')}</small></p>${l?`<p>📚 Livro que você escolheu para o clube: <b>${x(l.titulo)}</b> — ${x(l.autor)}</p>`:''}${m.imagem?`<img src="${x(m.imagem)}" alt="Imagem da pista" style="max-width:100%;border-radius:12px">`:''}${m.certificado?`<button class="l" type="button" data-cert="${x(a.quando)}">Ver lembrança da descoberta</button>`:''}</article>`}).join('');
  const base='<h2>🧭 Rastros da Lexy</h2><p>Pequenos símbolos podem aparecer enquanto você passeia pelo clube. Encontrou um? Toque nele e registre sua descoberta.</p><h3>Seu caderno de descobertas</h3>'+ (historico||'<p>Você ainda não encontrou nenhum rastro. Fique de olho nos detalhes das páginas!</p>');
  if(!adm()){app.innerHTML=base;app.querySelectorAll('[data-cert]').forEach(b=>b.onclick=()=>certificado(b.dataset.cert));return}
- const [ps,all]=await Promise.all([
+ const [ps,all,indicacoes]=await Promise.all([
   run(db.from('perfis').select('id,nome,usuario').eq('status','aprovado').order('nome')),
-  run(db.from('mimos').select('*,achados(quando,perfis(usuario))').order('criado',{ascending:false}))
+  run(db.from('mimos').select('*,achados(quando,perfis(usuario))').order('criado',{ascending:false})),
+  run(db.from('achados').select('livro_escolhido,perfis(usuario)').not('livro_escolhido','is',null))
  ]);
  const pes=ps.map(p=>[p.id,p.nome+' (@'+p.usuario+')']);
- app.innerHTML=base+gaveta('Esconder um novo rastro',`<form id="nm">
+ const contagem=indicacoes.reduce((a,r)=>{a[r.livro_escolhido]=(a[r.livro_escolhido]||0)+1;return a},{});
+ const ranking=livros.filter(l=>contagem[l.id]).sort((a,b)=>contagem[b.id]-contagem[a.id]);
+ app.innerHTML=base+gaveta('Indicações para o livro do mês',ranking.map(l=>'<p><b>'+x(l.titulo)+'</b> — '+x(l.autor)+' · '+contagem[l.id]+' indicação(ões)</p>').join('')||'<p>Nenhuma indicação recebida ainda.</p>')+gaveta('Esconder um novo rastro',`<form id="nm">
   ${campo('icone','Emoji que ficará escondido','🦋')}
   ${area('mensagem','Mensagem que aparece quando encontrarem')}
   ${sel('pagina','Em qual área esconder',['inicio','integrantes','amizade','votacoes','leituras','estante','feed','eventos','conquistas','reacoes','teorias','lexy','portais','alem'].map(i=>[i,({inicio:'Início',integrantes:'Integrantes',amizade:'Mural da Amizade',votacoes:'Votações',leituras:'Leituras coletivas',estante:'Estante',feed:'Feed',eventos:'Eventos',conquistas:'Conquistas',reacoes:'Diário de reações',teorias:'Laboratório de teorias',lexy:'Cantinho da Lexy',portais:'Portais secretos',alem:'Além das Páginas'})[i]]))}

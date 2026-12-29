@@ -257,7 +257,8 @@ inicio=async()=>{
   ${eu?'<section class="scrap-paper"><div class="scrap-heading">✨ Seu clube, suas próximas páginas</div><div class="scrap-shortcuts"><button data-go="leituras">📖 Leituras coletivas</button><button data-go="eventos">🗓️ Eventos</button><button data-go="estante">📚 Minha estante</button><button data-go="mimos">🎁 Mimos secretos</button></div></section>':'<section class="scrap-paper"><div class="scrap-heading">💌 Faça parte da comunidade</div><p>Entre para conhecer as leituras, participar das atividades e encontrar seu cantinho literário.</p><button data-go="inscrever">Quero participar</button></section>'}
  `;
  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
-}function recadinho(t){$('.pop')?.remove();document.body.insertAdjacentHTML('beforeend',`<div class="pop" role="dialog" aria-modal="true"><div><h2>Recadinho da Lexy 🐉</h2><img src="lexy-estrela.jpg" alt="Lexy"><p>${t}</p><button>Fechar</button></div></div>`);$('.pop button').onclick=()=>$('.pop').remove()}
+};
+function recadinho(t){$('.pop')?.remove();document.body.insertAdjacentHTML('beforeend',`<div class="pop" role="dialog" aria-modal="true"><div><h2>Recadinho da Lexy 🐉</h2><img src="lexy-estrela.jpg" alt="Lexy"><p>${t}</p><button>Fechar</button></div></div>`);$('.pop button').onclick=()=>$('.pop').remove()}
 async function novidades(){if(eu?.status!=='aprovado')return;
  const{data}=await db.from('presentes').select('id,para').gte('dia',new Date(Date.now()-3*864e5).toISOString().slice(0,10)).order('id',{ascending:false}).limit(20);
  if(!data?.length)return;const k='presente-'+eu.id;let v=0;try{v=+localStorage.getItem(k)||0}catch{}

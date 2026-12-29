@@ -44,6 +44,47 @@ body .voa{display:none}
 @keyframes asa{to{transform:scaleX(.35)}}@keyframes pisca{0%,100%{opacity:0}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--creme:#211a2b;--ameixa:#f6edf8;--rosa:#6e3f58;--lilas:#493a68;--manteiga:#5c5030;--verde:#3d5238}.c,input,textarea,select{background:#2e243b}button{background:#d9c8f5;border-color:#d9c8f5;color:#2a1c3d}button.l{background:var(--manteiga);border-color:var(--manteiga);color:var(--ameixa)}a{color:#d9c8f5}}
+</style><style>
+:root{color-scheme:light;--rosa:#f6dce8;--lilas:#d9c9f2;--manteiga:#f8e8a7;--creme:#fffdf7;--verde:#e6eddf;--ameixa:#51354f;--papel:#fffaf0}
+html{background:#f8f5ec}
+body{color:var(--ameixa);background-color:#f8f5ec;background-image:radial-gradient(#d8cbb2 1px,transparent 1px),radial-gradient(#e8dced 1px,transparent 1px);background-position:0 0,12px 12px;background-size:24px 24px}
+header{background:rgba(255,253,247,.96);border-bottom:2px solid #e5d5bd;box-shadow:0 3px 16px #5a3c4b12;padding:12px max(16px,calc((100% - 900px)/2))}
+header>img{width:58px;height:58px;border:2px solid #ead8ba;border-radius:50%}
+header b{color:#56364d;font-size:1.25rem}
+header small{color:#927b83}
+nav{gap:8px;margin-top:8px}
+nav button,nav summary{background:#f8e8d8;border:1px solid #ead5bb;color:#684650;border-radius:15px;padding:9px 14px;font-weight:800}
+nav details[open]>summary,nav button:hover{background:#e7d9f5;color:#513b68}
+nav details{position:relative}
+.sub{top:calc(100% + 8px);left:0;right:auto;min-width:240px;z-index:30;background:#fffdf7;border:1px solid #e5d5bd;box-shadow:0 12px 32px #39263a20;border-radius:20px}
+main{max-width:820px;width:calc(100% - 24px);padding:18px 16px 60px;margin:14px auto;background:transparent;border-radius:0}
+h1,h2,h3{color:#57384d}
+.scrap-welcome{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:190px;margin:12px 0 20px;padding:24px 22px;background:#fff5e5;border:2px solid #e5d0a5;border-radius:26px;box-shadow:0 5px 0 #eadfc8,0 10px 24px #684e4010;overflow:hidden}
+.scrap-welcome:before,.scrap-paper:before{content:"";position:absolute;top:-9px;left:14%;width:130px;height:25px;background:#e9aebe;opacity:.85;transform:rotate(-2deg)}
+.scrap-copy{flex:1;min-width:0}.scrap-copy small{font-weight:900;letter-spacing:.04em;color:#9a6548}
+.scrap-copy h1{font:800 clamp(1.7rem,5vw,2.4rem)/1.15 Nunito,sans-serif;margin:12px 0;color:#56364d}
+.scrap-copy p{margin:0;color:#806b70;font-size:1.05rem}
+.scrap-welcome img{width:118px;height:118px;object-fit:contain;border-radius:22px;flex:0 0 auto}
+.scrap-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px auto 22px;max-width:520px}
+.scrap-stats>div{display:grid;justify-items:center;gap:2px;padding:16px;background:#fff0d2;border:1px dashed #d9c39a;border-radius:22px}
+.scrap-stats>div+div{background:#fbe7e8}
+.scrap-stats span{font-size:1.4rem}.scrap-stats b{font:800 2rem 'Young Serif',Georgia,serif;color:#56364d}.scrap-stats small{font-weight:800;color:#806b70}
+.scrap-paper{position:relative;margin:22px 0;padding:22px 18px 18px;background:#fffefa;border:2px solid #e5d5b7;border-radius:24px;box-shadow:0 5px 0 #e8dfcc,0 10px 22px #604b3b0c}
+.scrap-paper:before{left:12%;top:-10px;background:#d5c2ed}
+.scrap-heading{font:800 1.35rem Nunito,sans-serif;color:#634354;padding-bottom:12px;border-bottom:1px dashed #d9c8b4}
+.scrap-note{margin:14px 0 0;padding:14px 16px;background:#fff7e9;border:1px dashed #dfcda9;border-radius:18px}
+.scrap-note h3{font:800 1.05rem Nunito,sans-serif;margin:0 0 6px}.scrap-note p{margin:0;color:#806b70;white-space:pre-wrap}
+.scrap-empty{color:#927b83}.scrap-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.scrap-shortcuts button{background:#f3e9fb;color:#5a426b;border:1px solid #dfd0ef;border-radius:16px;padding:13px 10px}
+.scrap-shortcuts button:nth-child(2n){background:#fff0e2;color:#754f48;border-color:#ead5bb}
+.c{position:relative;margin:18px 0;padding:17px 18px;background:#fffefa;border:1.5px solid #e5d5b7;border-left:4px solid #d6c4ec;border-radius:18px;box-shadow:0 4px 0 #e9e0d1;overflow-wrap:anywhere}
+.c:nth-of-type(3n+2){border-left-color:#e9b4c6}.c:nth-of-type(3n){border-left-color:#e8d28a}
+button{background:#d9c9f2;border-color:#d9c9f2;color:#4f3b63;font-weight:800}
+button.l{background:#fff0df;border-color:#ead5bb;color:#684650}
+input,textarea,select{background:#fffefa;border-color:#dfcde9;color:#56364d}
+#m:not(:empty){background:#fff0d2;color:#684650;border:1px solid #e4cda5;box-shadow:0 8px 24px #3b27351a}
+@media(max-width:520px){header{padding:10px 12px}main{width:calc(100% - 16px);padding:12px 8px 48px}.scrap-welcome{padding:20px 16px;min-height:150px}.scrap-welcome img{width:88px;height:88px}.scrap-shortcuts{grid-template-columns:1fr 1fr}.sub{left:auto;right:0}}
+@media(prefers-color-scheme:dark){body{color:var(--ameixa);background-color:#f8f5ec}header,main,.c,.scrap-paper{color:var(--ameixa);background-color:#fffefa}button{background:#d9c9f2;border-color:#d9c9f2;color:#4f3b63}input,textarea,select{background:#fffefa;color:#56364d}}
 </style></head><body><div id="m" role="status"></div><nav></nav><main>Abrindo o livro… 🦋</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script><script src="parte1.js"></script><script src="parte2.js"></script><script src="parte3.js"></script><script src="parte4.js"></script>
@@ -60,7 +101,8 @@ function form(id,fn){const f=$('#'+id);f.onsubmit=async e=>{e.preventDefault();c
  try{await fn(Object.fromEntries(new FormData(f)))}finally{b.disabled=false}}}
 async function enviar(file){if(file.size>5e6){aviso('A foto precisa ter até 5 MB.');throw 0}
  const nome=eu.id+'/'+Date.now();await run(db.storage.from('fotos').upload(nome,file,{contentType:file.type}));
- await run(db.from('perfis').update({foto:db.storage.from('fotos').getPublicUrl(nome).data.publicUrl}).eq('id',eu.id))}
+ const url=db.storage.from('fotos').getPublicUrl(nome).data.publicUrl;
+ await run(db.rpc('atualizar_foto',{url}))}
 async function carregar(){const{data}=await db.auth.getSession();eu=null;
  if(data.session)eu=await run(db.from('perfis').select().eq('id',data.session.user.id).single())}
 function menu(){const ap=eu?.status==='aprovado';
@@ -164,13 +206,29 @@ menu=()=>{const ap=eu?.status==='aprovado';document.body.classList.toggle('dentr
  const gr=(t,l)=>`<details name="g"><summary>${t}</summary><div class="sub">${l.map(bt).join('')}</div></details>`;
  $('nav').innerHTML=bt(['','Início'])+(ap?gr('Clube',[['leituras','Leituras coletivas'],['eventos','Eventos'],['votacoes','Votações']])+gr('Livros',[['estante','Estante'],['busca','Pesquisar']])+gr('Comunidade',[['feed','Feed'],['amizade','Mural da Amizade'],['integrantes','Integrantes']])+gr('Meu cantinho',[['p/'+eu.id,'Meu perfil'],['mimos','Mimos']]):'')+(adm()?bt(['admin','Painel']):'')+(eu?bt(['sair','Sair']):bt(['entrar','Entrar'])+bt(['inscrever','Quero participar']))};
 
-const ini0=inicio;
-inicio=async()=>{await ini0();if(eu?.status!=='aprovado'||location.hash.slice(1))return;
- const[l,g]=await Promise.all([run(db.from('estante').select('id').eq('usuario',eu.id).eq('status','Lidos')),run(db.from('ganhas').select('usuario').eq('usuario',eu.id))]);
- const h=$('.hero');if(!h)return;const t=h.nextElementSibling;t.nextElementSibling.remove();t.remove();
- h.insertAdjacentHTML('afterend',`<div class="c ola"><div><small>✦ Cantinho oficial do clube</small><h1>Oi, ${x(eu.nome.split(' ')[0])}! 💜</h1>Que tal abrir uma nova página hoje?</div></div><div class="luzes"></div><div class="tiles"><div>📖<b>${l.length}</b>Livros lidos</div><div>✦<b>${g.length}</b>Conquistas</div></div>`)};
-
-function recadinho(t){$('.pop')?.remove();document.body.insertAdjacentHTML('beforeend',`<div class="pop" role="dialog" aria-modal="true"><div><h2>Recadinho da Lexy 🐉</h2><img src="lexy-estrela.jpg" alt="Lexy"><p>${t}</p><button>Fechar</button></div></div>`);$('.pop button').onclick=()=>$('.pop').remove()}
+inicio=async()=>{
+ const [n,av,g]=await Promise.all([
+  run(db.rpc('total')),
+  run(db.from('avisos').select().order('criado',{ascending:false}).limit(5)),
+  eu?run(db.from('ganhas').select('conquista').eq('usuario',eu.id)):[]
+ ]);
+ const primeiro=eu?.nome?.trim().split(/\\s+/)[0]||'leitora';
+ app.innerHTML=`
+  <section class="scrap-welcome">
+   <div class="scrap-copy"><small>✦ CANTINHO OFICIAL DA COMUNIDADE</small>
+    <h1>${eu?'Oi, '+x(primeiro)+'! 💜':'Bem-vinda ao Páginas &amp; Encantos! 🦋'}</h1>
+    <p>${eu?'Que tal abrir uma nova página hoje?':'Um clube para compartilhar histórias, leituras e encantos.'}</p>
+   </div>
+   <img src="lexy-feliz.jpg" alt="Lexy, mascote do clube">
+  </section>
+  ${eu?'<section class="scrap-stats"><div><span>📚</span><b>'+n+'</b><small>Integrantes</small></div><div><span>✦</span><b>'+g.length+'</b><small>Insígnias</small></div></section>':''}
+  <section class="scrap-paper"><div class="scrap-heading">📣 Avisos do clube</div>
+   ${av.map(a=>'<article class="scrap-note"><h3>'+x(a.titulo)+'</h3><p>'+x(a.texto)+'</p></article>').join('')||'<p class="scrap-empty">Nenhum comunicado por enquanto. 💌</p>'}
+  </section>
+  ${eu?'<section class="scrap-paper"><div class="scrap-heading">✨ Seu clube, suas próximas páginas</div><div class="scrap-shortcuts"><button data-go="leituras">📖 Leituras coletivas</button><button data-go="eventos">🗓️ Eventos</button><button data-go="estante">📚 Minha estante</button><button data-go="mimos">🎁 Mimos secretos</button></div></section>':'<section class="scrap-paper"><div class="scrap-heading">💌 Faça parte da comunidade</div><p>Entre para conhecer as leituras, participar das atividades e encontrar seu cantinho literário.</p><button data-go="inscrever">Quero participar</button></section>'}
+ `;
+ app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
+}function recadinho(t){$('.pop')?.remove();document.body.insertAdjacentHTML('beforeend',`<div class="pop" role="dialog" aria-modal="true"><div><h2>Recadinho da Lexy 🐉</h2><img src="lexy-estrela.jpg" alt="Lexy"><p>${t}</p><button>Fechar</button></div></div>`);$('.pop button').onclick=()=>$('.pop').remove()}
 async function novidades(){if(eu?.status!=='aprovado')return;
  const{data}=await db.from('presentes').select('id,para').gte('dia',new Date(Date.now()-3*864e5).toISOString().slice(0,10)).order('id',{ascending:false}).limit(20);
  if(!data?.length)return;const k='presente-'+eu.id;let v=0;try{v=+localStorage.getItem(k)||0}catch{}
@@ -187,9 +245,12 @@ perfil=async id=>{await perf0(id);
   const{error}=await db.from('presentes').insert({para:id});
   aviso(!error?'A Lexy vai avisar o clube 🎁':error.code==='23505'?'Você já avisou hoje 💜':'Não deu certo: '+error.message);novidades()}};
 
-const dep0=depois;
-depois=async()=>{await dep0();const s=$('#sino');if(s)cab.insertBefore(s,$('#bm'));await novidades()};
-
+depois=async()=>{
+ if(eu?.status!=='aprovado')return;
+ const s=$('#sino');
+ if(s&&cab&&!s.parentElement?.isSameNode(cab))cab.append(s);
+};
+ 
 // recadinhos dos mimos: achou, ou já tinha sido encontrado
 procurar=async()=>{document.querySelectorAll('.mimo').forEach(e=>e.remove());if(eu?.status!=='aprovado')return;
  const pag=()=>location.hash.slice(1).split('/')[0]||'inicio',p=pag(),k='mimos-vistos-'+eu.id;

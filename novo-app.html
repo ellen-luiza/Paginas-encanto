@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#f8f0ff">
+
+<title>Páginas & Encantos</title>
+
+<style>
+
+:root {
+
+  --purple:#9574bd;
+
+  --deep:#70518f;
+
+  --lilac:#dfc9f3;
+
+  --pink:#f6dce9;
+
+  --cream:#fffaf5;
+
+  --gold:#e7c879;
+
+  --ink:#665477;
+
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+
+  margin:0;
+
+  min-height:100vh;
+
+  font-family:Georgia,serif;
+
+  color:var(--ink);
+
+  background:
+
+    radial-gradient(ellipse at 12% 15%,#f0e1ff 0,transparent 35%),
+
+    radial-gradient(ellipse at 90% 65%,#fce5ef 0,transparent 35%),
+
+    linear-gradient(145deg,#fffaf8,#f8f1ff 55%,#fff8f0);
+
+  overflow-x:hidden;
+
+}
+
+/* FUNDO MÁGICO */
+
+.magia {
+
+  position:fixed;
+
+  inset:0;
+
+  overflow:hidden;
+
+  pointer-events:none;
+
+  z-index:0;
+
+}
+
+.brilho {
+
+  position:absolute;
+
+  top:-25px;
+
+  color:#d5b3ed;
+
+  opacity:0;
+
+  animation: cair linear infinite;
+
+  text-shadow:0 0 10px #fff;
+
+}
+
+@keyframes cair {
+
+  0% { transform:translateY(-20px) rotate(0deg);opacity:0; }
+
+  10% { opacity:.85; }
+
+  85% { opacity:.75; }
+
+  100% { transform:translateY(110vh) rotate(300deg);opacity:0; }
+
+}
+
+.borboleta {
+
+  position:absolute;
+
+  font-size:25px;
+
+  opacity:.7;
+
+  animation: voar 16s ease-in-out infinite alternate;
+
+  filter:drop-shadow(0 0 8px #d7b8ed);
+
+}
+
+.borboleta:nth-child(1) {
+
+  top:20%;left:-40px;
+
+  animation-duration:19s;
+
+}
+
+.borboleta:nth-child(2) {
+
+  top:65%;right:-40px;
+
+  animation-duration:22s;
+
+  animation-delay:2s;
+
+}
+
+.borboleta:nth-child(3) {
+
+  top:85%;left:20%;
+
+  font-size:19px;
+
+  animation-duration:25s;
+
+  animation-delay:4s;
+
+}
+
+.borboleta:nth-child(4) {
+
+  top:35%;right:15%;
+
+  font-size:18px;
+
+  animation-duration:21s;
+
+  animation-delay:1s;
+
+}
+
+@keyframes voar {
+
+  0% { transform:translate(0,0) rotate(-15deg); }
+
+  35% { transform:translate(100px,-60px) rotate(15deg); }
+
+  70% { transform:translate(180px,35px) rotate(-10deg); }
+
+  100% { transform:translate(260px,-45px) rotate(15deg); }
+
+}
+
+main,header,footer { position:relative;z-index:1; }
+
+/* MENU */
+
+header {
+
+  position:sticky;
+
+  top:0;
+
+  z-index:10;
+
+  padding:12px 5%;
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  gap:15px;
+
+  background:#fffaf5d9;
+
+  backdrop-filter:blur(16px);
+
+  border-bottom:1px solid #e9d9ef;
+
+  box-shadow:0 4px 20px #9b79b010;
+
+}
+
+.marca {
+
+  display:flex;
+
+  align-items:center;
+
+  gap:9px;
+
+  color:var(--deep);
+
+  font-size:19px;
+
+  font-weight:bold;
+
+  white-space:nowrap;
+
+}
+
+.marca img {
+
+  width:48px;
+
+  height:48px;
+
+  object-fit:contain;
+
+}
+
+nav {
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  gap:22px;
+
+}
+
+nav a {
+
+  color:var(--ink);
+
+  font:12px Arial,sans-serif;
+
+  text-decoration:none;
+
+  transition:.3s;
+
+}
+
+nav a:hover { color:var(--purple); }
+
+.acoes {
+
+  display:flex;
+
+  align-items:center;
+
+  gap:9px;
+
+}
+
+.botao {
+
+  display:inline-flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  padding:12px 22px;
+
+  border:1px solid #d9c5eb;
+
+  border-radius:30px;
+
+  color:var(--deep);
+
+  background:#fffaf9;
+
+  text-decoration:none;
+
+  font:13px Arial,sans-serif;
+
+  transition:.3s;
+
+  box-shadow:0 4px 12px #9b79b015;
+
+}
+
+.botao:hover {
+
+  transform:translateY(-3px);
+
+  box-shadow:0 7px 18px #9b79b030;
+
+}
+
+.botao.principal {
+
+  background:linear-gradient(135deg,#a98bcf,#8463aa);
+
+  border-color:transparent;
+
+  color:white;
+
+}
+
+/* APRESENTAÇÃO */
+
+main {
+
+  max-width:1180px;
+
+  margin:auto;
+
+  padding:50px 25px;
+
+}
+
+.hero {
+
+  min-height:530px;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  gap:35px;
+
+  padding:45px;
+
+  position:relative;
+
+  overflow:hidden;
+
+  border:1px solid #eadcf1;
+
+  border-radius:35px;
+
+  background:
+
+    radial-gradient(circle at 80% 20%,#fff9d9a8,transparent 28%),
+
+    linear-gradient(125deg,#f1e7faeF,#fceaf2ed 55%,#fff3dced);
+
+  box-shadow:0 18px 55px #a889bd18;
+
+}
+
+.hero::before {
+
+  content:"✧";
+
+  position:absolute;
+
+  top:30px;
+
+  right:40%;
+
+  font-size:30px;
+
+  color:#d7b76c;
+
+  animation:cintilar 3s infinite alternate;
+
+}
+
+.hero::after {
+
+  content:"✦";
+
+  position:absolute;
+
+  bottom:35px;
+
+  left:48%;
+
+  font-size:25px;
+
+  color:#c5a0e2;
+
+  animation:cintilar 2.5s infinite alternate;
+
+}
+
+@keyframes cintilar {
+
+  from { opacity:.3;transform:scale(.8); }
+
+  to { opacity:1;transform:scale(1.3); }
+
+}
+
+.hero-texto {
+
+  max-width:570px;
+
+  position:relative;
+
+  z-index:2;
+
+}
+
+.sobretitulo {
+
+  color:#9675b4;
+
+  text-transform:uppercase;
+
+  letter-spacing:3px;
+
+  font:11px Arial,sans-serif;
+
+}
+
+h1 {
+
+  font-size:clamp(35px,5vw,57px);
+
+  line-height:1.15;
+
+  font-weight:normal;
+
+  color:#75558e;
+
+  margin:22px 0;
+
+}
+
+h1 span { color:#b58ab9; }
+
+.hero-texto p {
+
+  color:#786b83;
+
+  font:15px/1.9 Arial,sans-serif;
+
+  max-width:480px;
+
+}
+
+.hero-botoes {
+
+  display:flex;
+
+  gap:12px;
+
+  flex-wrap:wrap;
+
+  margin-top:30px;
+
+}
+
+.hero-arte {
+
+  position:relative;
+
+  width:40%;
+
+  min-width:240px;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+}
+
+.orbita {
+
+  width:310px;
+
+  height:310px;
+
+  border-radius:50%;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  background:
+
+    radial-gradient(circle,#fffdf7 0,#f6e9fa 58%,#e6d5f1 100%);
+
+  border:1px solid #e6d2ee;
+
+  box-shadow:
+
+    0 0 0 14px #ffffff50,
+
+    0 0 50px #cba9e866;
+
+  animation:flutuar 5s ease-in-out infinite;
+
+}
+
+.orbita img {
+
+  width:85%;
+
+  height:85%;
+
+  object-fit:contain;
+
+  filter:drop-shadow(0 12px 15px #9372aa40);
+
+}
+
+@keyframes flutuar {
+
+  0%,100% { transform:translateY(0); }
+
+  50% { transform:translateY(-12px); }
+
+}
+
+.estrela {
+
+  position:absolute;
+
+  color:#d7b96e;
+
+  font-size:25px;
+
+}
+
+.estrela.um { top:15%;right:3%; }
+
+.estrela.dois { bottom:10%;left:5%;font-size:18px; }
+
+/* MENSAGEM */
+
+.mensagem {
+
+  text-align:center;
+
+  padding:85px 15px 65px;
+
+}
+
+.mensagem .decoracao {
+
+  color:#bd9bd7;
+
+  letter-spacing:12px;
+
+  font-size:19px;
+
+}
+
+.mensagem h2 {
+
+  color:#8865a6;
+
+  font-size:29px;
+
+  font-weight:normal;
+
+  margin:18px 0;
+
+}
+
+.mensagem p {
+
+  max-width:650px;
+
+  margin:auto;
+
+  color:#82748b;
+
+  font:14px/2 Arial,sans-serif;
+
+}
+
+/* PARTICIPAR */
+
+.participar {
+
+  text-align:center;
+
+  padding:45px 20px;
+
+  border-radius:28px;
+
+  border:1px solid #ebdced;
+
+  background:linear-gradient(120deg,#fffaf7,#f8edfb,#fff4ef);
+
+  box-shadow:0 12px 35px #9b79b010;
+
+}
+
+.participar h2 {
+
+  font-size:27px;
+
+  font-weight:normal;
+
+  color:#805f9d;
+
+}
+
+.participar p {
+
+  font:14px/1.8 Arial,sans-serif;
+
+  color:#82748b;
+
+  margin-bottom:24px;
+
+}
+
+footer {
+
+  padding:40px 15px;
+
+  text-align:center;
+
+  color:#a18cae;
+
+  font:12px Arial,sans-serif;
+
+}
+
+@media(max-width:850px) {
+
+  header { flex-wrap:wrap; }
+
+  nav {
+
+    order:3;
+
+    width:100%;
+
+    gap:16px;
+
+    flex-wrap:wrap;
+
+    padding:7px 0;
+
+  }
+
+  .hero {
+
+    flex-direction:column-reverse;
+
+    text-align:center;
+
+    padding:35px 20px;
+
+    gap:25px;
+
+  }
+
+  .hero-texto p { margin:auto; }
+
+  .hero-botoes { justify-content:center; }
+
+  .hero-arte { width:100%;min-width:0; }
+
+  .orbita { width:230px;height:230px; }
+
+}
+
+@media(max-width:480px) {
+
+  header { padding:10px 13px; }
+
+  .marca { font-size:15px; }
+
+  .marca img { width:39px;height:39px; }
+
+  .acoes { gap:5px; }
+
+  .botao { padding:10px 13px;font-size:12px; }
+
+  nav { gap:12px; }
+
+  nav a { font-size:11px; }
+
+  main { padding:25px 12px; }
+
+  .hero { min-height:0;border-radius:25px; }
+
+  h1 { font-size:36px; }
+
+  .mensagem { padding:60px 10px; }
+
+  .mensagem h2 { font-size:24px; }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  *,*::before,*::after {
+
+    animation:none!important;
+
+    scroll-behavior:auto!important;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="magia" id="magia">
+
+  <span class="borboleta">🦋</span>
+
+  <span class="borboleta">🦋</span>
+
+  <span class="borboleta">🦋</span>
+
+  <span class="borboleta">🦋</span>
+
+</div>
+
+<header>
+
+  <div class="marca">
+
+    <img src="lexy-capa.jpg" alt="Lexy">
+
+    Páginas & Encantos
+
+  </div>
+
+  <nav>
+
+    <a href="#inicio">Início</a>
+
+    <a href="#clube">Nosso clube</a>
+
+    <a href="#participar">Faça parte</a>
+
+    <a href="#autoras">Autoras</a>
+
+  </nav>
+
+  <div class="acoes">
+
+    <a class="botao" href="#entrar">Entrar</a>
+
+    <a class="botao principal" href="#participar">Fazer parte</a>
+
+  </div>
+
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+
+  <div class="hero-texto">
+
+    <span class="sobretitulo">✧ Um universo entre páginas ✧</span>
+
+    <h1>
+
+      Existem mundos que só encontramos
+
+      <span>quando abrimos um livro.</span>
+
+    </h1>
+
+    <p>
+
+      Seja bem-vinda ao Páginas & Encantos.
+
+      Um lugar onde histórias aproximam pessoas,
+
+      amizades florescem e cada leitura se transforma
+
+      em uma nova aventura.
+
+    </p>
+
+    <div class="hero-botoes">
+
+      <a class="botao principal" href="#participar">
+
+        ✨ Fazer parte
+
+      </a>
+
+      <a class="botao" href="#clube">
+
+        Conhecer nosso clube
+
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="hero-arte">
+
+    <span class="estrela um">✧</span>
+
+    <span class="estrela dois">✦</span>
+
+    <div class="orbita">
+
+      <img src="lexy-capa.jpg" alt="Lexy, mascote oficial">
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="mensagem" id="clube">
+
+  <div class="decoracao">✧ 🦋 ✧</div>
+
+  <h2>Um cantinho feito de histórias e magia</h2>
+
+  <p>
+
+    Aqui os livros são apenas o começo. Nosso universo
+
+    é feito de leitores apaixonados, autoras talentosas,
+
+    descobertas inesperadas e momentos que merecem
+
+    ser guardados para sempre.
+
+  </p>
+
+</section>
+
+<section class="participar" id="participar">
+
+  <div class="decoracao">✦ ✧ 🦋 ✧ ✦</div>
+
+  <h2>Seu próximo capítulo começa aqui.</h2>
+
+  <p>
+
+    Venha descobrir tudo o que o nosso universo literário
+
+    preparou para você.
+
+  </p>
+
+  <a class="botao principal" href="#entrar">
+
+    Fazer parte do Páginas & Encantos
+
+  </a>
+
+</section>
+
+</main>
+
+<footer>
+
+  ✧ Páginas & Encantos ✧
+
+  <br><br>
+
+  Feito com carinho, magia e muitas histórias. 💜
+
+</footer>
+
+<script>
+
+const magia = document.getElementById("magia");
+
+const simbolos = ["✧","✦","⋆","·","✩"];
+
+for(let i=0;i<32;i++){
+
+  const brilho=document.createElement("span");
+
+  brilho.className="brilho";
+
+  brilho.textContent=simbolos[Math.floor(Math.random()*simbolos.length)];
+
+  brilho.style.left=Math.random()*100+"%";
+
+  brilho.style.fontSize=(8+Math.random()*13)+"px";
+
+  brilho.style.animationDuration=(8+Math.random()*14)+"s";
+
+  brilho.style.animationDelay=(-Math.random()*20)+"s";
+
+  magia.appendChild(brilho);
+
+}
+
+</script>
+
+</body>
+
+</html>

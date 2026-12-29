@@ -110,6 +110,32 @@ header.menu-open #menu-clube{display:grid !important}
  #menu-clube .sub{grid-column:1/-1}
 }
 @media(max-width:360px){header .menu-label{display:none}header .menu-toggle{width:46px;padding:0}}
+</style><style>
+/* Identidade própria da página inicial: biblioteca astral */
+.home-orbita{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(220px,.9fr);align-items:center;gap:18px;min-height:340px;padding:30px 24px;margin:14px 0 22px;background:linear-gradient(135deg,#eee5fb 0%,#f9edf2 52%,#fff2d9 100%);border:1px solid #ded0eb;border-radius:34px;position:relative;overflow:hidden}
+.home-orbita:after{content:"";position:absolute;width:260px;height:260px;border:1px dashed #bca8d5;border-radius:50%;right:4%;top:12%;opacity:.55;pointer-events:none}
+.home-intro{position:relative;z-index:1}.home-kicker,.home-section-title>span{font-size:.72rem;letter-spacing:.16em;font-weight:900;color:#98739e}
+.home-intro h1{font:800 clamp(1.8rem,4.5vw,2.75rem)/1.13 Nunito,sans-serif;color:#513b62;margin:15px 0}
+.home-intro>p{max-width:440px;color:#756578;font-size:1.02rem}
+.home-counter{display:flex;align-items:center;gap:10px;margin-top:22px;color:#76657a}.home-counter strong{font:800 1.7rem 'Young Serif',Georgia,serif;color:#74558f}.home-counter span{font-size:.86rem;font-weight:800}
+.home-mascot-wrap{position:relative;z-index:1;display:grid;justify-items:center;align-content:center;min-height:250px}
+.home-mascot-wrap img{width:min(245px,100%);aspect-ratio:1;object-fit:contain;border-radius:50%;background:#fffaf5;border:9px solid #fffaf5;box-shadow:0 0 0 2px #d8c6e9,0 18px 34px #5c426b20}
+.home-mascot-caption{margin-top:13px;padding:7px 14px;border-radius:99px;background:#fffaf5;color:#795b7d;font-size:.82rem;font-weight:900}
+.home-star{position:absolute;color:#c18eb3;font-size:2rem}.star-a{top:8%;right:12%}.star-b{bottom:13%;left:8%}
+.home-bulletin{position:relative;margin:22px 0;padding:25px 25px 22px;background:#fffdf7;border:1px solid #e8d9c4;border-radius:8px 24px 24px 24px;box-shadow:0 8px 24px #624a3610}
+.home-bulletin:before{content:"";position:absolute;left:24px;top:-9px;width:84px;height:18px;background:#e9bfd0;transform:rotate(-3deg);opacity:.9}
+.home-bulletin-label{font-size:.75rem;letter-spacing:.1em;font-weight:900;color:#987052}
+.home-bulletin h2{font:800 clamp(1.3rem,3vw,1.8rem)/1.2 Nunito,sans-serif;margin:13px 0 8px;color:#62465b}
+.home-bulletin>p,.home-bulletin article p{color:#806f75;margin:0;white-space:pre-wrap}
+.home-sign{display:block;text-align:right;margin-top:18px;color:#9b7893;font-size:.84rem;font-weight:900}
+.home-discover{margin:30px 0}.home-section-title{text-align:center;margin-bottom:18px}.home-section-title h2{font:800 clamp(1.4rem,3vw,1.9rem) Nunito,sans-serif;margin:7px 0;color:#5d4666}.home-section-title p{color:#8c7c83;margin:0}
+.home-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.home-feature{display:flex;align-items:flex-start;gap:12px;min-height:105px;padding:16px;background:#fffdf9;border:1px solid #e7dced;border-radius:20px}
+.home-feature:nth-child(3n+2){background:#fff7ed;border-color:#efdfc9}.home-feature>span{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:14px;background:#eee5fa;font-size:1.35rem}
+.home-feature h3{font:900 .98rem Nunito,sans-serif;margin:2px 0 5px;color:#634d6a}.home-feature p{font-size:.86rem;line-height:1.4;margin:0;color:#887a83}
+.home-news article{padding:12px 0;border-top:1px dashed #e4d6c4}.home-news article h3{font:900 1rem Nunito,sans-serif;margin:0 0 5px}
+.home-member{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 20px;margin:20px 0;background:#eee6f7;border-radius:22px}.home-member>p{font-weight:900;margin:0;color:#5e466b}.home-member .home-counter{margin:0}.home-footnote{text-align:center;color:#9b8993;font-size:.8rem;margin:28px 0 12px}
+@media(max-width:600px){.home-orbita{grid-template-columns:1fr;gap:2px;padding:24px 18px;min-height:0;text-align:center}.home-intro>p{margin-left:auto;margin-right:auto}.home-counter{justify-content:center}.home-mascot-wrap{min-height:190px}.home-mascot-wrap img{width:185px}.home-orbita:after{width:205px;height:205px;right:calc(50% - 102px);top:auto;bottom:7%}.home-feature-grid{grid-template-columns:1fr}.home-feature{min-height:0}.home-bulletin{padding:22px 18px}.home-member{justify-content:center;text-align:center}}
 </style></head><body><div id="m" role="status"></div><nav></nav><main>Abrindo o livro… 🦋</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script><script src="parte1.js"></script><script src="parte2.js"></script><script src="parte3.js"></script><script src="parte4.js"></script>
@@ -236,26 +262,16 @@ menu=()=>{const ap=eu?.status==='aprovado';document.body.classList.toggle('dentr
 
 
 inicio=async()=>{
- const [n,av,g]=await Promise.all([
-  run(db.rpc('total')),
-  run(db.from('avisos').select().order('criado',{ascending:false}).limit(5)),
-  eu?run(db.from('ganhas').select('conquista').eq('usuario',eu.id)):[]
- ]);
+ const [n,av,g]=await Promise.all([run(db.rpc('total')),run(db.from('avisos').select().order('criado',{ascending:false}).limit(4)),eu?run(db.from('ganhas').select('conquista').eq('usuario',eu.id)):[]]);
  const primeiro=eu?.nome?.trim().split(/\s+/)[0]||'leitora';
+ const novidades=[['🏅','Marcas de leitura','Conquistas que celebram cada passo.'],['💭','Diário de reações','Guarde suas emoções e teorias de leitura.'],['🔍','Sala das teorias','Investigue pistas com outras leitoras.'],['🐉','Um recado da Lexy','Mensagens e surpresas do clube.'],['🗝️','Portas escondidas','Enigmas e experiências por tempo limitado.'],['🗓️','Rodas de leitura','Encontros, conversas e debates.'],['📚','Histórias que criamos','Votações, desafios e finais alternativos.']];
  app.innerHTML=`
-  <section class="scrap-welcome">
-   <div class="scrap-copy"><small>✦ CANTINHO OFICIAL DA COMUNIDADE</small>
-    <h1>${eu?'Oi, '+x(primeiro)+'! 💜':'Bem-vinda ao Páginas &amp; Encantos! 🦋'}</h1>
-    <p>${eu?'Que tal abrir uma nova página hoje?':'Um clube para compartilhar histórias, leituras e encantos.'}</p>
-   </div>
-   <img src="lexy-feliz.jpg" alt="Lexy, mascote do clube">
-  </section>
-  ${eu?'<section class="scrap-stats"><div><span>📚</span><b>'+n+'</b><small>Integrantes</small></div><div><span>✦</span><b>'+g.length+'</b><small>Insígnias</small></div></section>':''}
-  <section class="scrap-paper"><div class="scrap-heading">📣 Avisos do clube</div>
-   ${av.map(a=>'<article class="scrap-note"><h3>'+x(a.titulo)+'</h3><p>'+x(a.texto)+'</p></article>').join('')||'<p class="scrap-empty">Nenhum comunicado por enquanto. 💌</p>'}
-  </section>
-  ${eu?'<section class="scrap-paper"><div class="scrap-heading">✨ Seu clube, suas próximas páginas</div><div class="scrap-shortcuts"><button data-go="leituras">📖 Leituras coletivas</button><button data-go="eventos">🗓️ Eventos</button><button data-go="estante">📚 Minha estante</button><button data-go="mimos">🎁 Mimos secretos</button></div></section>':'<section class="scrap-paper"><div class="scrap-heading">💌 Faça parte da comunidade</div><p>Entre para conhecer as leituras, participar das atividades e encontrar seu cantinho literário.</p><button data-go="inscrever">Quero participar</button></section>'}
- `;
+  <section class="home-orbita"><div class="home-intro"><span class="home-kicker">UM CLUBE FEITO DE HISTÓRIAS</span><h1>${eu?'Que bom ter você aqui, '+x(primeiro)+'!':'Tem lugar na estante para a sua próxima história.'}</h1><p>${eu?'Sua próxima descoberta pode começar por uma conversa, uma leitura ou uma aventura.':'Aqui, leitoras se encontram, compartilham descobertas e transformam livros em novas amizades.'}</p><div class="home-counter"><strong>${n}</strong><span>pessoas fazendo parte desta história</span></div></div><div class="home-mascot-wrap"><span class="home-star star-a">✦</span><span class="home-star star-b">✧</span><img src="lexy-feliz.jpg" alt="Lexy, a dragãozinha mascote do Páginas &amp; Encantos"><span class="home-mascot-caption">Lexy está feliz em te ver! 💜</span></div></section>
+  <section class="home-bulletin"><div class="home-bulletin-label">📌 BILHETE DO CLUBE</div><h2>Uma página fica ainda melhor quando é compartilhada.</h2><p>Este é um cantinho para ler sem pressa, conversar sem medo de teorias malucas e celebrar cada pequena conquista. Pegue seu livro favorito e venha fazer parte.</p><span class="home-sign">Com carinho, equipe Páginas &amp; Encantos ✉️</span></section>
+  <section class="home-discover"><div class="home-section-title"><span>POR DENTRO DO CLUBE</span><h2>Tem sempre uma nova porta para abrir</h2><p>Conheça um pouquinho do que estamos preparando.</p></div><div class="home-feature-grid">${novidades.map(v=>'<article class="home-feature"><span>'+v[0]+'</span><div><h3>'+v[1]+'</h3><p>'+v[2]+'</p></div></article>').join('')}</div></section>
+  ${av.length?'<section class="home-bulletin home-news"><div class="home-bulletin-label">📣 RECENTES DO CLUBE</div>'+av.map(a=>'<article><h3>'+x(a.titulo)+'</h3><p>'+x(a.texto)+'</p></article>').join('')+'</section>':''}
+  ${eu?'<section class="home-member"><p>Seu cantinho está te esperando, '+x(primeiro)+'.</p><div class="home-counter"><strong>'+g.length+'</strong><span>conquista(s) no seu passaporte</span></div><button data-go="conquistas">Ver minhas conquistas</button></section>':''}
+  <p class="home-footnote">Páginas &amp; Encantos · onde a imaginação encontra companhia 🦋</p>`;
  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
 };
 function recadinho(t){$('.pop')?.remove();document.body.insertAdjacentHTML('beforeend',`<div class="pop" role="dialog" aria-modal="true"><div><h2>Recadinho da Lexy 🐉</h2><img src="lexy-estrela.jpg" alt="Lexy"><p>${t}</p><button>Fechar</button></div></div>`);$('.pop button').onclick=()=>$('.pop').remove()}

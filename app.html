@@ -315,6 +315,12 @@ header .menu-toggle svg,header .menu-toggle span{color:#51354f!important;fill:cu
 .mimo:hover,.mimo:focus-visible{opacity:.82!important;transform:scale(1.06);background:#fffdf7b8!important}
 @media(prefers-reduced-motion:reduce){#ceu .b,#ceu .fada,#ceu .s{animation:none!important}}
 </style>
+<style id="lexy-sem-verde">
+:root{--verde:#f6dce8!important}
+.tiles div,.tiles div+div{background:#fffdf7!important;border-color:#d9c9f2!important}
+.home-mascot-wrap,.home-mascot-wrap img,.entrada-lexy img,.capa-mascote img{background:#fffaf5!important;background-image:none!important;border-color:#d9c9f2!important;box-shadow:none!important}
+.casa-lexy,.casa-lexy img{background:transparent!important;background-image:none!important;box-shadow:none!important;filter:none!important;mix-blend-mode:normal!important}
+</style>
 </head><body><div id="m" role="status"></div><nav></nav><main>Abrindo o livro… 🦋</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script><script src="parte1.js"></script><script src="parte2.js"></script><script src="parte3.js"></script><script src="parte4.js"></script>
@@ -463,7 +469,7 @@ inicio=async()=>{
   <div class="casa-meta"><span><b>${n}</b> leitoras reunidas</span><span>LEIA · CONVERSE · IMAGINE</span></div>
  </section>
  <section class="quadro-novidades"><div><span class="casa-overline">DO CLUBE PARA VOCÊ</span><h2>Novidades e recados</h2><p>Os avisos importantes ficam reunidos aqui.</p></div><div class="lista-novidades">${av.length?av.map((a,i)=>'<article><small>RECADO '+String(i+1).padStart(2,'0')+'</small><h3>'+x(a.titulo)+'</h3><p>'+x(a.texto)+'</p></article>').join(''):'<p class="sem-novidade">Ainda não há recados publicados. Assim que houver novidades, elas aparecem aqui.</p>'}</div></section>
- <footer class="casa-rodape"><span>PÁGINAS &amp; ENCANTOS</span><span>Feito para quem encontra mundos nos livros.</span><div class="casa-versao"><span>Versão 1.0.2</span><button type="button" onclick="atualizarSite()" aria-label="Atualizar o site">↻ Atualizar site</button></div></footer>`;
+ <footer class="casa-rodape"><span>PÁGINAS &amp; ENCANTOS</span><span>Feito para quem encontra mundos nos livros.</span><div class="casa-versao"><span>Versão 1.0.3</span><button type="button" onclick="atualizarSite()" aria-label="Atualizar o site">↻ Atualizar site</button></div></footer>`;
 };
 function recadinho(t){$('.pop')?.remove();document.body.insertAdjacentHTML('beforeend',`<div class="pop" role="dialog" aria-modal="true"><div><h2>Recadinho da Lexy 🐉</h2><img src="lexy-estrela.jpg" alt="Lexy"><p>${t}</p><button>Fechar</button></div></div>`);$('.pop button').onclick=()=>$('.pop').remove()}
 async function novidades(){if(eu?.status!=='aprovado')return;

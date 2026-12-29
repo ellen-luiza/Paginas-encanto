@@ -1,7 +1,6 @@
 const staff=()=>eu.papel!=='integrante';
 const POSES={integrantes:'deitada',amizade:'feliz',p:'estrela',votacoes:'pilha',leituras:'lendo',estante:'livro',feed:'feliz',eventos:'pilha','estrela',busca:'deitada',notas:'sono',admin:'pilha'};
 const pose=h=>`lexy-${POSES[h]||'estrela'}.jpg`;
-async function certificado(q){app.innerHTML=`<div class="c" style="text-align:center;border:6px double #d9b96a"><img class="rosto" src="lexy-feliz.jpg" alt="Lexy"><h1>Certificado de Descoberta</h1><p>Páginas &amp; Encantos certifica que</p><h2>${x(eu.nome)}</h2><p>encontrou um mimo secreto em ${new Date(q).toLocaleDateString('pt-BR')}. ✨</p></div><p>Tire uma captura de tela para guardar.</p><button onclick="mimos()">Voltar</button>`;scrollTo(0,0)}
 const g0=gestao;
 gestao=async()=>{await g0();
  const C=[['livros','Livros',['titulo','autor','sinopse'],'votacoes'],['votacoes','Votações',['titulo','fim'],'votacoes'],['leituras','Leituras',['metas','fim'],'leituras'],['eventos','Eventos',['titulo','descricao','data'],'eventos']]

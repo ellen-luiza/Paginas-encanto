@@ -160,7 +160,7 @@ input[name="modo"]{
   <div class="aviso" id="aviso" role="status"></div>
  </form>
 
- <a class="voltar" href="novo-app.html">← Voltar para a página inicial</a>
+ <a class="voltar" href="novo-app.html?v=20261229">← Voltar para a página inicial</a>
  <div class="rodape">Feito com carinho para quem ama livros ✨</div>
 </main>
 
@@ -203,7 +203,7 @@ function atualizarModo(){
 }
 
 modoEntrar.addEventListener("change",atualizarModo);
-modoCadastro.addEventListener("change",function(){window.location.href="app.html#inscrever"});
+modoCadastro.addEventListener("change",function(){window.location.href="app.html?v=20261229#inscrever"});
 atualizarModo();
 
 let db=null;
@@ -283,7 +283,7 @@ formulario.addEventListener("submit",async function(event){
     throw new Error("Sua inscrição ainda está aguardando aprovação.");
    }
 
-   window.location.href="app.html";
+   window.location.href="app.html?v=20261229";
   }
 
  }catch(erro){

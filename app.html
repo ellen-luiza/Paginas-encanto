@@ -304,6 +304,17 @@ header .menu-toggle svg,header .menu-toggle span{color:#51354f!important;fill:cu
 .casa-estrela{color:#a77acb!important}
 .casa-aberta,.casa-aberta *{--verde:#f6dce8!important}
 </style>
+<style id="encantos-flutuantes">
+#ceu{display:block!important;z-index:3;pointer-events:none}
+#ceu .b{position:absolute;opacity:.82;filter:drop-shadow(0 2px 4px #9b75bd55);animation:voo var(--t) ease-in-out infinite alternate}
+#ceu .fada{position:absolute;font-size:clamp(17px,3vw,25px);opacity:.48;filter:drop-shadow(0 2px 5px #b68acb66);animation:fada-voa var(--t) ease-in-out infinite alternate}
+#ceu .s{position:absolute;width:5px;height:5px;border-radius:50%;background:#f1c96b;box-shadow:0 0 9px 2px #f8dfa1;animation:brilho-cai var(--t) linear infinite;opacity:0}
+@keyframes brilho-cai{0%{transform:translate3d(0,-30px,0) scale(.6);opacity:0}15%{opacity:.8}85%{opacity:.65}100%{transform:translate3d(24px,110vh,0) scale(1.2);opacity:0}}
+@keyframes fada-voa{0%{transform:translate3d(0,12px,0) rotate(-8deg)}50%{transform:translate3d(18px,-35px,0) rotate(8deg)}100%{transform:translate3d(-12px,-72px,0) rotate(-5deg)}}
+.mimo{opacity:.19!important;background:transparent!important;color:#8e77a8!important;border:1px solid #bca8d255!important;box-shadow:none!important;backdrop-filter:blur(1px);transition:opacity .2s,transform .2s}
+.mimo:hover,.mimo:focus-visible{opacity:.82!important;transform:scale(1.06);background:#fffdf7b8!important}
+@media(prefers-reduced-motion:reduce){#ceu .b,#ceu .fada,#ceu .s{animation:none!important}}
+</style>
 </head><body><div id="m" role="status"></div><nav></nav><main>Abrindo o livro… 🦋</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script><script src="parte1.js"></script><script src="parte2.js"></script><script src="parte3.js"></script><script src="parte4.js"></script>
@@ -358,6 +369,7 @@ function inscrever(){app.innerHTML=`<h2>Pedir para participar</h2><form id="s">
  <label>Data de nascimento<input name="nascimento" type="date" required max="${new Date().toISOString().slice(0,10)}"></label>
  <label>Idade calculada automaticamente<input name="idade_exibida" type="text" readonly placeholder="Informe sua data de nascimento"></label>
  ${sel('tipo_inscricao','Quero participar como',[['participante','Participante do clube'],['autora','Autora']])}
+ <label id="links-autora-wrap" hidden>Links dos seus livros (um por linha)<textarea name="links_livros" placeholder="https://..." rows="3"></textarea><small>Você pode colocar links da Amazon, lojas, páginas de venda ou catálogo.</small></label>
  ${campo('cidade','Cidade e estado')}
  ${campo('generos','Gêneros literários favoritos')}
  ${campo('livro','Livro favorito')}
@@ -369,6 +381,9 @@ function inscrever(){app.innerHTML=`<h2>Pedir para participar</h2><form id="s">
  const nascimento=$('#s [name=nascimento]'),idade=$('#s [name=idade_exibida]');
  const calcular=()=>{if(!nascimento.value){idade.value='';return}const d=new Date(nascimento.value+'T00:00:00'),h=new Date();let a=h.getFullYear()-d.getFullYear();if(h.getMonth()<d.getMonth()||(h.getMonth()===d.getMonth()&&h.getDate()<d.getDate()))a--;idade.value=a>=0?a+' anos':''};
  nascimento.addEventListener('change',calcular);
+ const tipoInscricao=$('#s [name=tipo_inscricao]'),linksAutora=$('#links-autora-wrap');
+ const atualizarLinksAutora=()=>{linksAutora.hidden=tipoInscricao.value!=='autora'};
+ tipoInscricao.addEventListener('change',atualizarLinksAutora);atualizarLinksAutora();
  form('s',async({arq,email,senha,confirmar,nascimento,idade_exibida,aceite,...m})=>{
   if(senha!==confirmar)return aviso('As senhas não são iguais.');
   if(!nascimento||!aceite)return aviso('Informe seu nascimento e aceite as regras.');
@@ -403,16 +418,16 @@ async function amizade(){const l=await run(db.from('recados').select(SEL).order(
  app.innerHTML='<h2>Mural da Amizade 💌</h2>'+(l.map(r=>cartao(r)).join('')||'<p>Visite um perfil e deixe o primeiro carinho.</p>');ligar(l)}
 async function perfil(id){const p=await run(db.from('perfis').select().eq('id',id).single()),l=await run(db.from('recados').select(SEL).eq('mural',id).order('criado',{ascending:false}));
  const meu=id===eu.id;
- const temas={classico:'Clássico',dragons:'Quarta Asa · academia de dragões (visual original)',faerie:'Reino feérico · fantasia',romance:'Romance delicado',mystery:'Mistério e segredos',cozy:'Biblioteca aconchegante'};const tema=temas[p.tema_perfil]?'theme-'+p.tema_perfil:'theme-classico';app.innerHTML=`<div class="c profile-theme ${tema}" data-theme-label="${x(temas[p.tema_perfil]||temas.classico)}" style="text-align:center">${img(p,'g')}<h2>${x(p.nome)}</h2>@${x(p.usuario)} · ${x(p.cidade)}<p>${x(p.bio)}</p><p>Gêneros: ${x(p.generos)}<br>Livro favorito: ${x(p.livro)}</p><p><a href="#estante/${p.id}">Ver estante 📚</a></p><small>No clube desde ${new Date(p.criado).toLocaleDateString('pt-BR')}</small></div>
+ const temas={classico:'Clássico',dragons:'Quarta Asa · academia de dragões (visual original)',faerie:'Reino feérico · fantasia',romance:'Romance delicado',mystery:'Mistério e segredos',cozy:'Biblioteca aconchegante'};const tema=temas[p.tema_perfil]?'theme-'+p.tema_perfil:'theme-classico';app.innerHTML=`<div class="c profile-theme ${tema}" data-theme-label="${x(temas[p.tema_perfil]||temas.classico)}" style="text-align:center">${img(p,'g')}<h2>${x(p.nome)}</h2>@${x(p.usuario)} · ${x(p.cidade)}<p>${x(p.bio)}</p><p>Gêneros: ${x(p.generos)}<br>Livro favorito: ${x(p.livro)}</p>${p.tipo_inscricao==='autora'&&p.links_livros?`<p><b>Livros da autora:</b><br>${x(p.links_livros).replace(/\n/g,'<br>')}</p>`:''}<p><a href="#estante/${p.id}">Ver estante 📚</a></p><small>No clube desde ${new Date(p.criado).toLocaleDateString('pt-BR')}</small></div>
  <div id="cq" class="c"></div>
- ${meu?`<details class="c"><summary>Editar perfil</summary><form id="ed">${campo('nome','Nome',p.nome)}${campo('bio','Biografia',p.bio,'text','')}${campo('cidade','Cidade e estado',p.cidade)}${campo('generos','Gêneros',p.generos)}${campo('livro','Livro favorito',p.livro)}<label>Visual do perfil<select name="tema_perfil"><option value="classico" ${(p.tema_perfil||'classico')==='classico'?'selected':''}>Clássico</option><option value="dragons" ${p.tema_perfil==='dragons'?'selected':''}>Quarta Asa · academia de dragões (visual original)</option><option value="faerie" ${p.tema_perfil==='faerie'?'selected':''}>Reino feérico · fantasia</option><option value="romance" ${p.tema_perfil==='romance'?'selected':''}>Romance delicado</option><option value="mystery" ${p.tema_perfil==='mystery'?'selected':''}>Mistério e segredos</option><option value="cozy" ${p.tema_perfil==='cozy'?'selected':''}>Biblioteca aconchegante</option></select></label><label>Nova foto<input name="arq" type="file" accept="image/*"></label><button>Salvar perfil</button></form></details>`:''}
+ ${meu?`<details class="c"><summary>Editar perfil</summary><form id="ed">${campo('nome','Nome',p.nome)}${campo('bio','Biografia',p.bio,'text','')}${campo('cidade','Cidade e estado',p.cidade)}${campo('generos','Gêneros',p.generos)}${campo('livro','Livro favorito',p.livro)}${p.tipo_inscricao==='autora'?area('links_livros','Links dos seus livros',p.links_livros):''}<label>Visual do perfil<select name="tema_perfil"><option value="classico" ${(p.tema_perfil||'classico')==='classico'?'selected':''}>Clássico</option><option value="dragons" ${p.tema_perfil==='dragons'?'selected':''}>Quarta Asa · academia de dragões (visual original)</option><option value="faerie" ${p.tema_perfil==='faerie'?'selected':''}>Reino feérico · fantasia</option><option value="romance" ${p.tema_perfil==='romance'?'selected':''}>Romance delicado</option><option value="mystery" ${p.tema_perfil==='mystery'?'selected':''}>Mistério e segredos</option><option value="cozy" ${p.tema_perfil==='cozy'?'selected':''}>Biblioteca aconchegante</option></select></label><label>Nova foto<input name="arq" type="file" accept="image/*"></label><button>Salvar perfil</button></form></details>`:''}
  <h2>Mural de recados</h2><form id="n"><textarea name="t" maxlength="1000" aria-label="Recado" placeholder="Deixe um recado com carinho 💜" required></textarea><button>Publicar recado</button></form>
  ${l.filter(r=>!r.pai).map(r=>cartao(r,1)+l.filter(f=>f.pai===r.id).reverse().map(f=>cartao(f)).join('')).join('')}`;
  selos(id);ligar(l);form('n',async d=>{await run(db.from('recados').insert({mural:id,texto:d.t}));rota()});
  if(meu)form('ed',async({arq,...d})=>{await run(db.from('perfis').update(d).eq('id',eu.id));if(arq.size)await enviar(arq);aviso('Perfil salvo');rota()})}
 async function painel(){const l=await run(db.from('perfis').select('*').order('criado',{ascending:false}));
  app.innerHTML=`<h2>Painel</h2><form id="av" class="c">${campo('titulo','Título do comunicado')}<textarea name="texto" aria-label="Texto" required></textarea><button>Publicar comunicado</button></form>`+
- l.filter(p=>p.papel==='integrante').map(p=>{return `<div class="c">${img(p)}<b>${x(p.nome)}</b> @${x(p.usuario)}: ${p.status}<p><b>Inscrição:</b> ${x(p.tipo_inscricao||'Participante do clube')}<br><b>Nascimento:</b> ${x(p.data_nascimento||'Não informado')} · ${x(p.idade)} anos<br><b>Cidade:</b> ${x(p.cidade)}<br><b>Gêneros:</b> ${x(p.generos)}<br><b>Livro favorito:</b> ${x(p.livro)}<br><b>Apresentação:</b> ${x(p.bio)}<br><b>Motivo:</b> ${x(p.motivo)}<br><b>Redes:</b> ${x(p.redes)}<br><b>Aceitou as regras:</b> ${p.aceite_regras?'Sim':'Verificar'}</p><button data-q="${p.id}" data-s="aprovado">Aprovar</button> <button class="l" data-q="${p.id}" data-s="recusado">${p.status==='aprovado'?'Suspender':'Recusar'}</button></div>`}).join('');
+ l.filter(p=>p.papel==='integrante').map(p=>{return `<div class="c">${img(p)}<b>${x(p.nome)}</b> @${x(p.usuario)}: ${p.status}<p><b>Inscrição:</b> ${x(p.tipo_inscricao||'Participante do clube')}<br><b>Nascimento:</b> ${x(p.data_nascimento||'Não informado')} · ${x(p.idade)} anos<br><b>Cidade:</b> ${x(p.cidade)}<br><b>Gêneros:</b> ${x(p.generos)}<br><b>Livro favorito:</b> ${x(p.livro)}<br><b>Apresentação:</b> ${x(p.bio)}<br><b>Motivo:</b> ${x(p.motivo)}<br><b>Redes:</b> ${x(p.redes)}<br><b>Links dos livros:</b> ${x(p.links_livros)}<br><b>Aceitou as regras:</b> ${p.aceite_regras?'Sim':'Verificar'}</p><button data-q="${p.id}" data-s="aprovado">Aprovar</button> <button class="l" data-q="${p.id}" data-s="recusado">${p.status==='aprovado'?'Suspender':'Recusar'}</button></div>`}).join('');
  app.querySelectorAll('[data-q]').forEach(b=>b.onclick=async()=>{await run(db.rpc('avaliar',{quem:b.dataset.q,novo:b.dataset.s}));rota()});
  form('av',async d=>{await run(db.from('avisos').insert(d));aviso('Comunicado publicado');rota()})}
 // visual novo, wishlist e recadinhos da Lexy
@@ -504,9 +519,16 @@ procurar=async()=>{document.querySelectorAll('.mimo').forEach(e=>e.remove());if(
 if(!URL_SB||!CHAVE)app.innerHTML='<img class="hero" src="lexy-capa.jpg" alt="Lexy"><h1>Quase pronto 🦋</h1><p>Falta ligar o banco: preencha o config.js (passos no banco.sql).</p>';
 else{db=supabase.createClient(URL_SB,CHAVE);db.auth.onAuthStateChange(e=>{if(e==='PASSWORD_RECOVERY'){recuperando=true;setTimeout(novaSenha,800)}});onhashchange=()=>rota().then(procurar).then(depois);onhashchange()}
 </script><div id="ceu" aria-hidden="true"></div><script>
-for(let i=0;i<50;i++){const e=document.createElement('span'),m=i<16,w=18+Math.random()*16,c=['#a47be0','#ee86ae','#efbd2c'][i%3];
-e.className=m?'b':'s';if(m)e.innerHTML=`<svg width="${w}" height="${w}" viewBox="0 0 40 40" fill="${c}"><path d="M19 20C10 0-2 4 3 15c2 5 8 6 16 5C8 22 6 34 13 35c5 0 6-8 6-15zM21 20C30 0 42 4 37 15c-2 5-8 6-16 5 11 2 13 14 6 15-5 0-6-8-6-15z"/></svg>`;
-e.style.cssText=`left:${Math.random()*90}%;top:${10+Math.random()*85}%;--t:${(m?6:2)+Math.random()*4}s;animation-delay:-${Math.random()*8}s`;ceu.append(e)}
+for(let i=0;i<42;i++){
+ const e=document.createElement('span'),w=18+Math.random()*18,c=['#a47be0','#ee86ae','#efbd2c'][i%3];
+ if(i<13){
+  e.className='b';
+  e.innerHTML=`<svg width="${w}" height="${w}" viewBox="0 0 40 40" fill="${c}"><path d="M19 20C10 0-2 4 3 15c2 5 8 6 16 5C8 22 6 34 13 35c5 0 6-8 6-15zM21 20C30 0 42 4 37 15c-2 5-8 6-16 5 11 2 13 14 6 15-5 0-6-8-6-15z"/></svg>`;
+ }else if(i<19){e.className='fada';e.textContent=['🧚🏻‍♀️','🧚🏼‍♀️','🧚🏽‍♀️'][i%3]}
+ else{e.className='s'}
+ e.style.cssText=`left:${Math.random()*94}%;top:${Math.random()*100}%;--t:${(i<19?7:8)+Math.random()*9}s;animation-delay:-${Math.random()*12}s`;
+ ceu.append(e);
+}
 </script>
 
 <script src="novas-funcoes.js"></script>

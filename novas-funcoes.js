@@ -92,8 +92,8 @@ window.PaginasExtras = (() => {
     if(kind==='court'){const rows=await ctx.run(ctx.db.from('teorias').select('*').order('criado',{ascending:false}));root.innerHTML='<h2>⚖️ Tribunal dos Personagens</h2><p>Use as teorias como acusações e defesas. Vote nos argumentos que merecem ser debatidos.</p>'+rows.map(t=>card('<h3>'+esc(t.personagem||t.titulo)+'</h3><p>'+esc(t.livro)+' · '+esc(t.capitulo||'sem capítulo indicado')+'</p><p>'+esc(t.texto)+'</p>'+btn('Debater teoria','court-open',t.id))).join('')||'<p>O tribunal aguarda seu primeiro caso no Laboratório de Teorias.</p>';root.querySelectorAll('[data-act="court-open"]').forEach(b=>b.onclick=()=>location.hash='teorias');return}
     if(kind==='letters'){await lexy();return}
     if(kind==='shelf'){
-      const [rows,mine]=await Promise.all([ctx.run(ctx.db.from('estante_impossivel').select('*').eq('ativo',true)),ctx.run(ctx.db.from('estante_contribuicoes').select('*').eq('usuario',ctx.eu.id))]);
-      root.innerHTML='<h2>📚 A Estante Impossível</h2>'+rows.map(s=>card('<h3>'+esc(s.titulo)+'</h3><p>'+esc(s.descricao||'')+'</p><p>Contribuições: '+somaPlaceholder(s.id)+'</p>'+ (mine.some(m=>m.estante===s.id)?'<p>Você já ajudou a desbloquear esta estante. 💜</p>':btn('Contribuir com 1 página','shelf-add',s.id)))).join('')||'<p>A administração ainda não abriu uma estante coletiva.</p>';
+      const [rows,mine,all]=await Promise.all([ctx.run(ctx.db.from('estante_impossivel').select('*').eq('ativo',true)),ctx.run(ctx.db.from('estante_contribuicoes').select('*').eq('usuario',ctx.eu.id)),ctx.run(ctx.db.from('estante_contribuicoes').select('estante,contribuicao'))]);
+      root.innerHTML='<h2>📚 A Estante Impossível</h2>'+rows.map(s=>{const total=all.filter(v=>v.estante===s.id).reduce((n,v)=>n+v.contribuicao,0),pct=Math.min(100,Math.round(total*100/s.meta));return card('<h3>'+esc(s.titulo)+'</h3><p>'+esc(s.descricao||'')+'</p><p>'+total+' de '+s.meta+' contribuições ('+pct+'%)</p><progress max="100" value="'+pct+'" style="width:100%"></progress>'+(total>=s.meta?'<p>✨ Estante desbloqueada!</p>': '')+(mine.some(m=>m.estante===s.id)?'<p>Você já contribuiu. 💜</p>':btn('Contribuir com 1 página','shelf-add',s.id))) }).join('')||'<p>A administração ainda não abriu uma estante coletiva.</p>';
       root.querySelectorAll('[data-act="shelf-add"]').forEach(b=>b.onclick=async()=>{await ctx.run(ctx.db.from('estante_contribuicoes').insert({estante:+b.dataset.id}));await subAlem('shelf')});
       if(ctx.adm())root.insertAdjacentHTML('beforeend',card('<form id="shelf-new"><h3>Criar estante coletiva</h3><label>Nome<input name="titulo" required></label><label>Descrição<textarea name="descricao"></textarea></label><label>Meta de contribuições<input name="meta" type="number" min="1" value="20"></label><button>Criar</button></form>'));
       if(ctx.adm())q('#shelf-new').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget));d.meta=+d.meta;await ctx.run(ctx.db.from('estante_impossivel').insert(d));await subAlem('shelf')};
@@ -106,6 +106,5 @@ window.PaginasExtras = (() => {
       root.querySelectorAll('[data-act="whatif-vote"]').forEach(b=>b.onclick=async()=>{await ctx.run(ctx.db.from('alternativa_votos').upsert({alternativa:+b.dataset.id},{onConflict:'alternativa,usuario'}));alert('Voto registrado!')});
     }
   }
-  function somaPlaceholder(){return 'a comunidade está construindo juntas'}
   return { open, abrir:open, areas:['conquistas','reacoes','teorias','lexy','portais','encontros','alem'] };
 })();

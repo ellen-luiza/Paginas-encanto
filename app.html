@@ -497,7 +497,7 @@ inicio=async()=>{
   <div class="casa-meta"><span><b>${n}</b> leitoras reunidas</span><span>LEIA · CONVERSE · IMAGINE</span></div>
  </section>
  <section class="quadro-novidades"><div><span class="casa-overline">DO CLUBE PARA VOCÊ</span><h2>Novidades e recados</h2><p>Os avisos importantes ficam reunidos aqui.</p></div><div class="lista-novidades">${av.length?av.map((a,i)=>'<article><small>RECADO '+String(i+1).padStart(2,'0')+'</small><h3>'+x(a.titulo)+'</h3><p>'+x(a.texto)+'</p></article>').join(''):'<p class="sem-novidade">Ainda não há recados publicados. Assim que houver novidades, elas aparecem aqui.</p>'}</div></section>
- <footer class="casa-rodape"><span>PÁGINAS &amp; ENCANTOS</span><span>Feito para quem encontra mundos nos livros.</span><div class="casa-versao"><span>Versão 1.0.3</span><button type="button" onclick="atualizarSite()" aria-label="Atualizar o site">↻ Atualizar site</button></div></footer>`;
+ <footer class="casa-rodape"><span>PÁGINAS &amp; ENCANTOS</span><span>Feito para quem encontra mundos nos livros.</span><div class="casa-versao"><span>Versão 1.0.4</span><button type="button" onclick="atualizarSite()" aria-label="Atualizar o site">↻ Atualizar site</button></div></footer>`;
 };
 function recadinho(t){$('.pop')?.remove();document.body.insertAdjacentHTML('beforeend',`<div class="pop" role="dialog" aria-modal="true"><div><h2>Recadinho da Lexy 🐉</h2><img src="lexy-estrela.jpg" alt="Lexy"><p>${t}</p><button>Fechar</button></div></div>`);$('.pop button').onclick=()=>$('.pop').remove()}
 async function novidades(){if(eu?.status!=='aprovado')return;
@@ -585,4 +585,35 @@ onhashchange = async () => {
 onhashchange();
 </script>
 
+
+<style>
+#aviso-atualizacao{position:fixed;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9999;max-width:520px;margin:auto;padding:17px 18px;background:#fffdf7;border:2px solid #d9c9f2;border-radius:22px;box-shadow:0 12px 38px #38243d30;color:#51354f}
+#aviso-atualizacao h2{font:800 1.15rem Nunito,sans-serif;margin:0 0 5px;color:#60446f}
+#aviso-atualizacao p{margin:0 0 12px;color:#806b78;font-size:.94rem}
+#aviso-atualizacao .acoes{display:flex;gap:8px;flex-wrap:wrap}
+#aviso-atualizacao button{flex:1;min-width:120px;padding:10px 14px}
+#aviso-atualizacao button.sec{background:#fff0df;border:1px solid #ead5bb;color:#684650}
+</style>
+<script>
+(async()=>{
+ const chave='paginas-encantos-versao-vista';
+ try{
+  const resposta=await fetch('./version.json?ver='+Date.now(),{cache:'no-store'});
+  if(!resposta.ok)return;
+  const info=await resposta.json(),versao=String(info.version||'');
+  if(!versao)return;
+  let anterior='';try{anterior=localStorage.getItem(chave)||''}catch{}
+  if(anterior===versao)return;
+  const mostrar=!!anterior;
+  try{localStorage.setItem(chave,versao)}catch{}
+  if(!mostrar)return;
+  const aviso=document.createElement('section');
+  aviso.id='aviso-atualizacao';aviso.setAttribute('role','status');
+  aviso.innerHTML='<h2>✨ O Páginas & Encantos foi atualizado!</h2><p>A Lexy trouxe novidades e melhorias para o clube. Atualize a página para aproveitar a versão mais recente. 🦋</p><div class="acoes"><button type="button" id="confirmar-atualizacao">Atualizar agora</button><button type="button" class="sec" id="fechar-atualizacao">Depois</button></div>';
+  document.body.append(aviso);
+  document.getElementById('confirmar-atualizacao').onclick=()=>location.reload();
+  document.getElementById('fechar-atualizacao').onclick=()=>aviso.remove();
+ }catch(erro){console.warn('Não foi possível verificar atualizações:',erro)}
+})();
+</script>
 </body></html>

@@ -43,7 +43,7 @@ body .voa{display:none}
 .dentro .b:nth-child(n+5),.dentro .s:nth-child(n+25){display:none}
 @keyframes voo{50%{transform:translate(30px,-48px) rotate(12deg)}100%{transform:translate(-24px,-85px) rotate(-10deg)}}
 @keyframes asa{to{transform:scaleX(.35)}}@keyframes pisca{0%,100%{opacity:0}50%{opacity:1}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--creme:#211a2b;--ameixa:#f6edf8;--rosa:#6e3f58;--lilas:#493a68;--manteiga:#5c5030;--verde:#3d5238}.c,input,textarea,select{background:#2e243b}button{background:#d9c8f5;border-color:#d9c8f5;color:#2a1c3d}button.l{background:var(--manteiga);border-color:var(--manteiga);color:var(--ameixa)}a{color:#d9c8f5}}
 </style><style>
 :root{color-scheme:light;--rosa:#f6dce8;--lilas:#d9c9f2;--manteiga:#f8e8a7;--creme:#fffdf7;--verde:#e6eddf;--ameixa:#51354f;--papel:#fffaf0}
@@ -274,7 +274,7 @@ header.menu-open #menu-clube{display:grid !important}
 .profile-scene .bolt-two{animation-delay:-3.5s}
 @keyframes lightning-flash{0%,78%,82%,100%{opacity:0}79%,81%{opacity:.85;filter:drop-shadow(0 0 14px #dce4ff)}80%{opacity:.15}}
 .profile-stage.stage-onix .scene-dragon{filter:grayscale(.35) brightness(.82)}
-@media(prefers-reduced-motion:reduce){.profile-stage .profile-scene *{animation:none!important;transition:none!important}}
+
 
 /* Cenário animado do universo escolhido — limitado à tela de perfil */
 main:has(.profile-theme){position:relative;isolation:isolate;overflow:hidden;border-radius:30px;background:radial-gradient(ellipse at 12% 8%,#eee5fa 0,transparent 42%),radial-gradient(ellipse at 90% 85%,#f7e5e9 0,transparent 45%),#fffaf4;box-shadow:0 10px 35px #4b355012}
@@ -1094,7 +1094,7 @@ onhashchange();
 .profile-stage .fall-leaf{animation:profile-leaf 12s ease-in-out infinite}
 .profile-stage .leaf-two{animation-delay:-6s}
 @keyframes profile-leaf{0%{opacity:0;transform:translate(180px,0) rotate(0)}15%{opacity:.9}100%{opacity:0;transform:translate(900px,850px) rotate(540deg)}}
-@media(prefers-reduced-motion:reduce){.profile-stage .profile-scene *{animation:none!important}}
+
 
 </style>
 <div id="rodape-versao" aria-live="polite">✨ Páginas &amp; Encantos · verificando versão… 🦋</div>
@@ -1135,3 +1135,50 @@ onhashchange();
 })();
 </script>
 </body></html>
+<style>
+/* Movimento dos universos do perfil: não desligar pela preferência global do aparelho */
+.profile-stage{--glow-a:#d8c4ff;--glow-b:#fff0d8}
+.profile-stage:after{content:"";position:absolute;inset:-20%;z-index:0;pointer-events:none;opacity:.48;background:radial-gradient(ellipse at 18% 24%,var(--glow-a) 0,transparent 24%),radial-gradient(ellipse at 82% 68%,var(--glow-b) 0,transparent 28%);background-size:150% 150%;animation:profile-aurora 18s ease-in-out infinite alternate}
+.profile-stage>.profile-scene{z-index:0}
+.profile-stage>:not(.profile-scene){z-index:1}
+@keyframes profile-aurora{0%{transform:translate3d(-2%,1%,0) scale(.96);opacity:.24}50%{opacity:.58}100%{transform:translate3d(2%,-1%,0) scale(1.04);opacity:.4}}
+.profile-stage.stage-noturna{--glow-a:#a78bfa;--glow-b:#5364b8}
+.profile-stage.stage-primavera{--glow-a:#f4a9c7;--glow-b:#c4dfaa}
+.profile-stage.stage-dragons{--glow-a:#d58d73;--glow-b:#8b9db9}
+.profile-stage.stage-onix{--glow-a:#718ab8;--glow-b:#d6a36b}
+.profile-stage.stage-chama{--glow-a:#e47742;--glow-b:#a83e32}
+.profile-stage.stage-invernal{--glow-a:#b8e2ff;--glow-b:#fff}
+.profile-stage.stage-estival{--glow-a:#f6d27f;--glow-b:#8bd6c8}
+.profile-stage.stage-outonal{--glow-a:#d68b55;--glow-b:#eac18b}
+.profile-stage.stage-diurna{--glow-a:#ffe49a;--glow-b:#fff8df}
+.profile-stage.stage-elfhame{--glow-a:#91b58a;--glow-b:#d5c18b}
+.profile-stage.stage-crescente{--glow-a:#8e8ce0;--glow-b:#d58eb9}
+.profile-stage.stage-vidro{--glow-a:#9fba8a;--glow-b:#e0b76b}
+.profile-stage.stage-jogos{--glow-a:#b2a36b;--glow-b:#c86b4e}
+.profile-stage.stage-serpente{--glow-a:#83a78d;--glow-b:#c8b47c}
+.profile-stage.stage-vampiro{--glow-a:#a34f69;--glow-b:#c79b9b}
+.profile-stage.stage-lunares{--glow-a:#8da8d5;--glow-b:#d3a1c1}
+.profile-stage.stage-estilhaca{--glow-a:#a7c8e5;--glow-b:#fff}
+.profile-stage.stage-ponte{--glow-a:#9ec4b4;--glow-b:#e9d1b7}
+.profile-stage.stage-papoula{--glow-a:#b87961;--glow-b:#d4a06c}
+.profile-stage.stage-faerie{--glow-a:#c4a4e8;--glow-b:#b8d9b4}
+.profile-stage.stage-romance{--glow-a:#efb2c9;--glow-b:#f8d8b5}
+.profile-stage.stage-mystery{--glow-a:#aaa0d7;--glow-b:#6f789d}
+.profile-stage.stage-cozy{--glow-a:#d9b783;--glow-b:#f3dfb8}
+.profile-stage .scene-crown{transform-origin:600px 420px;animation:crown-glimmer 6s ease-in-out infinite alternate}
+@keyframes crown-glimmer{to{filter:drop-shadow(0 0 18px #f3d99a);transform:translateY(-8px)}}
+.profile-stage .scene-city{animation:city-breathe 8s ease-in-out infinite alternate}
+@keyframes city-breathe{to{filter:drop-shadow(0 0 16px #c8b7ff);opacity:.72}}
+.profile-stage .scene-leaves{animation:leaf-breeze 7s ease-in-out infinite alternate}
+@keyframes leaf-breeze{to{transform:translate(18px,24px) rotate(4deg)}}
+.profile-stage .scene-winter{animation:snow-drift 18s ease-in-out infinite alternate}
+.profile-stage .scene-summer{animation:solar-turn 30s linear infinite}
+.profile-stage .scene-throne{animation:crown-glimmer 7s ease-in-out infinite alternate}
+.profile-stage .scene-serpent{animation:city-breathe 9s ease-in-out infinite alternate}
+.profile-stage .scene-vampire{animation:city-breathe 6s ease-in-out infinite alternate}
+.profile-stage .scene-lunar{animation:city-breathe 10s ease-in-out infinite alternate}
+.profile-stage .scene-shatter{animation:snow-drift 14s ease-in-out infinite alternate}
+.profile-stage .scene-bridge{animation:leaf-breeze 12s ease-in-out infinite alternate}
+.profile-stage .scene-poppy{animation:leaf-breeze 8s ease-in-out infinite alternate}
+.profile-stage .scene-panem{animation:city-breathe 7s ease-in-out infinite alternate}
+</style>

@@ -203,6 +203,35 @@ header.menu-open #menu-clube{display:grid !important}
 @media(max-width:560px){.profile-theme{min-height:300px;padding:30px 20px 22px!important}.profile-art .art-side{font-size:.95rem;width:17px;letter-spacing:.25em}.profile-art .art-corner{font-size:2.2rem}.profile-theme>img{width:96px;height:96px}}
 
 
+
+/* Eliminar símbolos de substituição: toda a arte agora é desenho vetorial */
+.profile-theme .world-particle{display:none!important}
+.profile-scene .scene-winter,.profile-scene .scene-summer,.profile-scene .scene-autumn,.profile-scene .scene-day,.profile-scene .scene-elf,.profile-scene .scene-city,.profile-scene .scene-throne,.profile-scene .scene-serpent,.profile-scene .scene-vampire,.profile-scene .scene-lunar,.profile-scene .scene-shatter,.profile-scene .scene-bridge,.profile-scene .scene-poppy,.profile-scene .scene-panem{opacity:0;transition:opacity .8s ease}
+.profile-stage.stage-invernal .scene-winter,.profile-stage.stage-estival .scene-summer,.profile-stage.stage-outonal .scene-autumn,.profile-stage.stage-diurna .scene-day,.profile-stage.stage-elfhame .scene-elf,.profile-stage.stage-crescente .scene-city,.profile-stage.stage-vidro .scene-throne,.profile-stage.stage-serpente .scene-serpent,.profile-stage.stage-vampiro .scene-vampire,.profile-stage.stage-lunares .scene-lunar,.profile-stage.stage-estilhaca .scene-shatter,.profile-stage.stage-ponte .scene-bridge,.profile-stage.stage-papoula .scene-poppy,.profile-stage.stage-jogos .scene-panem{opacity:1}
+.profile-scene .snow-veils{animation:snow-drift 18s ease-in-out infinite alternate}
+@keyframes snow-drift{to{transform:translateX(70px);opacity:.35}}
+.profile-scene .sun-ray{animation:solar-turn 30s linear infinite;transform-origin:930px 160px}
+@keyframes solar-turn{to{transform:rotate(360deg)}}
+.profile-scene .leaf-fall{transform-origin:center;animation:leaf-drop 11s ease-in-out infinite}
+.profile-scene .leaf-b{animation-delay:-3s}.profile-scene .leaf-c{animation-delay:-6s}.profile-scene .leaf-d{animation-delay:-8s}
+@keyframes leaf-drop{0%{opacity:0;transform:translate(220px,80px) rotate(0)}12%{opacity:.9}100%{opacity:0;transform:translate(750px,850px) rotate(520deg)}}
+.profile-scene .city-lights{animation:city-twinkle 3s ease-in-out infinite alternate}
+@keyframes city-twinkle{to{opacity:.3}}
+.profile-stage.stage-invernal{background:linear-gradient(145deg,#dcecf5,#f8fcff 55%,#b8d0e0)}
+.profile-stage.stage-estival{background:linear-gradient(145deg,#f9e6b9,#d9eee7 55%,#9ec9c3)}
+.profile-stage.stage-outonal{background:linear-gradient(145deg,#f0d7bd,#c18f70 60%,#705043)}
+.profile-stage.stage-diurna{background:linear-gradient(145deg,#fff5d5,#e9d8b5 55%,#c9b8dd)}
+.profile-stage.stage-elfhame{background:linear-gradient(145deg,#203d35,#5d735b 58%,#b69b72)}
+.profile-stage.stage-crescente{background:linear-gradient(145deg,#18213a,#39436b 58%,#8e6b9c)}
+.profile-stage.stage-vidro{background:linear-gradient(145deg,#233b34,#536c55 55%,#c29c5e)}
+.profile-stage.stage-serpente{background:linear-gradient(145deg,#192e2b,#4b6456 55%,#a28b63)}
+.profile-stage.stage-vampiro{background:linear-gradient(145deg,#1b1724,#4b2839 60%,#8a4c55)}
+.profile-stage.stage-lunares{background:linear-gradient(145deg,#202c46,#52647b 55%,#9eabc3)}
+.profile-stage.stage-estilhaca{background:linear-gradient(145deg,#dce8f1,#f8fbff 55%,#9fb6cc)}
+.profile-stage.stage-ponte{background:linear-gradient(145deg,#d8e6df,#f7f0dc 55%,#7c9a8d)}
+.profile-stage.stage-papoula{background:linear-gradient(145deg,#362c2b,#76544a 55%,#b47c65)}
+.profile-stage.stage-jogos{background:linear-gradient(145deg,#25382f,#655c40 55%,#9a4d3d)}
+
 /* Arte vetorial animada em tela cheia para os perfis */
 .profile-stage{position:relative;isolation:isolate;overflow:hidden;min-height:100vh;padding:clamp(14px,3vw,34px);border-radius:28px;background:linear-gradient(145deg,#f5eff8,#fffaf7 58%,#f0e9f4)}
 .profile-stage>.profile-scene{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
@@ -669,6 +698,32 @@ function inscrever(){app.innerHTML=`<h2>Pedir para participar</h2><form id="s">
    <path class="lightning bolt-one" d="M930 0 870 130 920 125 820 300" fill="none" stroke="#dce4ff" stroke-width="5" stroke-linejoin="round"/>
    <path class="lightning bolt-two" d="M250 0 300 105 270 110 350 260" fill="none" stroke="#f5c7a8" stroke-width="3" stroke-linejoin="round"/>
    <g class="ember-field" fill="#f0a47e"><circle cx="190" cy="360" r="3"/><circle cx="350" cy="530" r="2"/><circle cx="850" cy="410" r="3"/><circle cx="1040" cy="570" r="2"/><circle cx="690" cy="180" r="2"/></g>
+
+  <g class="scene-winter" fill="none" stroke="#dff4ff" stroke-width="3" stroke-linecap="round">
+   <path d="M140 100v100m-43-75 86 50m0-50-86 50M990 110v120m-52-90 104 60m0-60-104 60M570 80v90m-39-68 78 45m0-45-78 45"/>
+   <path d="M140 100l-13 18m13-18 13 18m-13 82-13-18m13 18 13-18M990 110l-14 20m14-20 14 20m-14 80-14-20m14 20 14-20"/>
+   <g class="snow-veils" stroke="#fff" stroke-width="1"><path d="M0 300Q260 230 480 320T900 300T1200 280M0 620Q260 550 480 640T900 620T1200 600"/></g>
+  </g>
+  <g class="scene-summer" fill="none" stroke="#f4d58d" stroke-width="3">
+   <circle cx="930" cy="160" r="58" fill="#f7d98d" fill-opacity=".12"/><circle cx="930" cy="160" r="82" stroke-opacity=".35"/>
+   <path d="M0 610Q170 540 340 610T680 610T1020 610T1360 610M0 690Q170 620 340 690T680 690T1020 690T1360 690" stroke="#8dc9c5" stroke-width="5"/>
+   <path class="sun-ray" d="M930 45v-55m0 340v-55M815 160h-55m340 0h-55M850 80l-40-40m240 240-40-40m0-160 40-40M850 240l-40 40"/>
+  </g>
+  <g class="scene-autumn" fill="#bd805c">
+   <path d="M160 0Q180 120 140 250M1040 0Q1000 150 1060 280" stroke="#76513e" stroke-width="12" fill="none"/>
+   <g class="leaf-fall"><path d="M0 0Q35-30 55 0Q30 40 0 0Z"/></g><g class="leaf-fall leaf-b"><path d="M0 0Q35-30 55 0Q30 40 0 0Z"/></g><g class="leaf-fall leaf-c"><path d="M0 0Q35-30 55 0Q30 40 0 0Z"/></g><g class="leaf-fall leaf-d"><path d="M0 0Q35-30 55 0Q30 40 0 0Z"/></g>
+  </g>
+  <g class="scene-day" fill="none" stroke="#f2d59a" stroke-width="3"><circle cx="600" cy="210" r="78" fill="#f8e7b4" fill-opacity=".2"/><circle cx="600" cy="210" r="118" stroke-opacity=".35"/><path d="M600 20v55m0 270v55M410 210h55m270 0h55M466 76l40 40m188 188 40 40m0-268-40 40M506 304l-40 40"/></g>
+  <g class="scene-elf" fill="none" stroke="#d8c89b" stroke-width="4"><path d="M0 900Q120 620 90 350Q170 420 205 510Q180 260 280 100Q300 360 350 460Q390 180 510 40Q500 300 570 460M1200 900Q1080 620 1110 350Q1030 420 995 510Q1020 260 920 100Q900 360 850 460Q810 180 690 40Q700 300 630 460"/><path d="M490 210l110-100 110 100-110 145Z" stroke-opacity=".45"/></g>
+  <g class="scene-city" fill="none" stroke="#d5c4ef" stroke-width="3"><path d="M0 690V430h90V330h75v360h80V480h90v210h90V390h80v300h90V300h80v390h80V450h85v240h80V360h90v330h90V500h90v190Z"/><path d="M600 80a95 95 0 1 0 95 95 75 75 0 1 1-95-95Z" fill="#d7c2ef" fill-opacity=".18"/><g class="city-lights" fill="#f3d9a4"><circle cx="120" cy="390" r="4"/><circle cx="285" cy="530" r="4"/><circle cx="550" cy="450" r="4"/><circle cx="760" cy="360" r="4"/><circle cx="980" cy="420" r="4"/></g></g>
+  <g class="scene-throne" fill="none" stroke="#d7c18a" stroke-width="4"><path d="M600 120 650 250 790 210 730 340 850 410 680 430 600 590 520 430 350 410 470 340 410 210 550 250Z"/><path d="M600 120v470M350 410h500M470 340l260 0" stroke-opacity=".4"/><path d="M555 560h90l-45 90Z" fill="#d7c18a" fill-opacity=".2"/></g>
+  <g class="scene-serpent" fill="none" stroke="#d7c89d" stroke-width="8" stroke-linecap="round"><path d="M100 730C250 520 70 350 300 220S560 360 700 210 950 60 1080 230 980 510 1100 650" stroke-opacity=".7"/><path d="M1040 230l65-32-15 70Z" fill="#d7c89d"/></g>
+  <g class="scene-vampire" fill="none" stroke="#dca9b5" stroke-width="3"><path d="M0 0 230 200 390 0M1200 0 970 200 810 0" stroke-opacity=".5"/><path d="M600 110C510 30 400 100 430 220Q460 320 600 420Q740 320 770 220C800 100 690 30 600 110Z" fill="#a84d62" fill-opacity=".15"/><path d="M600 130v300" stroke-opacity=".4"/></g>
+  <g class="scene-lunar" fill="none" stroke="#d6e2f2" stroke-width="3"><circle cx="600" cy="440" r="210" stroke-opacity=".2"/><circle cx="600" cy="440" r="150" stroke-opacity=".3"/><path d="M600 190a125 125 0 1 0 125 125 100 100 0 1 1-125-125Z" fill="#d6e2f2" fill-opacity=".16"/><path d="M150 600l60-120 60 120-60 120Z M940 610l55-110 55 110-55 110Z" stroke-opacity=".5"/></g>
+  <g class="scene-shatter" fill="none" stroke="#c7d9ec" stroke-width="3"><path d="M0 0 250 250 170 390 400 520 320 760M1200 0 950 250 1030 390 800 520 880 760M600 0 520 180 680 320 550 470 700 620 600 900" stroke-opacity=".55"/><path d="M0 420 180 350 260 500 400 440 520 600 700 500 830 650 1010 540 1200 620" stroke-opacity=".3"/></g>
+  <g class="scene-bridge" fill="none" stroke="#b9d4c8" stroke-width="5"><path d="M0 640Q300 520 600 640T1200 640M0 670Q300 550 600 670T1200 670" stroke-opacity=".5"/><path d="M180 640V300Q600 40 1020 300V640M180 330H1020" stroke-opacity=".7"/><path d="M600 100v540" stroke-opacity=".25"/></g>
+  <g class="scene-poppy" fill="none" stroke="#d79b82" stroke-width="4"><path d="M600 800V250M600 520Q400 380 330 470Q430 590 600 560M600 430Q780 270 870 380Q770 500 600 470" stroke-opacity=".65"/><g fill="#a94745" fill-opacity=".3"><circle cx="600" cy="230" r="75"/><circle cx="540" cy="250" r="55"/><circle cx="660" cy="250" r="55"/></g></g>
+  <g class="scene-panem" fill="none" stroke="#d9bd7b" stroke-width="4"><circle cx="600" cy="450" r="160" stroke-opacity=".35"/><path d="M600 290Q510 180 390 240Q450 340 560 370L600 450 640 370Q750 340 810 240Q690 180 600 290Z" fill="#d9bd7b" fill-opacity=".12"/><path d="M600 450Q520 550 410 520M600 450Q680 550 790 520" stroke-width="8"/></g>
   </g>
  </svg>
  <div class="c profile-theme ${tema}" data-theme-label="${x(temas[p.tema_perfil]||temas.classico)}" style="text-align:center"><div class="profile-art" aria-hidden="true"><span class="art-corner art-corner-a">✧</span><span class="art-corner art-corner-b">✧</span><span class="art-side art-side-a">༺ ✦ ❧ ✧ ❧ ✦ ༻</span><span class="art-side art-side-b">༺ ✦ ❧ ✧ ❧ ✦ ༻</span><span class="art-sky">✦　⋆　✧　⋆　✦</span><span class="art-mark">✧</span><span class="world-particle particle-1"></span><span class="world-particle particle-2"></span><span class="world-particle particle-3"></span><span class="world-particle particle-4"></span><span class="world-particle particle-5"></span><span class="world-particle particle-6"></span><span class="world-particle particle-7"></span><span class="world-particle particle-8"></span><span class="world-particle particle-9"></span><span class="world-particle particle-10"></span><span class="world-particle particle-11"></span><span class="world-particle particle-12"></span><span class="world-particle particle-13"></span><span class="world-particle particle-14"></span><span class="world-particle particle-15"></span><span class="world-particle particle-16"></span><span class="world-particle particle-17"></span><span class="world-particle particle-18"></span></div>${img(p,'g')}<h2>${x(p.nome)}</h2>@${x(p.usuario)} · ${x(p.cidade)}<p>${x(p.bio)}</p><p>Gêneros: ${x(p.generos)}<br>Livro favorito: ${x(p.livro)}</p>${p.tipo_inscricao==='autora'&&p.links_livros?`<p><b>Livros da autora:</b><br>${x(p.links_livros).replace(/\n/g,'<br>')}</p>`:''}<p><a href="#estante/${p.id}">Ver estante 📚</a></p><small>No clube desde ${new Date(p.criado).toLocaleDateString('pt-BR')}</small></div>

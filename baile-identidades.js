@@ -72,18 +72,22 @@
   }
   async function telaInicial(){
     const wrap=host.querySelector('.bi-wrap');
+    if(!wrap)throw new Error('A área do Baile não foi encontrada.');
     let html='';
     if(atual){
       html+='<section class="bi-panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h2 style="margin:0">Sua identidade está pronta! ✨</h2><p class="bi-muted">Você pode atualizar seu personagem ou trocar o modelo quando quiser.</p></div><span>'+ (atual.publico?'🌟 Visível no mural':'🔒 Privada') +'</span></div>'+cardHtml(atual)+'<div class="bi-actions"><button type="button" id="bi-download">Salvar imagem 📸</button></div><p class="bi-muted">Salve o cartão no celular e compartilhe no Instagram ou nos Stories.</p><div class="bi-actions"><button type="button" id="bi-edit" class="l">Editar identidade</button><button type="button" id="bi-retake">Refazer teste</button></div></section>';
+    }else{
+      html+='<section class="bi-panel" style="text-align:center"><div style="font-size:3rem">🪞✨</div><h2>Seu lugar no baile está esperando</h2><p>Responda a um pequeno teste divertido. No final, você descobrirá uma personalidade literária e poderá criar sua identidade com qualquer personagem que escolher.</p><button type="button" id="bi-start">Descobrir minha personalidade</button></section>';
+    }
+    html+='<section class="bi-panel"><h2>🌟 Identidades do clube</h2><p class="bi-muted">Conheça os cartões que os integrantes decidiram compartilhar.</p><div id="bi-gallery" class="bi-gallery"><p class="bi-muted">Carregando o mural…</p></div></section>';
+    wrap.innerHTML=html;
+    if(atual){
       wrap.querySelector('#bi-download').onclick=()=>salvarCartao(atual);
       wrap.querySelector('#bi-edit').onclick=()=>{personalidade=perfis[atual.personalidade_slug]||null;respostas=Array.isArray(atual.respostas)?atual.respostas:[];abrirIdentidade()};
       wrap.querySelector('#bi-retake').onclick=()=>{respostas=[];etapa=0;personalidade=null;renderPergunta()};
     }else{
-      html+='<section class="bi-panel" style="text-align:center"><div style="font-size:3rem">🪞✨</div><h2>Seu lugar no baile está esperando</h2><p>Responda a um pequeno teste divertido. No final, você descobrirá uma personalidade literária e poderá criar sua identidade com qualquer personagem que escolher.</p><button type="button" id="bi-start">Descobrir minha personalidade</button></section>';
       wrap.querySelector('#bi-start').onclick=()=>{respostas=[];etapa=0;renderPergunta()};
     }
-    html+='<section class="bi-panel"><h2>🌟 Identidades do clube</h2><p class="bi-muted">Conheça os cartões que os integrantes decidiram compartilhar.</p><div id="bi-gallery" class="bi-gallery"><p class="bi-muted">Carregando o mural…</p></div></section>';
-    wrap.insertAdjacentHTML('beforeend',html);
     await carregarGaleria();
   }
   function renderPergunta(){

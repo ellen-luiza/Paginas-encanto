@@ -351,8 +351,13 @@ function menu(){const ap=eu?.status==='aprovado';
 
 const VAPID_PUBLIC_KEY='BHizsHGwG06eTR82Bqet_S1_joge_xW01m1w1KwzjOAFP3y0F7Y1FNG-01SFWvIQezY_SZkf-8bfuGmMTuTV0g4';
 function chavePush(s){const p='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob((s+p).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))}
+function clubeInstalado(){return window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches}
 async function notificacoes(){
- app.innerHTML='<h2>🦋 Avisos do clube</h2><div class="c"><p>Ative as notificações para receber novidades, novos Rastros da Lexy e avisos dos encontros, mesmo quando não estiver com o site aberto.</p><button id="ativar-push">Ativar notificações neste celular</button><p id="push-status" aria-live="polite"></p></div>';
+ const instalado=clubeInstalado(),ua=navigator.userAgent||'',iphone=/iPhone|iPad|iPod/i.test(ua);
+ const orientacao=iphone
+  ?'<ol><li>Abra este site no <b>Safari</b>.</li><li>Toque em <b>Compartilhar</b> (quadrado com seta).</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b> e abra o ícone Páginas &amp; Encantos na tela inicial.</li></ol>'
+  :'<ol><li>Abra este site no <b>Google Chrome</b>.</li><li>Toque nos <b>três pontinhos</b> do menu.</li><li>Escolha <b>Instalar aplicativo</b> (ou <b>Instalar</b>).</li><li>Confirme e abra o ícone instalado na tela inicial.</li></ol>';
+ app.innerHTML='<h2>🦋 Avisos do clube</h2><div class="c"><p>Para receber notificações mesmo com o clube fechado, primeiro instale o Páginas &amp; Encantos como aplicativo no celular.</p>'+(instalado?'<p>✨ Aplicativo instalado! Agora você pode ativar os avisos neste aparelho.</p><button id="ativar-push">Ativar notificações neste celular</button>':'<h3>📲 Instale o aplicativo primeiro</h3>'+orientacao+'<p><b>Depois:</b> abra o ícone instalado, entre nesta área e toque em “Ativar notificações”.</p><p>O botão de ativação aparece somente quando o clube está aberto como aplicativo instalado. 💜</p>')+'<p id="push-status" aria-live="polite"></p></div>';
  $('#ativar-push').onclick=async()=>{
   const b=$('#ativar-push'),s=$('#push-status');b.disabled=true;
   try{

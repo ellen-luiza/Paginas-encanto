@@ -127,7 +127,7 @@ window.PaginasExtras = (() => {
     const openPortal=(id)=>{
       const p=rows.find(v=>v.id===id),m=mine.find(v=>v.portal===id);
       if(!p)return renderList();
-      const isTest=id===3;
+      const isTest=id===3||id===4;
       const intro=isTest?'A Lexy encontrou uma passagem escondida atrás de uma estante. Do outro lado existe uma biblioteca que muda de forma quando alguém chega perto. Para encontrar a saída, você precisará explorar três espaços e reunir as pistas.':'A porta se abre devagar. Atrás dela, um novo capítulo espera por você. Leia a missão, explore as pistas e descubra o segredo deste reino.';
       const rooms=isTest?[
         {icon:'🏛️',name:'1. O Corredor das Estantes',story:'Livros antigos se inclinam quando você passa. No chão, letras douradas formam uma mensagem: “Nem toda chave abre uma fechadura; algumas abrem caminhos.”',clue:'Primeira pista: procure aquilo que transforma uma página comum em um mundo inteiro.'},

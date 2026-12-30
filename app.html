@@ -635,105 +635,76 @@ async function detalheLivro(id){
 <script>
 /* Estúdio de templates: peças sociais personalizáveis por livro. */
 async function templates(){
- const livros=await run(db.from('livros').select('id,titulo,autor,sinopse,capa').order('titulo'));
- const clean=s=>(s||'').replace(/^\\[[^\\]]+\\]\\s*/,'');
+ const livros=await run(db.from('livros').select('id,titulo,autor,sinopse').order('titulo'));
  const esc=s=>x(s||'');
  app.innerHTML=`
- <section class="c" style="background:linear-gradient(135deg,#f1e9fb,#fff5e8);border:1px solid #ddcce9">
-  <small style="font-weight:900;letter-spacing:.12em;color:#98739e">ESTÚDIO CRIATIVO · PÁGINAS & ENCANTOS</small>
-  <h1 style="margin:8px 0">🎨 Templates para suas redes</h1>
-  <p>Crie posts literários com a atmosfera do livro que você escolher. Personalize a frase, o estilo e baixe sua arte para compartilhar! 🦋</p>
+ <section class="c" style="background:linear-gradient(135deg,#eee5fa,#fff3e7);border:1px solid #ddcce9">
+  <small style="font-weight:900;letter-spacing:.14em;color:#98739e">IDENTIDADE DE INTEGRANTE · PÁGINAS & ENCANTOS</small>
+  <h1 style="margin:9px 0">✨ Meu cartão de integrante</h1>
+  <p>Crie uma arte para mostrar que você faz parte do clube. Coloque sua foto, seu nome e seu @. O livro escolhido serve apenas para inspirar as cores e a atmosfera — ele não aparece no cartão.</p>
  </section>
  <section class="c">
-  <label for="tpl-book"><b>1. Escolha o livro que vai inspirar o post</b></label>
-  <select id="tpl-book" style="width:100%;margin:8px 0">
-   <option value="">Escolha um livro do catálogo...</option>
-   ${livros.map(l=>'<option value="'+l.id+'">'+esc(l.titulo)+' — '+esc(l.autor)+'</option>').join('')}
+  <h2>Personalize sua arte</h2>
+  <label for="tpl-name"><b>Seu nome</b></label><input id="tpl-name" maxlength="45" placeholder="Como quer aparecer no clube">
+  <label for="tpl-handle"><b>Seu @ nas redes sociais</b></label><input id="tpl-handle" maxlength="50" placeholder="@seuperfil">
+  <label for="tpl-photo"><b>Sua foto</b></label><input id="tpl-photo" type="file" accept="image/*">
+  <small style="display:block;color:#8b7585;margin:0 0 12px">A foto fica no seu dispositivo e será usada somente para montar esta imagem.</small>
+  <label for="tpl-line"><b>Uma frase sobre você</b></label><textarea id="tpl-line" rows="3" maxlength="110" placeholder="Ex.: Entre páginas, cafés e mundos mágicos..."></textarea>
+  <label for="tpl-role"><b>Identificação</b></label><select id="tpl-role" style="width:100%;margin:7px 0"><option>Integrante oficial</option><option>Leitora apaixonada</option><option>Clube Páginas & Encantos</option><option>Booklover</option></select>
+  <label for="tpl-inspire"><b>Livro para inspirar o tema (opcional)</b></label><select id="tpl-inspire" style="width:100%;margin:7px 0"><option value="">Escolher uma atmosfera</option>${livros.map(l=>'<option value="'+l.id+'">'+esc(l.titulo)+' — '+esc(l.autor)+'</option>').join('')}</select>
+  <small style="display:block;color:#8b7585;margin:0 0 12px">O título, a capa e os personagens do livro não serão colocados na arte. Só usamos o gênero para sugerir uma paleta.</small>
+  <label for="tpl-theme"><b>Estética do cartão</b></label><select id="tpl-theme" style="width:100%;margin:7px 0">
+   <option value="fairy">Fadas & encanto ✨</option><option value="romantasy">Romantasia & reinos mágicos</option><option value="romance">Romance delicado 🌷</option><option value="fantasy">Fantasia & magia 🗝️</option><option value="mystery">Mistério & suspense 🌙</option><option value="horror">Terror gótico 🕯️</option><option value="dystopia">Distopia futurista</option><option value="cozy">Leitora cozy ☕</option>
   </select>
-  <label for="tpl-kind"><b>2. Escolha o tipo de publicação</b></label>
-  <select id="tpl-kind" style="width:100%;margin:8px 0">
-   <option value="quote">Frase / citação favorita</option><option value="review">Resenha e avaliação</option><option value="reading">Status de leitura</option><option value="tbr">Na minha TBR</option><option value="spoiler">Aviso de conteúdo / sem spoilers</option>
-  </select>
-  <label for="tpl-style"><b>3. Escolha o visual</b></label>
-  <select id="tpl-style" style="width:100%;margin:8px 0">
-   <option value="romantasy">Reino encantado ✨</option><option value="romance">Romance delicado 🌷</option><option value="fantasy">Fantasia mística 🗝️</option><option value="dark">Mistério & suspense 🕯️</option><option value="minimal">Minimalista editorial 📖</option>
-  </select>
-  <label for="tpl-title"><b>Título do post</b></label><input id="tpl-title" maxlength="70" value="Uma história que ficou comigo..." />
-  <label for="tpl-text"><b>Sua frase ou opinião</b></label><textarea id="tpl-text" rows="4" maxlength="240" placeholder="Escreva aqui sua opinião, frase favorita ou expectativa..."></textarea>
-  <label for="tpl-photo"><b>Foto da pessoa (sua foto de criadora)</b></label>
-  <input id="tpl-photo" type="file" accept="image/*" style="width:100%;margin:8px 0" />
-  <small style="display:block;color:#8b7585;margin-bottom:10px">Adicione uma foto sua para aparecer no layout. Você pode trocar ou remover quando quiser.</small>
-  <label for="tpl-sign"><b>Assinatura / @ do perfil</b></label><input id="tpl-sign" maxlength="50" value="@ellyentrepaginas" />
-  <label for="tpl-size"><b>Formato da publicação</b></label>
-  <select id="tpl-size" style="width:100%;margin:8px 0"><option value="square">Quadrado · Instagram</option><option value="portrait">Retrato · Feed 4:5</option><option value="story">Story / TikTok 9:16</option></select>
+  <label for="tpl-format"><b>Formato</b></label><select id="tpl-format" style="width:100%;margin:7px 0"><option value="portrait">Post vertical 4:5</option><option value="square">Quadrado 1:1</option><option value="story">Story 9:16</option></select>
  </section>
  <section class="c">
-  <h2>Prévia do seu template</h2>
-  <div id="tpl-preview-wrap" style="display:grid;place-items:center;padding:8px;background:#f4edf4;border-radius:18px;overflow:hidden">
-   <div id="tpl-preview" style="width:min(100%,420px);aspect-ratio:1/1;position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(135deg,#e9def8,#fff2e7);color:#51354f;padding:28px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;border:8px solid #fff;box-shadow:0 12px 30px #51354f25">
-    <div style="position:absolute;right:-28px;top:-34px;width:145px;height:145px;border:1px solid #ffffffaa;border-radius:50%"></div>
-    <div style="position:relative"><small id="tpl-kicker" style="letter-spacing:.16em;font-weight:900;font-size:.65rem">PÁGINAS & ENCANTOS · CLUBE DO LIVRO</small><h2 id="tpl-preview-title" style="font:700 1.8rem/1.12 Georgia,serif;margin:18px 0 8px;max-width:95%">Uma história que ficou comigo...</h2><div style="width:54px;height:3px;background:#c5a7e8;border-radius:9px"></div></div>
-    <div style="display:flex;align-items:center;justify-content:center;gap:16px;position:relative"><img id="tpl-person" alt="Foto da pessoa" style="display:none;width:112px;height:142px;object-fit:cover;border-radius:55px 55px 18px 18px;border:4px solid #fff;box-shadow:0 7px 18px #30203933"><img id="tpl-cover" alt="" style="display:none;width:100px;height:148px;object-fit:cover;border-radius:5px;box-shadow:0 9px 18px #30203955"><div style="min-width:0;flex:1"><p id="tpl-preview-text" style="font:italic 1rem/1.45 Georgia,serif;white-space:pre-wrap">Sua frase ou opinião vai aparecer aqui.</p><b id="tpl-preview-book" style="font-size:.75rem;letter-spacing:.03em">Escolha um livro</b></div></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffffbb;padding-top:12px;position:relative"><small style="font-weight:900;letter-spacing:.08em">LEITURA • AFETO • MAGIA</small><small id="tpl-preview-sign" style="font-weight:900">@ellyentrepaginas</small></div>
+  <h2>Prévia do cartão</h2>
+  <div style="display:grid;place-items:center;padding:12px;background:#f1eaf4;border-radius:22px;overflow:hidden">
+   <div id="tpl-card" style="width:min(100%,390px);aspect-ratio:4/5;position:relative;overflow:hidden;border:9px solid #fff;border-radius:28px;background:linear-gradient(145deg,#e9def8,#fff1e7);box-shadow:0 12px 30px #51354f25;color:#51354f;padding:24px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:space-between">
+    <div style="position:absolute;width:260px;height:260px;border:1px solid #ffffffaa;border-radius:50%;top:-115px;right:-100px"></div>
+    <div style="position:absolute;width:200px;height:200px;border:1px solid #ffffff88;border-radius:50%;bottom:-100px;left:-90px"></div>
+    <div style="position:relative;width:100%"><small style="font-weight:900;letter-spacing:.18em;font-size:.66rem">PÁGINAS & ENCANTOS</small><div style="font-size:1.2rem;margin-top:7px">✦ 🦋 ✦</div></div>
+    <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;width:100%">
+     <div id="tpl-photo-frame" style="width:160px;height:160px;border-radius:50%;padding:6px;background:#fff;box-shadow:0 8px 22px #49315a30;display:grid;place-items:center;overflow:hidden"><div id="tpl-placeholder" style="font-size:4rem">📖</div><img id="tpl-person" alt="Sua foto" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:50%"></div>
+     <div style="font-size:.68rem;letter-spacing:.2em;font-weight:900">É UM PRAZER TER VOCÊ AQUI</div>
+     <h2 id="tpl-preview-name" style="font:700 2rem/1.1 Georgia,serif;margin:0;overflow-wrap:anywhere">Seu nome</h2>
+     <div id="tpl-preview-role" style="padding:8px 16px;border-radius:99px;background:#ffffffb8;font-weight:900;font-size:.78rem">✧ INTEGRANTE OFICIAL ✧</div>
+     <p id="tpl-preview-line" style="font:italic 1rem/1.45 Georgia,serif;max-width:280px;margin:0">Entre páginas, cafés e mundos mágicos...</p>
+    </div>
+    <div style="position:relative;width:100%;border-top:1px solid #ffffffaa;padding-top:12px"><b id="tpl-preview-handle" style="font-size:.85rem">@seuperfil</b><div style="font-size:.7rem;letter-spacing:.14em;margin-top:5px">LEITURA • AMIZADE • ENCANTO</div></div>
    </div>
   </div>
-  <p style="font-size:.85rem;color:#8b7585">A prévia acompanha suas alterações. O arquivo será exportado em alta resolução.</p>
-  <button id="tpl-download" style="width:100%">⬇️ Baixar imagem do post</button>
-  <p id="tpl-status" aria-live="polite"></p>
+  <p style="font-size:.84rem;color:#8b7585">A arte é sobre você como integrante — não é uma divulgação de livro.</p>
+  <button id="tpl-download" style="width:100%">⬇️ Baixar meu cartão de integrante</button><p id="tpl-status" aria-live="polite"></p>
  </section>`;
- const $t=id=>document.getElementById(id);
- let selected=null,personPhoto=null;
- $t('tpl-photo').onchange=()=>{const f=$t('tpl-photo').files?.[0];if(!f){personPhoto=null;update();return}if(!f.type.startsWith('image/')){$t('tpl-status').textContent='Escolha um arquivo de imagem.';return}if(personPhoto)URL.revokeObjectURL(personPhoto);personPhoto=URL.createObjectURL(f);update()};
-
- const palettes={
-  romantasy:['#eadcf8','#fff0e5','#5a3d68','#b99ad6'],
-  romance:['#f8dce5','#fff5e9','#754b5c','#e5a9bd'],
-  fantasy:['#e7e0f7','#fff1dc','#55436e','#c5a7e8'],
-  dark:['#ded9e8','#f3e8df','#443b58','#a99ab9'],
-  minimal:['#f3eee5','#fffdf7','#554a4d','#c7b9a8']
- };
- const kindTitles={quote:'FRASE FAVORITA',review:'MINHA OPINIÃO',reading:'STATUS DE LEITURA',tbr:'NA MINHA TBR',spoiler:'SEM SPOILERS'};
+ const $t=id=>document.getElementById(id);let photo=null;
+ const palettes={fairy:['#e8def8','#fff0e7','#59436d','#b69bd6'],romantasy:['#e9dff6','#f8e7dc','#594064','#b69acb'],romance:['#f8dfe7','#fff3e9','#754b5c','#df9eb7'],fantasy:['#e3e4f5','#f8eddc','#4c496d','#aaa8d7'],mystery:['#dfe0eb','#f2e9e2','#42445f','#9298b9'],horror:['#d9d4df','#eee5e0','#423747','#9d879f'],dystopia:['#dce8e8','#f2eee7','#3d5558','#8ba9a5'],cozy:['#f4e4c9','#fff5e5','#70513f','#c99c6e']};
  function update(){
-  const style=$t('tpl-style').value,p=palettes[style],size=$t('tpl-size').value;
-  const box=$t('tpl-preview');box.style.background='linear-gradient(145deg,'+p[0]+','+p[1]+')';box.style.color=p[2];box.style.borderColor='#fff';
-  box.style.aspectRatio=size==='portrait'?'4/5':size==='story'?'9/16':'1/1';
-  box.style.width=size==='story'?'min(100%,300px)':'min(100%,420px)';
-  box.style.padding=size==='story'?'34px 22px':'26px';
-  $t('tpl-kicker').textContent=kindTitles[$t('tpl-kind').value]+' · PÁGINAS & ENCANTOS';
-  $t('tpl-preview-title').textContent=$t('tpl-title').value||'Seu título aqui';
-  $t('tpl-preview-text').textContent=$t('tpl-text').value||'Sua frase ou opinião vai aparecer aqui.';
-  $t('tpl-preview-sign').textContent=$t('tpl-sign').value||'';
-  $t('tpl-preview-book').textContent=selected?selected.titulo+' · '+selected.autor:'Escolha um livro';
-  const cover=$t('tpl-cover');if(selected?.capa){cover.src=selected.capa;cover.style.display='block'}else{cover.style.display='none';cover.removeAttribute('src')}
-  const person=$t('tpl-person');if(personPhoto){person.src=personPhoto;person.style.display='block'}else{person.style.display='none';person.removeAttribute('src')}
-  $t('tpl-preview-title').style.color=p[2];$t('tpl-preview-text').style.color=p[2];$t('tpl-preview-book').style.color=p[3];
+  const p=palettes[$t('tpl-theme').value],card=$t('tpl-card'),fmt=$t('tpl-format').value;
+  card.style.background='linear-gradient(145deg,'+p[0]+','+p[1]+')';card.style.color=p[2];card.style.aspectRatio=fmt==='square'?'1/1':fmt==='story'?'9/16':'4/5';card.style.width=fmt==='story'?'min(100%,300px)':'min(100%,390px)';
+  $t('tpl-preview-name').textContent=$t('tpl-name').value||'Seu nome';$t('tpl-preview-handle').textContent=$t('tpl-handle').value||'@seuperfil';$t('tpl-preview-line').textContent=$t('tpl-line').value||'Entre páginas, cafés e mundos mágicos...';$t('tpl-preview-role').textContent='✧ '+$t('tpl-role').value.toUpperCase()+' ✧';$t('tpl-preview-role').style.color=p[2];$t('tpl-preview-role').style.background='#ffffffb8';
+  $t('tpl-photo-frame').style.background='#fff';$t('tpl-photo-frame').style.boxShadow='0 8px 22px '+p[3]+'66';
+  $t('tpl-preview-name').style.color=p[2];$t('tpl-preview-line').style.color=p[2];
  }
- $t('tpl-book').onchange=()=>{selected=livros.find(l=>String(l.id)===$t('tpl-book').value)||null;if(selected){$t('tpl-title').value=({quote:'Uma frase que merece ser guardada',review:'O que achei de '+selected.titulo,reading:'Leitura atual: '+selected.titulo,tbr:'Na minha próxima TBR: '+selected.titulo,spoiler:'Minha experiência sem spoilers'})[$t('tpl-kind').value]}update()};
- ['tpl-kind','tpl-style','tpl-title','tpl-text','tpl-sign','tpl-size'].forEach(id=>$t(id).addEventListener('input',update));
- $t('tpl-kind').onchange=()=>{if(selected)$t('tpl-title').value=({quote:'Uma frase que merece ser guardada',review:'O que achei de '+selected.titulo,reading:'Leitura atual: '+selected.titulo,tbr:'Na minha próxima TBR: '+selected.titulo,spoiler:'Minha experiência sem spoilers'})[$t('tpl-kind').value];update()};
+ $t('tpl-photo').onchange=()=>{const f=$t('tpl-photo').files?.[0];if(!f){photo=null;$t('tpl-person').style.display='none';$t('tpl-placeholder').style.display='block';return}if(!f.type.startsWith('image/')){$t('tpl-status').textContent='Escolha uma foto válida.';return}if(photo)URL.revokeObjectURL(photo);photo=URL.createObjectURL(f);$t('tpl-person').src=photo;$t('tpl-person').style.display='block';$t('tpl-placeholder').style.display='none'};
+ ['tpl-name','tpl-handle','tpl-line','tpl-role','tpl-theme','tpl-format'].forEach(id=>$t(id).addEventListener('input',update));
+ $t('tpl-inspire').onchange=()=>{const l=livros.find(v=>String(v.id)===$t('tpl-inspire').value);if(!l)return;const g=(l.sinopse||'').match(/^\[([^\]]+)\]/)?.[1]||'';const map={Romantasia:'romantasy',Romance:'romance',Fantasia:'fantasy',Suspense:'mystery',Terror:'horror',Distopia:'dystopia'};if(map[g])$t('tpl-theme').value=map[g];update()};
  update();
- $t('tpl-download').onclick=async()=>{
-  const b=$t('tpl-download'),status=$t('tpl-status');b.disabled=true;status.textContent='Preparando sua arte...';
-  try{
-   const size=$t('tpl-size').value,w=size==='story'?1080:1080,h=size==='portrait'?1350:size==='story'?1920:1080;
-   const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');
-   const p=palettes[$t('tpl-style').value],g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
-   ctx.strokeStyle='#ffffff';ctx.lineWidth=18;ctx.strokeRect(18,18,w-36,h-36);
-   ctx.textAlign='center';ctx.fillStyle=p[2];
-   const wrap=(txt,max,fs,font)=>{ctx.font=font||'bold '+fs+'px Georgia';const words=String(txt||'').split(/\\s+/);let lines=[],line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>max&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines};
-   const center=(txt,y,fs,font,maxLines=4)=>{const lines=wrap(txt,w-150,fs,font).slice(0,maxLines);ctx.font=font||'bold '+fs+'px Georgia';lines.forEach((line,i)=>ctx.fillText(line,w/2,y+i*fs*1.25));return y+lines.length*fs*1.25};
-   ctx.font='bold 28px Arial';ctx.fillText('PÁGINAS & ENCANTOS',w/2,h*.12);
-   center($t('tpl-title').value||'Uma história que ficou comigo...',h*.23,64,'bold 64px Georgia',3);
-   let y=h*.43;
-   if(personPhoto){try{const im=new Image();im.src=personPhoto;await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject});const d=230,cx=w/2,cy=y+d/2;ctx.save();ctx.beginPath();ctx.arc(cx,cy,d/2,0,Math.PI*2);ctx.clip();const scale=Math.max(d/im.width,d/im.height),iw=im.width*scale,ih=im.height*scale;ctx.drawImage(im,cx-iw/2,cy-ih/2,iw,ih);ctx.restore();ctx.strokeStyle='#fff';ctx.lineWidth=12;ctx.beginPath();ctx.arc(cx,cy,d/2,0,Math.PI*2);ctx.stroke();y+=d+48}catch{y+=10}}
-   if(selected?.capa){try{const im=new Image();im.crossOrigin='anonymous';im.src=selected.capa;await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject});const cw=190,ch=275;ctx.drawImage(im,(w-cw)/2,y,cw,ch);y+=ch+48}catch{y+=20}}
-   const body=$t('tpl-text').value||'Sua frase ou opinião vai aparecer aqui.';ctx.font='italic 42px Georgia';const lines=wrap(body,w-170,42,'italic 42px Georgia').slice(0,6);lines.forEach((line,i)=>ctx.fillText(line,w/2,y+i*56));y+=lines.length*56+40;
-   ctx.font='bold 30px Arial';ctx.fillStyle=p[3];ctx.fillText(selected?selected.titulo+' · '+selected.autor:'Escolha um livro',w/2,Math.min(h-150,y));
-   ctx.fillStyle=p[2];ctx.font='bold 28px Arial';ctx.fillText($t('tpl-sign').value||'',w/2,h-82);
-   const a=document.createElement('a');a.download='paginas-encantos-template.png';a.href=c.toDataURL('image/png');a.click();status.textContent='Sua arte está pronta! 💜';
-  }catch(e){status.textContent='Não consegui exportar a imagem. Tente novamente.';console.error(e)}
-  finally{b.disabled=false}
- };
+ $t('tpl-download').onclick=async()=>{const btn=$t('tpl-download'),status=$t('tpl-status');btn.disabled=true;status.textContent='Preparando seu cartão...';try{
+  const fmt=$t('tpl-format').value,w=1080,h=fmt==='square'?1080:fmt==='story'?1920:1350,p=palettes[$t('tpl-theme').value],c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');
+  const grad=ctx.createLinearGradient(0,0,w,h);grad.addColorStop(0,p[0]);grad.addColorStop(1,p[1]);ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle='#fff';ctx.lineWidth=22;ctx.strokeRect(20,20,w-40,h-40);
+  ctx.strokeStyle='#ffffff99';ctx.lineWidth=3;ctx.beginPath();ctx.arc(w*.82,h*.12,190,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(w*.12,h*.86,150,0,Math.PI*2);ctx.stroke();
+  ctx.textAlign='center';ctx.fillStyle=p[2];ctx.font='bold 34px Arial';ctx.fillText('PÁGINAS & ENCANTOS',w/2,h*.12);ctx.font='42px Arial';ctx.fillText('✦  🦋  ✦',w/2,h*.17);
+  const cy=h*.39,d=Math.min(340,h*.23);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(w/2,cy,d/2+15,0,Math.PI*2);ctx.fill();
+  if(photo){const im=new Image();im.src=photo;await new Promise((res,rej)=>{im.onload=res;im.onerror=rej});ctx.save();ctx.beginPath();ctx.arc(w/2,cy,d/2,0,Math.PI*2);ctx.clip();const sc=Math.max(d/im.width,d/im.height);ctx.drawImage(im,w/2-im.width*sc/2,cy-im.height*sc/2,im.width*sc,im.height*sc);ctx.restore()}else{ctx.font='110px Arial';ctx.fillText('📖',w/2,cy+38)}
+  let y=h*.61;ctx.font='bold 76px Georgia';const name=$t('tpl-name').value||'Seu nome';ctx.fillText(name.slice(0,35),w/2,y);y+=85;
+  ctx.font='bold 30px Arial';ctx.fillText('✧ '+$t('tpl-role').value.toUpperCase()+' ✧',w/2,y);y+=70;
+  ctx.font='italic 38px Georgia';const line=$t('tpl-line').value||'Entre páginas, cafés e mundos mágicos...';ctx.fillText(line.slice(0,75),w/2,y,w-170);y+=90;
+  ctx.font='bold 34px Arial';ctx.fillText($t('tpl-handle').value||'@seuperfil',w/2,Math.min(h-100,y));ctx.font='24px Arial';ctx.fillText('LEITURA  •  AMIZADE  •  ENCANTO',w/2,h-62);
+  const a=document.createElement('a');a.download='meu-cartao-paginas-e-encantos.png';a.href=c.toDataURL('image/png');a.click();status.textContent='Seu cartão ficou pronto! 💜';
+ }catch(e){console.error(e);status.textContent='Não consegui exportar. Tente uma foto menor ou outro navegador.'}finally{btn.disabled=false}};
 }
 </script>
 

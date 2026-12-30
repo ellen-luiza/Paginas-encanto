@@ -78,7 +78,7 @@ async function painelPush(){
 async function catalogo(){
  const rows=await run(db.from('livros').select('id,titulo,autor,sinopse,capa').order('titulo'));
  const grupo=s=>{
-  const t=(s||'').match(/^\\[([^\\]]+)\\]/)?.[1]?.toUpperCase()||'OUTROS';
+  const t=(s||'').match(/^\[([^\]]+)\]/)?.[1]?.toUpperCase()||'OUTROS';
   if(t.includes('ROMANTASIA'))return 'Romantasia';
   if(t.includes('FANTASIA'))return 'Fantasia';
   if(t.includes('ROMANCE'))return 'Romance';
@@ -86,7 +86,7 @@ async function catalogo(){
   if(t.includes('TERROR'))return 'Terror';
   return 'Outros';
  };
- const resumo=s=>(s||'').replace(/^\\[[^\\]]+\\]\\s*/,'');
+ const resumo=s=>(s||'').replace(/^\[[^\]]+\]\s*/,'');
  app.innerHTML='<h2>📚 Catálogo de livros</h2><p>Uma biblioteca de mundos mágicos, amores, mistérios e histórias para arrepiar. Escolha sua próxima leitura! 🦋</p>'+
   '<div class="c"><input id="catalogo-q" placeholder="Buscar por título ou autora..." aria-label="Buscar livros"><select id="catalogo-f" aria-label="Filtrar gênero"><option value="">Todos os gêneros</option><option>Fantasia</option><option>Romantasia</option><option>Romance</option><option>Suspense</option><option>Terror</option></select><small>'+rows.length+' livros no catálogo</small></div>'+
   '<div id="catalogo-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px">'+

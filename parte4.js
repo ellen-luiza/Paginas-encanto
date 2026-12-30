@@ -5,7 +5,7 @@ const g0=gestao;
 gestao=async()=>{await g0();
  const C=[['livros','Livros',['titulo','autor','sinopse'],'votacoes'],['votacoes','Votações',['titulo','fim'],'votacoes'],['leituras','Leituras',['metas','fim'],'leituras'],['eventos','Eventos',['titulo','descricao','data'],'eventos']]
   .filter(c=>eu.papel==='principal'||(eu.perms||[]).includes(c[3]));
- const d=await Promise.all(C.map(c=>run(db.from(c[0]).select())));
+ const resultados=await Promise.all(C.map(async c=>{try{return await run(db.from(c[0]).select())}catch(e){console.error('Falha ao carregar gestão de '+c[0],e);return []}}));const d=resultados;
  app.insertAdjacentHTML('beforeend',C.map(([t,n,cs],i)=>gaveta('Editar '+n.toLowerCase(),d[i].map(o=>`<form id="a-${t}-${o.id}" class="c">${cs.map(k=>{const quandoc=k==='data'||(k==='fim'&&t==='votacoes');return campo(k,k,quandoc?new Date(o[k]).toLocaleString('sv').slice(0,16):o[k],quandoc?'datetime-local':k==='fim'?'date':'text','')}).join('')}<button>Salvar</button> <button type="button" class="l" data-ap="${t}-${o.id}">Excluir</button></form>`).join('')||'Nada cadastrado.')).join(''));
  const fim=async q=>{await run(q);aviso('Salvo 💜');rota().then(depois)};
  C.forEach(([t],i)=>d[i].forEach(o=>form(`a-${t}-${o.id}`,v=>{for(const k of['data','fim'])if(v[k]?.includes('T'))v[k]=new Date(v[k]);return fim(db.from(t).update(v).eq('id',o.id))})));

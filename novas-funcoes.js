@@ -158,10 +158,10 @@ window.PaginasExtras = (() => {
   async function subAlem(kind){
     if(kind==='book'){
       const books=await ctx.run(ctx.db.from('livros').select('titulo,autor,sinopse'));
-      const normaliza=s=>(s||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().trim();
+      const normaliza=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
       const generoDoLivro=s=>{
-        const tag=(s||'').match(/^\\[([^\\]]+)\\]/)?.[1]||'';
-        const t=normaliza(tag.replace(/^genre\\s+/i,''));
+        const tag=(s||'').match(/^\[([^\]]+)\]/)?.[1]||'';
+        const t=normaliza(tag.replace(/^genre\s+/i,''));
         if(t.startsWith('romantasia')||t.startsWith('fantasia romantica'))return 'romantasia';
         if(t.startsWith('fantasia'))return 'fantasia';
         if(t.startsWith('romance'))return 'romance';
@@ -185,7 +185,8 @@ window.PaginasExtras = (() => {
         root.querySelector('#book-result')?.remove();
         const nomeGenero={fantasia:'Fantasia',romantasia:'Romantasia',romance:'Romance',suspense:'Suspense',terror:'Terror'}[genero];
         const nomeRitmo={leve:'Leve',intenso:'Intenso',reviravoltas:'Cheio de reviravoltas'}[ritmo];
-        root.insertAdjacentHTML('beforeend',card(b?'<h3>💜 A Lexy escolheu: '+esc(b.titulo)+'</h3><p>'+esc(b.autor||'')+'</p><p>'+esc((b.sinopse||'').replace(/^\\[[^\\]]+\\]\\s*/,''))+'</p><small>Gênero: '+nomeGenero+' · Ritmo: '+nomeRitmo+'</small>':'<h3>🐉 Ainda não encontrei livros de '+nomeGenero+'.</h3><p>Não vou indicar um livro de outro gênero. Avise a administração para cadastrar mais títulos nessa categoria.</p>').replace('<section class="c">','<section class="c" id="book-result">'));
+        const resultado=b?'<h3>💜 A Lexy escolheu: '+esc(b.titulo)+'</h3><p>'+esc(b.autor||'')+'</p><p>'+esc((b.sinopse||'').replace(/^\[[^\]]+\]\s*/,''))+'</p><small>Gênero: '+nomeGenero+' · Ritmo: '+nomeRitmo+'</small>':'<h3>🐉 Ainda não encontrei livros de '+nomeGenero+'.</h3><p>Não vou indicar um livro de outro gênero. Avise a administração para cadastrar mais títulos nessa categoria.</p>';
+        root.insertAdjacentHTML('beforeend',card(resultado).replace('<section class="c">','<section class="c" id="book-result">'));
       };
       return;
     }

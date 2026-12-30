@@ -650,8 +650,8 @@ function acompanharInscricoesAdmin(){
   }).subscribe();
 }
 async function rota(){const[h,id]=location.hash.slice(1).split('/');
- if(h==='sair'){await db.auth.signOut();eu=null;location.hash='';return}
- await carregar();menu();acompanharInscricoesAdmin();
+ if(h==='sair'){const wa=document.getElementById('pe-whatsapp-comunidade');if(wa)wa.style.display='none';await db.auth.signOut();eu=null;location.hash='';return}
+ await carregar();const wa=document.getElementById('pe-whatsapp-comunidade');if(wa)wa.style.display=eu?.status==='aprovado'?'grid':'none';menu();acompanharInscricoesAdmin();
  if(h==='templates')return templates();
  if(!eu&&h!=='entrar'&&h!=='inscrever'){
  location.hash='entrar';
@@ -1369,7 +1369,7 @@ onhashchange();
 </style>
 
 <style id="pe-whatsapp-comunidade-style">
-#pe-whatsapp-comunidade{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9998;display:grid;place-items:center;width:48px;height:48px;padding:0;border:2px solid #fff;border-radius:50%;background:#25d366;color:#fff;text-decoration:none;box-shadow:0 3px 12px #174b2c45;transition:transform .2s,box-shadow .2s}
+#pe-whatsapp-comunidade{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9998;display:none;place-items:center;width:48px;height:48px;padding:0;border:2px solid #fff;border-radius:50%;background:#25d366;color:#fff;text-decoration:none;box-shadow:0 3px 12px #174b2c45;transition:transform .2s,box-shadow .2s}
 #pe-whatsapp-comunidade:hover{transform:scale(1.06);box-shadow:0 5px 15px #174b2c55}
 #pe-whatsapp-comunidade .pe-wa-icon{display:grid;place-items:center;width:27px;height:27px}
 #pe-whatsapp-comunidade .pe-wa-icon svg{display:block;width:27px;height:27px;fill:currentColor}
@@ -1383,5 +1383,6 @@ onhashchange();
  a.setAttribute('aria-label','Entrar na comunidade de avisos do Páginas & Encantos no WhatsApp');
  a.innerHTML='<span class="pe-wa-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16.04 3C8.88 3 3.06 8.78 3.06 15.9c0 2.28.6 4.5 1.74 6.45L3 29l6.85-1.78a13.1 13.1 0 0 0 6.18 1.55h.01c7.15 0 12.97-5.79 12.97-12.9A12.85 12.85 0 0 0 16.04 3zm0 23.6h-.01a10.8 10.8 0 0 1-5.5-1.5l-.4-.23-4.07 1.06 1.09-3.95-.26-.41a10.63 10.63 0 0 1-1.65-5.67c0-5.94 4.87-10.77 10.8-10.77 2.88 0 5.59 1.12 7.62 3.15a10.68 10.68 0 0 1 3.16 7.61c0 5.94-4.86 10.77-10.78 10.77zm5.92-8.06c-.32-.16-1.9-.94-2.2-1.04-.3-.11-.51-.16-.73.16-.21.32-.83 1.04-1.02 1.25-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.61-1.9-1.8-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.73-1.74-1-2.38-.26-.62-.53-.54-.73-.55h-.62c-.22 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.68s1.16 3.11 1.32 3.33c.16.21 2.28 3.47 5.52 4.87.77.33 1.37.53 1.84.68.77.24 1.47.2 2.02.12.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38z"/></svg></span>';
  document.body.append(a);
+ a.style.display=(typeof eu!=='undefined'&&eu?.status==='aprovado')?'grid':'none';
 })();
 </script>

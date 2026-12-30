@@ -151,7 +151,7 @@ window.PaginasExtras = (() => {
   async function alem(){
     root.innerHTML='<h2>✨ Além das Páginas</h2><p>Experiências interativas para transformar a leitura em aventura.</p>'+
       '<div class="tiles">'+[
-        ['📖','O Livro que Escolhe Você','book'],['🗝️','O Clube Decide o Destino','story'],['🕵️','O Caso da Página Perdida','case'],['⚖️','Tribunal dos Personagens','court'],['💌','Correspondência de Outro Reino','letters'],['📚','A Estante Impossível','shelf'],['🪄','E Se Fosse Diferente?','whatif']
+        ['📖','O Livro que Escolhe Você','book'],['🗝️','O Clube Decide o Destino','story'],['🕵️','O Caso da Página Perdida','case'],['💌','Correspondência de Outro Reino','letters'],['📚','A Estante Impossível','shelf'],['🪄','E Se Fosse Diferente?','whatif']
       ].map(([i,n,k])=>'<button class="l" data-alem="'+k+'"><span style="font-size:1.8rem">'+i+'</span><br><b>'+n+'</b></button>').join('')+'</div>';
     root.querySelectorAll('[data-alem]').forEach(b=>b.onclick=()=>subAlem(b.dataset.alem));
   }

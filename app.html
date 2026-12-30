@@ -1247,6 +1247,9 @@ onhashchange();
   const ribbon=document.createElement('div');ribbon.className='pe-ny-ribbon';ribbon.textContent='✧ CONTAGEM REGRESSIVA PARA 2027 ✧';layer.append(ribbon);
   [['🍾','bottle'],['🥂','glass'],['✨','star']].forEach(([v,k])=>{const el=document.createElement('span');el.className='pe-ny-deco '+k;el.textContent=v;layer.append(el)});
   document.body.append(layer);
+  const atualizarVisibilidade=()=>{const estaNoPerfil=/^#p(?:\/|$)/.test(location.hash);layer.style.display=estaNoPerfil?'none':'';};
+  atualizarVisibilidade();
+  window.addEventListener('hashchange',atualizarVisibilidade);
 })();
 </script>
 </body></html>

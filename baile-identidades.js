@@ -106,6 +106,14 @@
       if(button.id==='bi-edit'&&atual){personalidade=perfis[atual.personalidade_slug]||null;respostas=Array.isArray(atual.respostas)?atual.respostas:(atual.respostas?.quiz||[]);registro=atual.respostas?.registro||{};abrirIdentidade();return}
       if(button.id==='bi-retake'&&atual){iniciarQuiz();return}
     };
+    const startButton=wrap.querySelector('#bi-start');
+    if(startButton)startButton.addEventListener('click',()=>{
+      try{iniciarQuiz()}catch(e){console.error('Baile — início do teste:',e);const area=host.querySelector('.bi-wrap');if(area)area.insertAdjacentHTML('beforeend','<div class="bi-error">Não foi possível iniciar o teste: '+esc(e.message||'erro inesperado')+'.</div>')}
+    });
+    const retakeButton=wrap.querySelector('#bi-retake');
+    if(retakeButton)retakeButton.addEventListener('click',()=>{
+      try{iniciarQuiz()}catch(e){console.error('Baile — refazer teste:',e);alert('Não foi possível iniciar o teste: '+(e.message||'tente novamente.'))}
+    });
     const deleteButton=wrap.querySelector('#bi-delete');
     if(deleteButton)deleteButton.addEventListener('click',()=>excluirIdentidade(deleteButton));
     await carregarGaleria();

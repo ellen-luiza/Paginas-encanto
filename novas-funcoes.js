@@ -119,10 +119,25 @@ window.PaginasExtras = (() => {
     const mine=await ctx.run(ctx.db.from('portal_participacoes').select('*').eq('usuario',ctx.eu.id));
     const renderList=()=>{
       root.innerHTML='<h2>🪄 Portais Secretos</h2><p>A Lexy guarda passagens para reinos mágicos. Resolva o enigma para descobrir o que existe do outro lado!</p>'+
-        (rows.map(p=>{const m=mine.find(z=>z.portal===p.id),available=p.ativo&&(!p.inicio||new Date(p.inicio)<=new Date())&&(!p.fim||new Date(p.fim)>=new Date());return card('<div style="text-align:center"><div style="font-size:2.5rem">🗝️✨</div><small>'+esc(p.tema)+'</small><h3>'+esc(p.titulo)+'</h3><p>'+esc(p.descricao||'Uma passagem misteriosa aguarda por você.')+'</p>'+(m?'<p>🏅 Jornada concluída! Você explorou este reino.</p>':available?'<button type="button" class="l" data-open-portal="'+p.id+'">Investigar o enigma 🔐</button>':'<p>🔒 Este portal ainda não está disponível.</p>')+(p.recompensa?'<p><small>🎁 Recompensa: '+esc(p.recompensa)+'</small></p>':'')+'</div>')}).join('')||'<p>Nenhum portal publicado no momento. A Lexy está preparando uma aventura!</p>')+
+        (rows.map(p=>{const m=mine.find(z=>z.portal===p.id),available=p.ativo&&(!p.inicio||new Date(p.inicio)<=new Date())&&(!p.fim||new Date(p.fim)>=new Date());return card('<div style="text-align:center"><div style="font-size:2.5rem">🗝️✨</div><small>'+esc(p.tema)+'</small><h3>'+esc(p.titulo)+'</h3><p>'+esc(p.descricao||'Uma passagem misteriosa aguarda por você.')+'</p>'+(m?'<p>🏅 Jornada concluída! Você explorou este reino.</p>':available?'<button type="button" class="l" data-open-portal="'+p.id+'">Investigar o enigma 🔐</button>':'<p>🔒 Este portal ainda não está disponível.</p>')+(p.recompensa?'<p><small>🎁 Recompensa: '+esc(p.recompensa)+'</small></p>':'')+(ctx.adm()?'<p><button type="button" class="l" data-delete-portal="'+p.id+'" style="background:#f8e4e8;color:#8b4056;border:1px solid #e8b9c6">🗑️ Excluir portal</button></p>':'')+'</div>')}).join('')||'<p>Nenhum portal publicado no momento. A Lexy está preparando uma aventura!</p>')+
         (ctx.adm()?card('<h3>➕ Criar portal</h3><form id="portal-new"><label>Título<input name="titulo" required></label><label>Tema<input name="tema" required placeholder="Fantasia, mistério..."></label><label>Descrição<textarea name="descricao"></textarea></label><label>Enigma<input name="enigma"></label><label>Resposta esperada<input name="resposta"></label><label>Esconderijo da chave no Jardim Encantado<select name="chave_local"><option value="">Este portal não usa o Jardim Encantado</option><option value="arvore">🌳 Árvore antiga</option><option value="cogumelos">🍄 Cogumelos luminosos</option><option value="casa">🏡 Casinha das fadas</option><option value="ponte">🌉 Ponte do lago</option><option value="lanterna">🏮 Lanterna mágica</option><option value="portao">🚪 Portão de hera</option></select></label><label>Começa<input name="inicio" type="datetime-local"></label><label>Termina<input name="fim" type="datetime-local"></label><label>Recompensa<input name="recompensa"></label><button>Criar portal</button></form>'):'');
       root.querySelectorAll('[data-open-portal]').forEach(b=>b.onclick=()=>openPortal(+b.dataset.openPortal));
-      if(ctx.adm())q('#portal-new').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget));for(const k of ['inicio','fim'])if(d[k])d[k]=new Date(d[k]).toISOString();else delete d[k];await ctx.run(ctx.db.from('portais').insert(d));await portais()};
+      if(ctx.adm()){
+        root.querySelectorAll('[data-delete-portal]').forEach(b=>b.onclick=async()=>{
+          const id=Number(b.dataset.deletePortal),portal=rows.find(v=>v.id===id);
+          if(!portal||!confirm('Excluir definitivamente o portal “'+portal.titulo+'” e as participações registradas nele?'))return;
+          b.disabled=true;
+          try{
+            const participacoes=await ctx.run(ctx.db.from('portal_participacoes').delete().eq('portal',id));
+            if(participacoes?.error)throw participacoes.error;
+            const apagado=await ctx.run(ctx.db.from('portais').delete().eq('id',id));
+            if(apagado?.error)throw apagado.error;
+            alert('Portal excluído. Você já pode criar outro! 💜');
+            await portais();
+          }catch(error){b.disabled=false;console.error(error);alert('Não foi possível excluir o portal. Confira sua conexão e tente novamente.')}
+        });
+        q('#portal-new').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget));for(const k of ['inicio','fim'])if(d[k])d[k]=new Date(d[k]).toISOString();else delete d[k];await ctx.run(ctx.db.from('portais').insert(d));await portais()};
+      }
     };
     const openPortal=async(id)=>{
       const p=rows.find(v=>v.id===id);let m=mine.find(v=>v.portal===id);

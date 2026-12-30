@@ -662,7 +662,7 @@ async function inicio(){
 }
 
 async function vitrine(){if(eu||!$('.hero'))return;const l=await run(db.rpc('vitrine'));app.insertAdjacentHTML('beforeend',l.map(o=>`<div class="c"><b>${x(o.tipo)}:</b> ${x(o.titulo)}</div>`).join(''))}
-function entrar(){app.innerHTML=`<h2>Entrar</h2><form id="e">${campo('email','E-mail','','email')}${campo('password','Senha','','password')}<button>Entrar</button></form>`;
+function entrar(){app.innerHTML=`<h2>Entrar</h2><form id="e">${campo('email','E-mail','','email')}${campo('password','Senha','','password')}<div class="acoes-acesso" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="submit">Entrar</button><button type="button" class="l" onclick="location.hash='inscrever'">Ser integrante</button></div></form>`;
  form('e',async d=>{await run(db.auth.signInWithPassword(d));location.hash=''});app.insertAdjacentHTML('beforeend','<p><a onclick="esqueci()">Esqueci minha senha</a></p>')}
 function inscrever(){app.innerHTML=`<h2>Pedir para participar</h2><form id="s">
  ${campo('nome','Nome completo')}

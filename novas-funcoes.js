@@ -129,8 +129,7 @@ window.PaginasExtras = (() => {
       if(!p)return renderList();
       if(p.chave_local){
         let unlocked=!!m,found=new Set(),busy=false;
-        const keyRows=await ctx.run(ctx.db.from('ganhas').select('conquista').eq('usuario',ctx.eu.id).eq('conquista',1));
-        let keyFound=keyRows.length>0;
+        let keyFound=false;
         const keyObjects=[
           {icon:'🏡',name:'Casinha das fadas',clue:'A casinha está quietinha. Pela janela, você vê uma luz lilás piscando… mas a chave não está aqui.'},
           {icon:'🍄',name:'Cogumelos luminosos',clue:'Você se abaixa e olha debaixo dos cogumelos. Só encontra gotinhas brilhantes de orvalho.'},
@@ -165,7 +164,7 @@ window.PaginasExtras = (() => {
             mapHtml+
             selectedHtml+
             (keyFound?card('<div style="text-align:center;background:linear-gradient(145deg,#fff7d9,#f1e4ff);padding:16px;border-radius:16px"><div style="font-size:2.8rem">🗝️✨</div><h3>A chave foi encontrada!</h3><p>O selo especial já está guardado no seu Passaporte Literário. A Lexy está orgulhosa de você!</p><b>🏅 Chave da Câmara dos Segredos</b></div>'):'')+
-            (explored===6?card('<div style="text-align:center"><div style="font-size:2.5rem">🏆🌷</div><h3>Você explorou o jardim inteiro!</h3><p>Nenhum cantinho ficou sem investigação. A Lexy está muito orgulhosa!</p><button type="button" class="l" id="garden-finish" '+(m?'disabled':'')+'>'+(m?'Jornada concluída ✓':'Concluir aventura 🎀')+'</button></div>'):'');
+            (explored===6&&keyFound?card('<div style="text-align:center"><div style="font-size:2.5rem">🏆🌷</div><h3>Você explorou o jardim inteiro e encontrou a chave!</h3><p>Nenhum cantinho ficou sem investigação. A Lexy está muito orgulhosa!</p><button type="button" class="l" id="garden-finish" '+(m?'disabled':'')+'>'+(m?'Jornada concluída ✓':'Concluir aventura 🎀')+'</button></div>'):'');
           q('#garden-back').onclick=renderList;
           root.querySelectorAll('[data-garden-spot]').forEach(button=>button.onclick=()=>renderGarden(Number(button.dataset.gardenSpot)));
           q('#garden-zoom-back')?.addEventListener('click',()=>renderGarden());
@@ -173,7 +172,13 @@ window.PaginasExtras = (() => {
             if(found.has('spot-'+spotIndex))return;
             found.add('spot-'+spotIndex);
             if(spotIndex===keySpot){
-              try{await ctx.run(ctx.db.from('ganhas').upsert({conquista:1,usuario:ctx.eu.id},{onConflict:'conquista,usuario'}));keyFound=true;alert('🗝️ Você encontrou a chave escondida! O selo foi liberado no seu Passaporte Literário. 💜');}
+              try{
+                if(p.recompensa&&String(p.recompensa).trim()){
+                  await ctx.run(ctx.db.from('ganhas').upsert({conquista:1,usuario:ctx.eu.id},{onConflict:'conquista,usuario'}));
+                }
+                keyFound=true;
+                alert(p.recompensa&&String(p.recompensa).trim()?'🗝️ Você encontrou a chave escondida! O selo foi liberado no seu Passaporte Literário. 💜':'🗝️ Você encontrou a chave escondida! Continue para concluir a exploração. 💜');
+              }
               catch(error){found.delete('spot-'+spotIndex);alert('A chave foi encontrada, mas não conseguimos registrar o selo agora. Tente novamente.');console.error(error)}
             }else{const clue=q('#garden-zoom-clue');if(clue)clue.textContent=selected.clue;}
             renderGarden(spotIndex);

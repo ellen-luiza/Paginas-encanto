@@ -656,6 +656,7 @@ async function templates(){
   <label for="tpl-theme"><b>Estética do cartão</b></label><select id="tpl-theme" style="width:100%;margin:7px 0">
    <option value="fairy">Fadas & encanto ✨</option><option value="romantasy">Romantasia & reinos mágicos</option><option value="romance">Romance delicado 🌷</option><option value="fantasy">Fantasia & magia 🗝️</option><option value="mystery">Mistério & suspense 🌙</option><option value="horror">Terror gótico 🕯️</option><option value="dystopia">Distopia futurista</option><option value="cozy">Leitora cozy ☕</option>
   </select>
+  <label for="tpl-layout"><b>Modelo da arte</b></label><select id="tpl-layout" style="width:100%;margin:7px 0"><option value="editorial">Editorial Pinterest ✦</option><option value="polaroid">Polaroid delicada ♡</option><option value="ornate">Moldura de fantasia ✧</option></select>
   <label for="tpl-format"><b>Formato</b></label><select id="tpl-format" style="width:100%;margin:7px 0"><option value="portrait">Post vertical 4:5</option><option value="square">Quadrado 1:1</option><option value="story">Story 9:16</option></select>
  </section>
  <section class="c">
@@ -682,23 +683,23 @@ async function templates(){
  const palettes={fairy:['#e8def8','#fff0e7','#59436d','#b69bd6'],romantasy:['#e9dff6','#f8e7dc','#594064','#b69acb'],romance:['#f8dfe7','#fff3e9','#754b5c','#df9eb7'],fantasy:['#e3e4f5','#f8eddc','#4c496d','#aaa8d7'],mystery:['#dfe0eb','#f2e9e2','#42445f','#9298b9'],horror:['#d9d4df','#eee5e0','#423747','#9d879f'],dystopia:['#dce8e8','#f2eee7','#3d5558','#8ba9a5'],cozy:['#f4e4c9','#fff5e5','#70513f','#c99c6e']};
  function update(){
   const p=palettes[$t('tpl-theme').value],card=$t('tpl-card'),fmt=$t('tpl-format').value;
-  card.style.background='linear-gradient(145deg,'+p[0]+','+p[1]+')';card.style.color=p[2];card.style.aspectRatio=fmt==='square'?'1/1':fmt==='story'?'9/16':'4/5';card.style.width=fmt==='story'?'min(100%,300px)':'min(100%,390px)';
+  const layout=$t('tpl-layout').value;card.style.background=layout==='polaroid'?'linear-gradient(155deg,#fffdf9 0%, '+p[1]+' 100%)':layout==='ornate'?'radial-gradient(circle at 50% 35%,'+p[1]+','+p[0]+')':'linear-gradient(145deg,'+p[0]+','+p[1]+')';card.style.color=p[2];card.style.aspectRatio=fmt==='square'?'1/1':fmt==='story'?'9/16':'4/5';card.style.width=fmt==='story'?'min(100%,300px)':'min(100%,390px)';card.style.border=layout==='ornate'?'12px double '+p[3]:'#9px solid #fff';card.style.borderRadius=layout==='polaroid'?'12px':layout==='ornate'?'42px':'28px';$t('tpl-photo-frame').style.borderRadius=layout==='polaroid'?'18px':layout==='ornate'?'34px':'50%';$t('tpl-photo-frame').style.width=layout==='editorial'?'160px':layout==='polaroid'?'185px':'170px';$t('tpl-photo-frame').style.height=layout==='editorial'?'160px':layout==='polaroid'?'205px':'170px';
   $t('tpl-preview-name').textContent=$t('tpl-name').value||'Seu nome';$t('tpl-preview-handle').textContent=$t('tpl-handle').value||'@seuperfil';$t('tpl-preview-line').textContent=$t('tpl-line').value||'Entre páginas, cafés e mundos mágicos...';$t('tpl-preview-role').textContent='✧ '+$t('tpl-role').value.toUpperCase()+' ✧';$t('tpl-preview-role').style.color=p[2];$t('tpl-preview-role').style.background='#ffffffb8';
   $t('tpl-photo-frame').style.background='#fff';$t('tpl-photo-frame').style.boxShadow='0 8px 22px '+p[3]+'66';
   $t('tpl-preview-name').style.color=p[2];$t('tpl-preview-line').style.color=p[2];
  }
  $t('tpl-photo').onchange=()=>{const f=$t('tpl-photo').files?.[0];if(!f){photo=null;$t('tpl-person').style.display='none';$t('tpl-placeholder').style.display='block';return}if(!f.type.startsWith('image/')){$t('tpl-status').textContent='Escolha uma foto válida.';return}if(photo)URL.revokeObjectURL(photo);photo=URL.createObjectURL(f);$t('tpl-person').src=photo;$t('tpl-person').style.display='block';$t('tpl-placeholder').style.display='none'};
- ['tpl-name','tpl-handle','tpl-line','tpl-role','tpl-theme','tpl-format'].forEach(id=>$t(id).addEventListener('input',update));
+ ['tpl-name','tpl-handle','tpl-line','tpl-role','tpl-theme','tpl-format','tpl-layout'].forEach(id=>$t(id).addEventListener('input',update));
  $t('tpl-inspire').onchange=()=>{const l=livros.find(v=>String(v.id)===$t('tpl-inspire').value);if(!l)return;const g=(l.sinopse||'').match(/^\[([^\]]+)\]/)?.[1]||'';const map={Romantasia:'romantasy',Romance:'romance',Fantasia:'fantasy',Suspense:'mystery',Terror:'horror',Distopia:'dystopia'};if(map[g])$t('tpl-theme').value=map[g];update()};
  update();
  $t('tpl-download').onclick=async()=>{const btn=$t('tpl-download'),status=$t('tpl-status');btn.disabled=true;status.textContent='Preparando seu cartão...';try{
-  const fmt=$t('tpl-format').value,w=1080,h=fmt==='square'?1080:fmt==='story'?1920:1350,p=palettes[$t('tpl-theme').value],c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');
+  const fmt=$t('tpl-format').value,layout=$t('tpl-layout').value,w=1080,h=fmt==='square'?1080:fmt==='story'?1920:1350,p=palettes[$t('tpl-theme').value],c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');
   const grad=ctx.createLinearGradient(0,0,w,h);grad.addColorStop(0,p[0]);grad.addColorStop(1,p[1]);ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
-  ctx.strokeStyle='#fff';ctx.lineWidth=22;ctx.strokeRect(20,20,w-40,h-40);
+  ctx.strokeStyle=layout==='ornate'?p[3]:'#fff';ctx.lineWidth=layout==='ornate'?12:22;ctx.strokeRect(20,20,w-40,h-40);ctx.strokeStyle='#ffffffaa';ctx.lineWidth=3;ctx.strokeRect(52,52,w-104,h-104);
   ctx.strokeStyle='#ffffff99';ctx.lineWidth=3;ctx.beginPath();ctx.arc(w*.82,h*.12,190,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(w*.12,h*.86,150,0,Math.PI*2);ctx.stroke();
   ctx.textAlign='center';ctx.fillStyle=p[2];ctx.font='bold 34px Arial';ctx.fillText('PÁGINAS & ENCANTOS',w/2,h*.12);ctx.font='42px Arial';ctx.fillText('✦  🦋  ✦',w/2,h*.17);
-  const cy=h*.39,d=Math.min(340,h*.23);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(w/2,cy,d/2+15,0,Math.PI*2);ctx.fill();
-  if(photo){const im=new Image();im.src=photo;await new Promise((res,rej)=>{im.onload=res;im.onerror=rej});ctx.save();ctx.beginPath();ctx.arc(w/2,cy,d/2,0,Math.PI*2);ctx.clip();const sc=Math.max(d/im.width,d/im.height);ctx.drawImage(im,w/2-im.width*sc/2,cy-im.height*sc/2,im.width*sc,im.height*sc);ctx.restore()}else{ctx.font='110px Arial';ctx.fillText('📖',w/2,cy+38)}
+  const cy=h*.39,d=Math.min(340,h*.23);ctx.fillStyle='#fff';if(layout==='polaroid'){ctx.fillRect(w/2-d/2-28,cy-d/2-28,d+56,d+112)}else{ctx.beginPath();ctx.arc(w/2,cy,d/2+18,0,Math.PI*2);ctx.fill()}
+  if(photo){const im=new Image();im.src=photo;await new Promise((res,rej)=>{im.onload=res;im.onerror=rej});ctx.save();if(layout==='polaroid'){ctx.beginPath();ctx.rect(w/2-d/2,cy-d/2,d,d);ctx.clip()}else{ctx.beginPath();ctx.arc(w/2,cy,d/2,0,Math.PI*2);ctx.clip()}const sc=Math.max(d/im.width,d/im.height);ctx.drawImage(im,w/2-im.width*sc/2,cy-im.height*sc/2,im.width*sc,im.height*sc);ctx.restore()}else{ctx.font='110px Arial';ctx.fillText('📖',w/2,cy+38)}
   let y=h*.61;ctx.font='bold 76px Georgia';const name=$t('tpl-name').value||'Seu nome';ctx.fillText(name.slice(0,35),w/2,y);y+=85;
   ctx.font='bold 30px Arial';ctx.fillText('✧ '+$t('tpl-role').value.toUpperCase()+' ✧',w/2,y);y+=70;
   ctx.font='italic 38px Georgia';const line=$t('tpl-line').value||'Entre páginas, cafés e mundos mágicos...';ctx.fillText(line.slice(0,75),w/2,y,w-170);y+=90;

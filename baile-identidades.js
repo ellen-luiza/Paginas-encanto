@@ -46,11 +46,28 @@
       await telaInicial();
     }catch(e){host.querySelector('.bi-wrap').insertAdjacentHTML('beforeend','<div class="bi-error">Não foi possível carregar o Baile das Identidades: '+esc(e.message||'erro inesperado')+'.</div>')}
   }
+  async function salvarCartao(row){
+    const btn=host.querySelector('#bi-download');if(btn){btn.disabled=true;btn.textContent='Preparando imagem…';}
+    try{
+      const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;const ctx=canvas.getContext('2d');
+      const themes={manuscrito:['#fff6e9','#f5dfe7','#62475a','#d9b9c9'],dossie:['#251d39','#755c91','#fff4e8','#b89acb'],reino:['#f2dfb2','#fff4cf','#62452e','#c69c52'],constelacao:['#202440','#8e78b9','#f7efff','#8e83bc']};
+      const t=themes[row.template]||themes.manuscrito,g=ctx.createLinearGradient(0,0,1080,1350);g.addColorStop(0,t[0]);g.addColorStop(1,t[1]);ctx.fillStyle=g;ctx.fillRect(0,0,1080,1350);ctx.strokeStyle=t[3];ctx.lineWidth=18;ctx.strokeRect(28,28,1024,1294);ctx.strokeRect(48,48,984,1254);ctx.textAlign='center';ctx.fillStyle=t[2];
+      ctx.font='bold 27px Arial';ctx.fillText('PÁGINAS & ENCANTOS',540,125);ctx.font='22px Arial';ctx.fillText('BAILE DAS IDENTIDADES',540,165);
+      if(row.imagem){try{const im=new Image();im.crossOrigin='anonymous';im.src=row.imagem;await new Promise((ok,no)=>{im.onload=ok;im.onerror=no});ctx.save();ctx.beginPath();ctx.arc(540,390,165,0,Math.PI*2);ctx.clip();ctx.drawImage(im,375,225,330,330);ctx.restore();ctx.strokeStyle=t[3];ctx.lineWidth=12;ctx.beginPath();ctx.arc(540,390,170,0,Math.PI*2);ctx.stroke()}catch(e){ctx.font='120px Arial';ctx.fillText('✨',540,430)}}else{ctx.font='120px Arial';ctx.fillText((perfis[row.personalidade_slug]||{}).simbolo||'✨',540,430)}
+      const wrapText=(value,y,max,line,font)=>{ctx.font=font;let s='',yy=y;for(const w of String(value||'').split(/\\s+/)){const test=s?s+' '+w:w;if(ctx.measureText(test).width>max&&s){ctx.fillText(s,540,yy);s=w;yy+=line}else s=test}if(s)ctx.fillText(s,540,yy);return yy};
+      let y=625;y=wrapText(row.obra,y,850,45,'30px Arial')+72;y=wrapText((perfis[row.personalidade_slug]||{}).nome||row.personalidade,y,900,64,'bold 52px Arial')+75;y=wrapText(row.personagem,y,900,58,'bold 43px Arial')+58;y=wrapText((perfis[row.personalidade_slug]||{}).tracos||'Identidade literária',y,900,42,'bold 27px Arial')+75;wrapText('“'+(row.frase||'Minha história ainda está sendo escrita.')+'”',y,820,48,'italic 32px Georgia');
+      ctx.font='bold 22px Arial';ctx.fillText('MINHA HISTÓRIA, MEU UNIVERSO.',540,1250);
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw new Error('Não foi possível gerar a imagem.');const file=new File([blob],'minha-identidade-literaria.png',{type:'image/png'});
+      if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Minha identidade literária',text:'Meu cartão do Baile das Identidades — Páginas & Encantos'})}
+      else{const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='minha-identidade-literaria.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);alert('Imagem gerada! No iPhone, se ela abrir em outra aba, toque e segure a imagem para salvá-la em Fotos.')}
+    }catch(e){if(e.name!=='AbortError'){console.error(e);alert('Não foi possível preparar a imagem. Tente novamente.')}}finally{if(btn){btn.disabled=false;btn.textContent='Salvar imagem 📸'}}
+  }
   async function telaInicial(){
     const wrap=host.querySelector('.bi-wrap');
     let html='';
     if(atual){
-      html+='<section class="bi-panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h2 style="margin:0">Sua identidade está pronta! ✨</h2><p class="bi-muted">Você pode atualizar seu personagem ou trocar o modelo quando quiser.</p></div><span>'+ (atual.publico?'🌟 Visível no mural':'🔒 Privada') +'</span></div>'+cardHtml(atual) +'<div class="bi-actions"><button type="button" id="bi-edit" class="l">Editar identidade</button><button type="button" id="bi-retake">Refazer teste</button></div></section>';
+      html+='<section class="bi-panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h2 style="margin:0">Sua identidade está pronta! ✨</h2><p class="bi-muted">Você pode atualizar seu personagem ou trocar o modelo quando quiser.</p></div><span>'+ (atual.publico?'🌟 Visível no mural':'🔒 Privada') +'</span></div>'+cardHtml(atual)+'<div class="bi-actions"><button type="button" id="bi-download">Salvar imagem 📸</button></div><p class="bi-muted">Salve o cartão no celular e compartilhe no Instagram ou nos Stories.</p><div class="bi-actions"><button type="button" id="bi-edit" class="l">Editar identidade</button><button type="button" id="bi-retake">Refazer teste</button></div></section>';
+      wrap.querySelector('#bi-download').onclick=()=>salvarCartao(atual);
       wrap.querySelector('#bi-edit').onclick=()=>{personalidade=perfis[atual.personalidade_slug]||null;respostas=Array.isArray(atual.respostas)?atual.respostas:[];abrirIdentidade()};
       wrap.querySelector('#bi-retake').onclick=()=>{respostas=[];etapa=0;personalidade=null;renderPergunta()};
     }else{

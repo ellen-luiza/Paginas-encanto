@@ -92,7 +92,7 @@
     if(!wrap)throw new Error('A área do Baile não foi encontrada.');
     let html='';
     if(atual){
-      html+='<section class="bi-panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h2 style="margin:0">Sua identidade está pronta! ✨</h2><p class="bi-muted">Seu Registro de Identidade Literária pode ser editado quando quiser.</p></div><span>'+ (atual.publico?'🌟 Visível no mural':'🔒 Privada') +'</span></div>'+cardHtml(atual)+'<div class="bi-actions"><button type="button" id="bi-download">Salvar imagem 📸</button></div><p class="bi-muted">Salve o cartão no celular e compartilhe no Instagram ou nos Stories.</p><div class="bi-actions"><button type="button" id="bi-edit" class="l">Editar identidade</button><button type="button" id="bi-retake">Refazer teste</button></div></section>';
+      html+='<section class="bi-panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h2 style="margin:0">Sua identidade está pronta! ✨</h2><p class="bi-muted">Seu Registro de Identidade Literária pode ser editado quando quiser.</p></div><span>'+ (atual.publico?'🌟 Visível no mural':'🔒 Privada') +'</span></div>'+cardHtml(atual)+'<div class="bi-actions"><button type="button" id="bi-download">Salvar imagem 📸</button></div><p class="bi-muted">Salve o cartão no celular e compartilhe no Instagram ou nos Stories.</p><div class="bi-actions"><button type="button" id="bi-edit" class="l">Editar identidade</button><button type="button" id="bi-retake">Refazer teste</button></div><div class="bi-actions"><button type="button" class="l" id="bi-delete" style="background:#fff0f0;color:#9a4545;border:1px solid #e8caca">Excluir minha identidade</button></div></section>';
     }else{
       html+='<section class="bi-panel" style="text-align:center"><div style="font-size:3rem">🪞✨</div><h2>Seu lugar no baile está esperando</h2><p>Responda a um pequeno teste divertido. No final, você descobrirá uma personalidade literária e poderá criar sua identidade com qualquer personagem que escolher.</p><button type="button" id="bi-start">Descobrir minha personalidade</button></section>';
     }
@@ -105,8 +105,36 @@
       if(button.id==='bi-download'&&atual){salvarCartao(atual);return}
       if(button.id==='bi-edit'&&atual){personalidade=perfis[atual.personalidade_slug]||null;respostas=Array.isArray(atual.respostas)?atual.respostas:(atual.respostas?.quiz||[]);registro=atual.respostas?.registro||{};abrirIdentidade();return}
       if(button.id==='bi-retake'&&atual){iniciarQuiz();return}
+      if(button.id==='bi-delete'&&atual){excluirIdentidade(button);return}
     };
     await carregarGaleria();
+  }
+  async function excluirIdentidade(button){
+    if(!atual||!user?.id)return;
+    const confirmado=window.confirm('Tem certeza de que deseja excluir sua identidade literária? Essa ação não poderá ser desfeita.');
+    if(!confirmado)return;
+    const imagem=atual.imagem;
+    button.disabled=true;button.textContent='Excluindo…';
+    try{
+      const r=await db.from('identidades_literarias').delete().eq('usuario',user.id).select('usuario');
+      if(r.error)throw r.error;
+      if(!r.data||!r.data.length)throw new Error('A identidade não foi encontrada ou você não tem permissão para excluí-la.');
+      atual=null;
+      if(imagem){
+        try{
+          const url=new URL(imagem),marcador='/fotos/',pos=url.pathname.indexOf(marcador);
+          if(pos>=0){
+            const caminho=decodeURIComponent(url.pathname.slice(pos+marcador.length));
+            if(caminho.startsWith(user.id+'/'))await db.storage.from('fotos').remove([caminho]);
+          }
+        }catch(storageError){console.warn('A identidade foi excluída, mas a imagem não pôde ser removida do armazenamento:',storageError)}
+      }
+      await telaInicial();
+    }catch(e){
+      console.error('Baile das Identidades — exclusão:',e);
+      button.disabled=false;button.textContent='Excluir minha identidade';
+      alert('Não foi possível excluir sua identidade: '+(e.message||'tente novamente.'));
+    }
   }
   function iniciarQuiz(){
     respostas=[];etapa=0;personalidade=null;

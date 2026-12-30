@@ -678,7 +678,7 @@ async function inicio(){
  app.innerHTML=`<section id="cm-home" style="display:block;margin:18px 0;padding:18px;background:linear-gradient(135deg,#f5e9ff,#fff4e8);border:2px solid #e5d5ef;border-radius:24px;box-shadow:0 5px 0 #eaddec">
  <div style="display:flex;align-items:center;gap:12px"><img src="lexy-estrela.jpg" alt="Lexy" style="width:76px;height:76px;object-fit:contain;border-radius:18px"><div><h2 style="margin:0;color:#63466d">🗓️ Calendário Mágico</h2><p style="margin:4px 0;color:#806b78">Feriados, aniversários, encontros e surpresas da Lexy.</p></div></div>
  <div id="cm-home-events" style="margin:12px 0;color:#684f68">🎆 Ano Novo · 🐰 Páscoa · 🎄 Natal · 🎂 Aniversários do clube</div>
- <button type="button" onclick="location.hash='calendario'" style="width:100%">Abrir calendário e mural ✨</button></section><div id="inicio-conteudo"><p>Carregando a biblioteca encantada…</p></div>`;
+ <a href="#calendario" role="button" style="display:block;width:100%;text-align:center;text-decoration:none;padding:10px 14px;border-radius:99px;background:#d9c9f2;color:#4f3b63;font-weight:800">Abrir calendário e mural ✨</a></section><div id="inicio-conteudo"><p>Carregando a biblioteca encantada…</p></div>`;
  try{window.CalendarioMagico?.home(db,eu)}catch(e){console.warn('Calendário:',e)}
  const [nr,ar,er]=await Promise.allSettled([run(db.rpc('total')),run(db.from('avisos').select().order('criado',{ascending:false}).limit(5)),eu?run(db.from('perfis').select().neq('papel','integrante')):Promise.resolve([])]);
  const n=nr.status==='fulfilled'?nr.value:'—',av=ar.status==='fulfilled'?(ar.value||[]):[],eq=er.status==='fulfilled'?(er.value||[]):[];
@@ -1159,11 +1159,11 @@ onhashchange = async () => {
 onhashchange();
 // Fallback de navegação do Calendário Mágico: funciona mesmo se o onclick inline não disparar.
 document.addEventListener('click', event => {
-  const button = event.target.closest('button');
-  if (!button || !button.textContent.includes('Abrir calendário e mural')) return;
+  const link = event.target.closest('a[href="#calendario"], button');
+  if (!link || !link.textContent.includes('Abrir calendário e mural')) return;
   event.preventDefault();
-  if (location.hash === '#calendario') onhashchange();
-  else location.hash = 'calendario';
+  if (location.hash === '#calendario') void onhashchange();
+  else location.hash = '#calendario';
 });
 </script>
 

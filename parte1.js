@@ -27,11 +27,12 @@ async function votacoes(){const[vs,ls,meus]=await Promise.all([run(db.from('vota
 async function leituras(id){if(id)return leitura(+id);
  const[l,ls]=await Promise.all([run(db.from('leituras').select('*,livros(*)').order('inicio',{ascending:false})),run(db.from('livros').select('id,titulo,autor').order('titulo'))]);
  app.innerHTML='<h2>Leituras coletivas 📖</h2>'+(adm()?gaveta('Definir leitura',`<form id="nl">
- <label>Livro cadastrado ou novo<select name="livro" style="display:block;width:100%;padding:10px;margin:4px 0 10px"><option value="">Selecione</option>${ls.map(b=>`<option value="${b.id}">${x(b.titulo)}${b.autor?' — '+x(b.autor):''}</option>`).join('')}<option value="__novo__">＋ Cadastrar um livro novo</option></select></label>
- <section id="nl-novo" hidden class="c"><h3>Informações do livro</h3>
+ <h3>1. Escolha ou cadastre o livro</h3>
+ <label>Usar um livro já cadastrado (opcional)<select name="livro" style="display:block;width:100%;padding:10px;margin:4px 0 10px"><option value="__novo__" selected>＋ Cadastrar um livro novo</option>${ls.map(b=>`<option value="${b.id}">${x(b.titulo)}${b.autor?' — '+x(b.autor):''}</option>`).join('')}</select></label>
+ <section id="nl-novo" class="c" style="display:block"><h3>Informações do livro novo</h3>
  ${campo('novo_titulo','Título do livro')}${campo('novo_autor','Autor')}
  ${area('novo_sinopse','Sinopse')}
- ${campo('novo_capa','Link da imagem da capa','','url','')}
+ ${campo('novo_capa','Link da imagem da capa (URL)','','url','')}
  ${sel('novo_genero','Gênero literário',[['','Selecione o gênero'],...['Fantasia','Romantasia','Romance','Distopia','Suspense','Terror','Outros'].map(g=>[g,g])])}
  ${campo('novo_editora','Editora','','text','')}
  ${campo('novo_paginas','Número de páginas','','number','min="1"')}
@@ -39,24 +40,25 @@ async function leituras(id){if(id)return leitura(+id);
  ${sel('novo_classificacao','Classificação indicativa',[['','Selecione'],['Livre','Livre'],['10 anos','10 anos'],['12 anos','12 anos'],['14 anos','14 anos'],['16 anos','16 anos'],['18 anos','18 anos']])}
  ${sel('novo_dificuldade','Nível de dificuldade',[['','Selecione'],['Leve','Leve'],['Intermediário','Intermediário'],['Avançado','Avançado']])}
  </section>
- <h3>Planejamento da leitura</h3>
+ <h3>2. Planejamento da leitura coletiva</h3>
  ${campo('inicio','Data de início','','date')}${campo('fim','Data de encerramento','','date')}
- ${area('descricao','Apresentação da leitura / objetivo (opcional)')}
+ ${area('descricao','Apresentação e objetivo da leitura')}
  ${area('metas','Metas de leitura (capítulos, páginas ou etapas)')}
  <button>Salvar leitura coletiva</button></form>`):'')
  +(l.map(r=>`<div class="c">${capa(r.livros?.capa)}<h3><a href="#leituras/${r.id}">${x(r.livros?.titulo||'Livro')}</a></h3><b>${x(r.livros?.autor||'')}</b><p>${dia(r.inicio)} a ${dia(r.fim)}</p>${r.descricao?`<p>${x(r.descricao)}</p>`:''}${r.metas?`<p><b>Metas:</b> ${x(r.metas)}</p>`:''}</div>`).join('')||'<p>Nenhuma leitura definida no momento.</p>');
  const escolha=$('#nl [name=livro]'),novo=$('#nl-novo');
- if(escolha)escolha.onchange=()=>{novo.hidden=escolha.value!=='__novo__';};
+ if(escolha)escolha.onchange=()=>{const criar=escolha.value==='__novo__';novo.style.display=criar?'block':'none';novo.querySelectorAll('input,textarea,select').forEach(el=>el.disabled=!criar);};
  if($('#nl'))form('nl',async d=>{
   if(!d.inicio||!d.fim)return aviso('Informe as datas de início e encerramento.');
   if(d.fim<d.inicio)return aviso('A data de encerramento precisa ser posterior à data de início.');
+  let livroId=d.livro;
   if(d.livro==='__novo__'){
-   if(!d.novo_titulo.trim()||!d.novo_autor.trim())return aviso('Informe o título e o autor do livro.');
+   if(!d.novo_titulo?.trim()||!d.novo_autor?.trim())return aviso('Informe o título e o autor do livro.');
    const sinopse=(d.novo_genero?'[GENRE '+d.novo_genero+'] ':'')+(d.novo_sinopse||'');
-   const b=await run(db.from('livros').insert({titulo:d.novo_titulo.trim(),autor:d.novo_autor.trim(),sinopse,capa:d.novo_capa.trim()||null,editora:d.novo_editora.trim()||null,paginas:d.novo_paginas?+d.novo_paginas:null,isbn:d.novo_isbn.trim()||null,classificacao:d.novo_classificacao||null,dificuldade:d.novo_dificuldade||null}).select('id').single());
-   d.livro=b.id;
-  }else if(!d.livro)return aviso('Escolha um livro ou cadastre um novo.');
-  await run(db.from('leituras').insert({livro:+d.livro,inicio:d.inicio,fim:d.fim,metas:d.metas||null,descricao:d.descricao||null}));
+   const b=await run(db.from('livros').insert({titulo:d.novo_titulo.trim(),autor:d.novo_autor.trim(),sinopse,capa:d.novo_capa?.trim()||null,editora:d.novo_editora?.trim()||null,paginas:d.novo_paginas?+d.novo_paginas:null,isbn:d.novo_isbn?.trim()||null,classificacao:d.novo_classificacao||null,dificuldade:d.novo_dificuldade||null}).select('id').single());
+   livroId=b.id;
+  }else if(!d.livro)return aviso('Escolha ou cadastre um livro.');
+  await run(db.from('leituras').insert({livro:+livroId,inicio:d.inicio,fim:d.fim,metas:d.metas||null,descricao:d.descricao||null}));
   aviso('Leitura coletiva criada! 💜');leituras();
  })}
 async function leitura(id){const[r,p,c]=await Promise.all([run(db.from('leituras').select('*,livros(*)').eq('id',id).single()),run(db.from('progresso').select('*,perfis(usuario,foto)').eq('leitura',id)),run(db.from('comentarios').select('*,perfis(usuario,foto)').eq('leitura',id).order('criado',{ascending:false}))]);

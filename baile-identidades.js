@@ -81,13 +81,14 @@
     }
     html+='<section class="bi-panel"><h2>🌟 Identidades do clube</h2><p class="bi-muted">Conheça os cartões que os integrantes decidiram compartilhar.</p><div id="bi-gallery" class="bi-gallery"><p class="bi-muted">Carregando o mural…</p></div></section>';
     wrap.innerHTML=html;
-    if(atual){
-      wrap.querySelector('#bi-download').onclick=()=>salvarCartao(atual);
-      wrap.querySelector('#bi-edit').onclick=()=>{personalidade=perfis[atual.personalidade_slug]||null;respostas=Array.isArray(atual.respostas)?atual.respostas:[];abrirIdentidade()};
-      wrap.querySelector('#bi-retake').onclick=()=>{respostas=[];etapa=0;personalidade=null;renderPergunta()};
-    }else{
-      wrap.querySelector('#bi-start').onclick=()=>{respostas=[];etapa=0;renderPergunta()};
-    }
+    wrap.onclick=(event)=>{
+      const button=event.target.closest('button');
+      if(!button||!wrap.contains(button))return;
+      if(button.id==='bi-start'){respostas=[];etapa=0;renderPergunta();return}
+      if(button.id==='bi-download'&&atual){salvarCartao(atual);return}
+      if(button.id==='bi-edit'&&atual){personalidade=perfis[atual.personalidade_slug]||null;respostas=Array.isArray(atual.respostas)?atual.respostas:[];abrirIdentidade();return}
+      if(button.id==='bi-retake'&&atual){respostas=[];etapa=0;personalidade=null;renderPergunta();return}
+    };
     await carregarGaleria();
   }
   function renderPergunta(){

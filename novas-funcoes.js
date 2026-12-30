@@ -154,6 +154,20 @@ window.PaginasExtras = (() => {
           {icon:'🏮',name:'Lanterna mágica',x:74,y:42,zoom:'76% 40%',clue:'A luz revela pegadas minúsculas que seguem em direção ao portão.'},
           {icon:'🚪',name:'Portão de hera',x:91,y:43,zoom:'92% 40%',clue:'O portão está fechado. Há um brilho dourado entre as folhas, mas não é a chave.'}
         ];
+        const renderPortalDoor=()=>{
+          root.innerHTML='<button type="button" class="l" id="garden-back">← Voltar aos portais</button>'+
+            '<section class="c" style="text-align:center;background:radial-gradient(circle at 50% 35%,#76549a,#241536 78%);color:#fff;border:1px solid #d8b8ef;padding:20px;overflow:hidden">'+
+            '<div style="font-size:1.8rem">✨ 🦋 ✨</div><h2 style="color:#fff">O portal foi despertado!</h2><p>A resposta estava certa. As fechaduras mágicas se desfazem e a porta começa a se abrir…</p>'+
+            '<div style="perspective:700px;margin:22px auto;width:min(230px,75%);height:230px;position:relative;background:linear-gradient(135deg,#caa7e8,#51336f);border:7px solid #d9b9f0;border-radius:110px 110px 8px 8px;box-shadow:0 0 30px #d9aaff">'+
+            '<div style="position:absolute;inset:8px;background:radial-gradient(circle,#f8e8ff 0%,#a76bd0 35%,#39204f 80%);border-radius:100px 100px 0 0"></div>'+
+            '<div style="position:absolute;top:0;bottom:0;left:0;width:50%;transform-origin:left center;transform:rotateY(-72deg);background:linear-gradient(90deg,#9d79bb,#4d326b);border:3px solid #e8d2fa;border-radius:95px 0 0 0;box-shadow:inset -8px 0 12px #2b173d"></div>'+
+            '<div style="position:absolute;top:0;bottom:0;right:0;width:50%;transform-origin:right center;transform:rotateY(72deg);background:linear-gradient(90deg,#4d326b,#9d79bb);border:3px solid #e8d2fa;border-radius:0 95px 0 0;box-shadow:inset 8px 0 12px #2b173d"></div>'+
+            '<div style="position:absolute;inset:45% 0 auto;font-size:2rem">🌟</div></div>'+
+            '<p><b>Lexy:</b> “Venha! O caminho para o Jardim Encantado está aberto!”</p>'+
+            '<button type="button" class="l" id="enter-enchanted-garden" style="background:#e7c9ff;color:#39204f;border:0;border-radius:25px;padding:13px 22px;font-weight:bold">Entrar no portal ✨</button></section>';
+          q('#garden-back').onclick=renderList;
+          q('#enter-enchanted-garden').onclick=()=>renderGarden();
+        };
         const renderGarden=(spotIndex=null)=>{
           const explored=found.size;
           const selected=spotIndex===null?null:gardenSpots[spotIndex];
@@ -189,7 +203,7 @@ window.PaginasExtras = (() => {
         root.innerHTML='<button type="button" class="l" id="garden-back">← Voltar aos portais</button><section class="c" style="text-align:center;background:linear-gradient(145deg,#25183f,#49316b);color:#fff;border:1px solid #bda4e8"><div style="font-size:3.5rem">🌙🗝️✨</div><small>UMA PASSAGEM AGUARDA</small><h2 style="color:#fff">'+esc(p.titulo)+'</h2><div style="font-size:2.5rem">🐉</div><b>Lexy diz:</b><p>“Encontrei um portal adormecido. Ele só vai se abrir quando alguém decifrar o enigma. Você aceita o desafio?”</p><div style="font-size:2rem">🚪🔒</div></section>'+
           card('<div style="text-align:center"><h3>🔐 O enigma que guarda a passagem</h3><p style="font-size:1.08rem">'+esc(p.enigma)+'</p><form id="garden-riddle"><label>Sua resposta<input name="resposta" required autocomplete="off" placeholder="Qual é a resposta?"></label><button>Desvendar e abrir o portal ✨</button></form><p id="garden-feedback" aria-live="polite"></p></div>');
         q('#garden-back').onclick=renderList;
-        q('#garden-riddle').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,submit=form.querySelector('button'),answer=String(new FormData(form).get('resposta')||'').trim(),norm=s=>String(s||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9]/g,'');const feedback=q('#garden-feedback');const expected=norm(p.resposta);if(!expected||!norm(answer).includes(expected)){if(feedback)feedback.textContent='Ainda não! Leia o enigma com calma e tente outra vez. A Lexy acredita em você. 💜';return}if(submit)submit.disabled=true;unlocked=true;renderGarden();};
+        q('#garden-riddle').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,submit=form.querySelector('button'),answer=String(new FormData(form).get('resposta')||'').trim(),norm=s=>String(s||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/[^a-z0-9]/g,'');const feedback=q('#garden-feedback');const expected=norm(p.resposta);if(!expected||!norm(answer).includes(expected)){if(feedback)feedback.textContent='Ainda não! Leia o enigma com calma e tente outra vez. A Lexy acredita em você. 💜';return}if(submit)submit.disabled=true;unlocked=true;renderPortalDoor();};
         return;
       }
       const intro='A porta se abre devagar. Atrás dela, um novo capítulo espera por você. Leia a missão, explore as pistas e descubra o segredo deste reino.';

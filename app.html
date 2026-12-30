@@ -651,7 +651,7 @@ async function templates(){
   <label for="tpl-photo"><b>Sua foto</b></label><input id="tpl-photo" type="file" accept="image/*">
   <small style="display:block;color:#8b7585;margin:0 0 12px">A foto fica no seu dispositivo e será usada somente para montar esta imagem.</small>
   <label for="tpl-line"><b>Uma frase sobre você</b></label><textarea id="tpl-line" rows="3" maxlength="110" placeholder="Ex.: Entre páginas, cafés e mundos mágicos..."></textarea>
-  <label for="tpl-role"><b>Identificação</b></label><select id="tpl-role" style="width:100%;margin:7px 0"><option>Integrante oficial</option><option>Criadora do clube</option><option>ADM do clube</option><option>Leitora apaixonada</option><option>Clube Páginas & Encantos</option><option>Booklover</option></select>
+  <label for="tpl-role"><b>Como você quer se identificar no cartão?</b></label><select id="tpl-role" style="width:100%;margin:7px 0"><option>Integrante oficial</option><option>Criadora</option><option>ADM</option><option>Leitora apaixonada</option><option>Clube Páginas & Encantos</option><option>Booklover</option></select>
   <label for="tpl-inspire"><b>Livro para inspirar o tema (opcional)</b></label><select id="tpl-inspire" style="width:100%;margin:7px 0"><option value="">Escolher uma atmosfera</option>${livros.map(l=>'<option value="'+l.id+'">'+esc(l.titulo)+' — '+esc(l.autor)+'</option>').join('')}</select>
   <small style="display:block;color:#8b7585;margin:0 0 12px">O título, a capa e os personagens do livro não serão colocados na arte. Só usamos o gênero para sugerir uma paleta.</small>
   <label for="tpl-theme"><b>Estética do cartão</b></label><select id="tpl-theme" style="width:100%;margin:7px 0">

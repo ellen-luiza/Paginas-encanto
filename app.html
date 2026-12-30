@@ -917,14 +917,14 @@ procurar=async()=>{document.querySelectorAll('.mimo').forEach(e=>e.remove());if(
 if(!URL_SB||!CHAVE)app.innerHTML='<img class="hero" src="lexy-capa.jpg" alt="Lexy"><h1>Quase pronto 🦋</h1><p>Falta ligar o banco: preencha o config.js (passos no banco.sql).</p>';
 else{db=supabase.createClient(URL_SB,CHAVE);db.auth.onAuthStateChange(e=>{if(e==='PASSWORD_RECOVERY'){recuperando=true;setTimeout(novaSenha,800)}});onhashchange=()=>rota().then(procurar).then(depois);onhashchange()}
 </script><div id="ceu" aria-hidden="true"></div><script>
-for(let i=0;i<42;i++){
+for(let i=0;i<24;i++){
  const e=document.createElement('span'),w=18+Math.random()*18,c=['#a47be0','#ee86ae','#efbd2c'][i%3];
- if(i<13){
+ if(i<7){
   e.className='b';
   e.innerHTML=`<svg width="${w}" height="${w}" viewBox="0 0 40 40" fill="${c}"><path d="M19 20C10 0-2 4 3 15c2 5 8 6 16 5C8 22 6 34 13 35c5 0 6-8 6-15zM21 20C30 0 42 4 37 15c-2 5-8 6-16 5 11 2 13 14 6 15-5 0-6-8-6-15z"/></svg>`;
- }else if(i<19){e.className='fada';e.textContent=['🧚🏻‍♀️','🧚🏼‍♀️','🧚🏽‍♀️'][i%3]}
+ }else if(i<10){e.className='fada';e.textContent=['🧚🏻‍♀️','🧚🏼‍♀️','🧚🏽‍♀️'][i%3]}
  else{e.className='s'}
- e.style.cssText=`left:${Math.random()*94}%;top:${Math.random()*100}%;--t:${(i<19?7:8)+Math.random()*9}s;animation-delay:-${Math.random()*12}s`;
+ e.style.cssText=`left:${Math.random()*94}%;top:${Math.random()*100}%;--t:${(i<10?7:8)+Math.random()*9}s;animation-delay:-${Math.random()*12}s`;
  ceu.append(e);
 }
 </script>

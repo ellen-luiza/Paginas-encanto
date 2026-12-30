@@ -659,6 +659,9 @@ async function templates(){
   </select>
   <label for="tpl-title"><b>Título do post</b></label><input id="tpl-title" maxlength="70" value="Uma história que ficou comigo..." />
   <label for="tpl-text"><b>Sua frase ou opinião</b></label><textarea id="tpl-text" rows="4" maxlength="240" placeholder="Escreva aqui sua opinião, frase favorita ou expectativa..."></textarea>
+  <label for="tpl-photo"><b>Foto da pessoa (sua foto de criadora)</b></label>
+  <input id="tpl-photo" type="file" accept="image/*" style="width:100%;margin:8px 0" />
+  <small style="display:block;color:#8b7585;margin-bottom:10px">Adicione uma foto sua para aparecer no layout. Você pode trocar ou remover quando quiser.</small>
   <label for="tpl-sign"><b>Assinatura / @ do perfil</b></label><input id="tpl-sign" maxlength="50" value="@ellyentrepaginas" />
   <label for="tpl-size"><b>Formato da publicação</b></label>
   <select id="tpl-size" style="width:100%;margin:8px 0"><option value="square">Quadrado · Instagram</option><option value="portrait">Retrato · Feed 4:5</option><option value="story">Story / TikTok 9:16</option></select>
@@ -668,7 +671,7 @@ async function templates(){
   <div id="tpl-preview-wrap" style="display:grid;place-items:center;padding:8px;background:#f4edf4;border-radius:18px;overflow:hidden">
    <div id="tpl-preview" style="width:min(100%,420px);aspect-ratio:1/1;position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(145deg,#e8ddf7,#fff0e6);color:#51354f;padding:26px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;border:7px solid #fff;box-shadow:0 8px 24px #51354f22">
     <div><small id="tpl-kicker" style="letter-spacing:.2em;font-weight:900">PÁGINAS & ENCANTOS</small><h2 id="tpl-preview-title" style="font-size:1.6rem;margin:20px 0 8px">Uma história que ficou comigo...</h2></div>
-    <div style="display:grid;justify-items:center;gap:10px"><img id="tpl-cover" alt="" style="display:none;width:95px;height:140px;object-fit:cover;border-radius:8px;box-shadow:0 8px 18px #30203944"><p id="tpl-preview-text" style="font:italic 1.05rem/1.5 Georgia,serif;max-width:100%;white-space:pre-wrap">Sua frase ou opinião vai aparecer aqui.</p><b id="tpl-preview-book">Escolha um livro</b></div>
+    <div style="display:grid;justify-items:center;gap:10px"><img id="tpl-person" alt="Foto da pessoa" style="display:none;width:104px;height:104px;object-fit:cover;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px #30203944"><img id="tpl-cover" alt="" style="display:none;width:95px;height:140px;object-fit:cover;border-radius:8px;box-shadow:0 8px 18px #30203944"><p id="tpl-preview-text" style="font:italic 1.05rem/1.5 Georgia,serif;max-width:100%;white-space:pre-wrap">Sua frase ou opinião vai aparecer aqui.</p><b id="tpl-preview-book">Escolha um livro</b></div>
     <small id="tpl-preview-sign" style="font-weight:900">@ellyentrepaginas</small>
    </div>
   </div>
@@ -677,6 +680,9 @@ async function templates(){
   <p id="tpl-status" aria-live="polite"></p>
  </section>`;
  const $t=id=>document.getElementById(id);
+ let selected=null,personPhoto=null;
+ $t('tpl-photo').onchange=()=>{const f=$t('tpl-photo').files?.[0];if(!f){personPhoto=null;update();return}if(!f.type.startsWith('image/')){$t('tpl-status').textContent='Escolha um arquivo de imagem.';return}if(personPhoto)URL.revokeObjectURL(personPhoto);personPhoto=URL.createObjectURL(f);update()};
+
  let selected=null;
  const palettes={
   romantasy:['#eadcf8','#fff0e5','#5a3d68','#b99ad6'],
@@ -698,6 +704,7 @@ async function templates(){
   $t('tpl-preview-sign').textContent=$t('tpl-sign').value||'';
   $t('tpl-preview-book').textContent=selected?selected.titulo+' · '+selected.autor:'Escolha um livro';
   const cover=$t('tpl-cover');if(selected?.capa){cover.src=selected.capa;cover.style.display='block'}else{cover.style.display='none';cover.removeAttribute('src')}
+  const person=$t('tpl-person');if(personPhoto){person.src=personPhoto;person.style.display='block'}else{person.style.display='none';person.removeAttribute('src')}
   $t('tpl-preview-title').style.color=p[2];$t('tpl-preview-text').style.color=p[2];$t('tpl-preview-book').style.color=p[3];
  }
  $t('tpl-book').onchange=()=>{selected=livros.find(l=>String(l.id)===$t('tpl-book').value)||null;if(selected){$t('tpl-title').value=({quote:'Uma frase que merece ser guardada',review:'O que achei de '+selected.titulo,reading:'Leitura atual: '+selected.titulo,tbr:'Na minha próxima TBR: '+selected.titulo,spoiler:'Minha experiência sem spoilers'})[$t('tpl-kind').value]}update()};
@@ -717,7 +724,8 @@ async function templates(){
    ctx.font='bold 28px Arial';ctx.fillText('PÁGINAS & ENCANTOS',w/2,h*.12);
    center($t('tpl-title').value||'Uma história que ficou comigo...',h*.23,64,'bold 64px Georgia',3);
    let y=h*.43;
-   if(selected?.capa){try{const im=new Image();im.crossOrigin='anonymous';im.src=selected.capa;await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject});const cw=230,ch=330;ctx.drawImage(im,(w-cw)/2,y,cw,ch);y+=ch+58}catch{y+=20}}
+   if(personPhoto){try{const im=new Image();im.src=personPhoto;await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject});const d=230,cx=w/2,cy=y+d/2;ctx.save();ctx.beginPath();ctx.arc(cx,cy,d/2,0,Math.PI*2);ctx.clip();const scale=Math.max(d/im.width,d/im.height),iw=im.width*scale,ih=im.height*scale;ctx.drawImage(im,cx-iw/2,cy-ih/2,iw,ih);ctx.restore();ctx.strokeStyle='#fff';ctx.lineWidth=12;ctx.beginPath();ctx.arc(cx,cy,d/2,0,Math.PI*2);ctx.stroke();y+=d+48}catch{y+=10}}
+   if(selected?.capa){try{const im=new Image();im.crossOrigin='anonymous';im.src=selected.capa;await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject});const cw=190,ch=275;ctx.drawImage(im,(w-cw)/2,y,cw,ch);y+=ch+48}catch{y+=20}}
    const body=$t('tpl-text').value||'Sua frase ou opinião vai aparecer aqui.';ctx.font='italic 42px Georgia';const lines=wrap(body,w-170,42,'italic 42px Georgia').slice(0,6);lines.forEach((line,i)=>ctx.fillText(line,w/2,y+i*56));y+=lines.length*56+40;
    ctx.font='bold 30px Arial';ctx.fillStyle=p[3];ctx.fillText(selected?selected.titulo+' · '+selected.autor:'Escolha um livro',w/2,Math.min(h-150,y));
    ctx.fillStyle=p[2];ctx.font='bold 28px Arial';ctx.fillText($t('tpl-sign').value||'',w/2,h-82);

@@ -124,11 +124,16 @@ window.PaginasExtras = (() => {
       root.querySelectorAll('[data-open-portal]').forEach(b=>b.onclick=()=>openPortal(+b.dataset.openPortal));
       if(ctx.adm())q('#portal-new').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget));for(const k of ['inicio','fim'])if(d[k])d[k]=new Date(d[k]).toISOString();else delete d[k];await ctx.run(ctx.db.from('portais').insert(d));await portais()};
     };
-    const openPortal=(id)=>{
+    const openPortal=async(id)=>{
       const p=rows.find(v=>v.id===id),m=mine.find(v=>v.portal===id);
       if(!p)return renderList();
       if(id===5){
         let unlocked=!!m,found=new Set(),busy=false;
+        const keyRows=await ctx.run(ctx.db.from('ganhas').select('conquista').eq('usuario',ctx.eu.id).eq('conquista',1));
+        let keyFound=keyRows.length>0;
+        const keyObjects=[{icon:'🍄',name:'Cogumelo luminoso'},{icon:'🪨',name:'Pedra da lua'},{icon:'🪷',name:'Lírio prateado'},{icon:'🦋',name:'Borboleta azul'},{icon:'🪵',name:'Tronco antigo'},{icon:'🪻',name:'Flor violeta'}];
+        const keySeed=String(ctx.eu.id||'leitora').split('').reduce((n,ch)=>(n*31+ch.charCodeAt(0))>>>0,7);
+        const keySpot=keySeed%keyObjects.length;
         const renderGarden=()=>{
           root.innerHTML='<button type="button" class="l" id="garden-back">← Voltar aos portais</button>'+
             '<section class="c" style="text-align:center;background:linear-gradient(145deg,#25183f,#49316b);color:#fff;border:1px solid #bda4e8"><div style="font-size:3.2rem">🌙🌿✨</div><small>PORTAL ENCANTADO · '+esc(p.tema)+'</small><h2 style="color:#fff">'+esc(p.titulo)+'</h2><p>'+esc(p.descricao)+'</p><div style="font-size:2.5rem">🐉</div><b>Lexy</b><p>“Você conseguiu! O jardim despertou. Mas três segredos continuam escondidos entre as flores. Será que consegue encontrá-los?”</p></section>'+
@@ -138,9 +143,11 @@ window.PaginasExtras = (() => {
               {id:'fountain',icon:'⛲',name:'A fonte dos sussurros',story:'A água brilha como pequenas estrelas. Parece querer contar um segredo.',reveal:'A fonte sussurra: “As histórias crescem quando são compartilhadas. Cada leitora enxerga um mundo diferente nas mesmas páginas.”'},
               {id:'book',icon:'📖',name:'O livro adormecido',story:'Sob uma árvore antiga, há um livro fechado com uma fechadura em forma de lua.',reveal:'Ao abrir o livro, você encontra a última mensagem: “Uma história nunca termina quando fechamos a capa. Ela continua dentro de quem a leu.”'}
             ].map((r,i)=>card('<div style="text-align:center"><div style="font-size:2.6rem">'+r.icon+'</div><h3>'+r.name+'</h3><p>'+r.story+'</p>'+(found.has(r.id)?'<p>✨ '+r.reveal+'</p>':'<button type="button" class="l" data-garden="'+r.id+'">Explorar este lugar ✨</button>')+'</div>')).join('')+
+            card('<div style="text-align:center;background:linear-gradient(145deg,#fff9ed,#f3eaff);border:1px dashed #b99bd8;border-radius:18px;padding:16px;color:#654b78"><div style="font-size:2.2rem">'+(keyFound?'🗝️✨':'🔍🌿')+'</div><h3>O segredo escondido do jardim</h3><p>'+(keyFound?'Você encontrou a Chave do Jardim Secreto! Seu selo já está guardado no Passaporte Literário.':'A Lexy deixou alguns objetos espalhados pelo jardim. Toque neles e investigue cada cantinho: um deles esconde uma chave muito especial!')+'</p>'+(keyFound?'<b>🏅 Selo Chave do Jardim Secreto conquistado!</b>':'<div class="tiles">'+keyObjects.map((o,i)=>'<button type="button" class="l" data-key-spot="'+i+'" style="min-height:76px;font-size:1.05rem">'+o.icon+'<br><small>'+o.name+'</small></button>').join('')+'</div><p id="garden-key-feedback" aria-live="polite">A chave está esperando por uma leitora curiosa…</p>')+'</div>')+
             (found.size===3?card('<div style="text-align:center"><div style="font-size:2.5rem">🏆🌙</div><h3>Você revelou os segredos do jardim!</h3><p>A Lexy está orgulhosa da sua curiosidade. Sua jornada está pronta para ser registrada.</p><button type="button" class="l" id="garden-finish" '+(m?'disabled':'')+'>'+(m?'Jornada concluída ✓':'Concluir aventura e receber selo 🎀')+'</button></div>'):'');
           q('#garden-back').onclick=renderList;
           root.querySelectorAll('[data-garden]').forEach(b=>b.onclick=()=>{found.add(b.dataset.garden);renderGarden()});
+          root.querySelectorAll('[data-key-spot]').forEach(b=>b.onclick=async()=>{if(keyFound)return;const spot=Number(b.dataset.keySpot);if(spot!==keySpot){const feedback=q('#garden-key-feedback');if(feedback)feedback.textContent='Esse objeto guarda uma pequena lembrança, mas não é a chave… continue procurando! 🦋';b.disabled=true;b.textContent='✨ Já investigado';return}try{await ctx.run(ctx.db.from('ganhas').upsert({conquista:1,usuario:ctx.eu.id},{onConflict:'conquista,usuario'}));keyFound=true;alert('🗝️ Você encontrou a chave escondida! O Selo Chave do Jardim Secreto foi liberado no seu Passaporte Literário.');renderGarden()}catch(error){alert('A chave foi encontrada, mas não conseguimos registrar o selo agora. Tente novamente.');console.error(error)}});
           q('#garden-finish')?.addEventListener('click',async()=>{if(busy||m)return;busy=true;const result=await ctx.run(ctx.db.from('portal_participacoes').insert({portal:id,usuario:ctx.eu.id,resposta:p.resposta,concluido:true}));if(result?.error){busy=false;alert('Não foi possível registrar sua conquista. Tente novamente.');return}mine.push({portal:id,resposta:p.resposta,concluido:true});alert('✨ Você conquistou: '+(p.recompensa||'uma lembrança mágica!'));renderGarden()});
         };
         if(m){found=new Set(['flower','fountain','book']);renderGarden();return}
@@ -318,7 +325,8 @@ window.PaginasExtras = (() => {
       ['🦋','Presença encantada','Participe de 1 encontro.',nEvents,1],
       ['💌','Coração leitor','Registre 3 reações de leitura.',nReactions,3],
       ['🏅','Colecionadora','Conquiste 3 medalhas do clube.',nBadges,3],
-      ['✨','Biblioteca viva','Conclua 5 leituras.',nReads,5]
+      ['✨','Biblioteca viva','Conclua 5 leituras.',nReads,5],
+      ['🗝️','Chave do Jardim Secreto','Encontre a chave escondida no Jardim das Páginas Perdidas.',stamps.some(s=>s.conquista===1)?1:0,1]
     ];
     const earned=defs.filter(d=>d[3]>=d[4]).length;
     root.innerHTML='<h2>🎟️ Passaporte Literário</h2><p>Seu passaporte de viagens por histórias, mundos e encontros. Cada conquista libera um carimbo especial!</p>'+

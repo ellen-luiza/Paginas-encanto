@@ -327,7 +327,7 @@ header .menu-toggle svg,header .menu-toggle span{color:#51354f!important;fill:cu
 </style>
 </head><body><div id="m" role="status"></div><nav></nav><main>Abrindo o livro… 🦋</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script><script src="parte1.js?v=20261230-campos-visiveis"></script><script src="parte2.js?v=20261230-encontro-sala-fix"></script><script src="parte3.js"></script><script src="parte4.js"></script>
+<script src="config.js"></script><script src="parte1.js?v=20261230-campos-visiveis"></script><script src="parte2.js?v=20261230-encontro-sala-fix"></script><script src="parte3.js"></script><script src="parte4.js"></script><script src="calendario-magico.js?v=20261230-calendario-mural"></script>
 <script>
 let db, eu=null;
 const $=s=>document.querySelector(s), app=$('main');
@@ -346,7 +346,7 @@ async function enviar(file){if(file.size>5e6){aviso('A foto precisa ter até 5 M
 async function carregar(){const{data}=await db.auth.getSession();eu=null;
  if(data.session)eu=await run(db.from('perfis').select().eq('id',data.session.user.id).single())}
 function menu(){const ap=eu?.status==='aprovado';
- $('nav').innerHTML=[['','Início'],['templates','✨ Estúdio de Templates'],...(ap?[['integrantes','Integrantes'],['amizade','Mural da Amizade'],['votacoes','Votações'],['leituras','Leituras'],['estante','Estante'],['feed','Feed'],['eventos','Eventos'],['encontros','☕ Encontros Literários'],['passaporte','🎟️ Passaporte Literário'],['bau','🎁 Baú da Lexy'],['portais','🪄 Portais Secretos'],['tribunal','⚖️ Tribunal dos Personagens'],['mimos','Rastros da Lexy'],['busca','Pesquisar'],['p/'+eu.id,'Meu perfil']]:[]),...(eu?[['notificacoes','🔔 Ativar notificações']]:[]),...(adm()?[['admin','Painel'],['avisos-push','Enviar notificações']]:[]),...(eu?[['sair','Sair']]:[['entrar','Entrar'],['inscrever','Inscrever-se']])]
+ $('nav').innerHTML=[['','Início'],['templates','✨ Estúdio de Templates'],...(ap?[['integrantes','Integrantes'],['amizade','Mural da Amizade'],['votacoes','Votações'],['leituras','Leituras'],['estante','Estante'],['feed','Feed'],['eventos','Eventos'],['calendario','🗓️ Calendário Mágico'],['encontros','☕ Encontros Literários'],['passaporte','🎟️ Passaporte Literário'],['bau','🎁 Baú da Lexy'],['portais','🪄 Portais Secretos'],['tribunal','⚖️ Tribunal dos Personagens'],['mimos','Rastros da Lexy'],['busca','Pesquisar'],['p/'+eu.id,'Meu perfil']]:[]),...(eu?[['notificacoes','🔔 Ativar notificações']]:[]),...(adm()?[['admin','Painel'],['avisos-push','Enviar notificações']]:[]),...(eu?[['sair','Sair']]:[['entrar','Entrar'],['inscrever','Inscrever-se']])]
  .map(([h,t])=>`<button class="l" onclick="location.hash='${h}'">${t}</button>`).join('')}
 
 const VAPID_PUBLIC_KEY='BHizsHGwG06eTR82Bqet_S1_joge_xW01m1w1KwzjOAFP3y0F7Y1FNG-01SFWvIQezY_SZkf-8bfuGmMTuTV0g4';
@@ -380,6 +380,7 @@ async function rota(){const[h,id]=location.hash.slice(1).split('/');
  if(h==='sair'){await db.auth.signOut();eu=null;location.hash='';return}
  await carregar();menu();
  if(h==='templates')return templates();
+ if(h==='calendario')return window.CalendarioMagico?.page(db,eu,adm(),app);
  if(!eu&&h!=='entrar'&&h!=='inscrever'){
  location.hash='entrar';
  return;
@@ -393,9 +394,10 @@ async function rota(){const[h,id]=location.hash.slice(1).split('/');
  return inicio().then(vitrine)}
 async function inicio(){const[n,av,eq]=await Promise.all([run(db.rpc('total')),run(db.from('avisos').select().order('criado',{ascending:false}).limit(5)),eu?run(db.from('perfis').select().neq('papel','integrante')):[]]);
  app.innerHTML=`<section class="home-template-launch" aria-label="Estúdio de Templates"><div class="home-template-copy"><span>✦ ACESSO DIRETO ✦</span><h2>✨ Estúdio de Templates</h2><p>Monte seu cartão personalizado com sua foto, seu nome e sua identidade no clube.</p><button type="button" onclick="location.hash='templates'">ENTRAR NO ESTÚDIO ✨</button></div><div class="home-template-art" aria-hidden="true">🦋<br>✧ 📖 ✧</div></section><img class="hero" src="lexy-estrela.jpg" alt="Lexy, dragãozinha lilás do clube"><h1>Páginas &amp; Encantos 🦋</h1>
- <p>${eu?`Que bom te ver, ${x(eu.nome)}! ✨`:'Onde cada página guarda um encanto e cada leitora faz parte da história.'}</p><p><b>${n}</b> integrante(s) no clube</p>
+ <p>${eu?`Que bom te ver, ${x(eu.nome)}! ✨`:'Onde cada página guarda um encanto e cada leitora faz parte da história.'}</p><p><b>${n}</b> integrante(s) no clube</p><div id="cm-home"></div>
  <h2>Comunicados</h2>${av.map(a=>`<div class="c"><h3>${x(a.titulo)}</h3>${x(a.texto)}</div>`).join('')||'<p>Nenhum comunicado por enquanto.</p>'}
- ${eq.length?'<h2>Administração</h2>'+eq.map(p=>`<p>${img(p)}${x(p.nome)}</p>`).join(''):''}`}
+ ${eq.length?'<h2>Administração</h2>'+eq.map(p=>`<p>${img(p)}${x(p.nome)}</p>`).join(''):''}`;
+ window.CalendarioMagico?.home(db);`}
 async function vitrine(){if(eu||!$('.hero'))return;const l=await run(db.rpc('vitrine'));app.insertAdjacentHTML('beforeend',l.map(o=>`<div class="c"><b>${x(o.tipo)}:</b> ${x(o.titulo)}</div>`).join(''))}
 function entrar(){app.innerHTML=`<h2>Entrar</h2><form id="e">${campo('email','E-mail','','email')}${campo('password','Senha','','password')}<button>Entrar</button></form>`;
  form('e',async d=>{await run(db.auth.signInWithPassword(d));location.hash=''});app.insertAdjacentHTML('beforeend','<p><a onclick="esqueci()">Esqueci minha senha</a></p>')}
@@ -460,11 +462,11 @@ async function perfil(id){const p=await run(db.from('perfis').select().eq('id',i
  const meu=id===eu.id;
  const temas={classico:'Clássico',dragons:'Quarta Asa · academia de dragões (visual original)',faerie:'Reino feérico · fantasia',romance:'Romance delicado',mystery:'Mistério e segredos',cozy:'Biblioteca aconchegante'};const tema=temas[p.tema_perfil]?'theme-'+p.tema_perfil:'theme-classico';app.innerHTML=`<div class="c profile-theme ${tema}" data-theme-label="${x(temas[p.tema_perfil]||temas.classico)}" style="text-align:center">${img(p,'g')}<h2>${x(p.nome)}</h2>@${x(p.usuario)} · ${x(p.cidade)}<p>${x(p.bio)}</p><p>Gêneros: ${x(p.generos)}<br>Livro favorito: ${x(p.livro)}</p>${p.tipo_inscricao==='autora'&&p.links_livros?`<p><b>Livros da autora:</b><br>${x(p.links_livros).replace(/\n/g,'<br>')}</p>`:''}<p><a href="#estante/${p.id}">Ver estante 📚</a></p><small>No clube desde ${new Date(p.criado).toLocaleDateString('pt-BR')}</small></div>
  <div id="cq" class="c"></div>
- ${meu?`<details class="c"><summary>Editar perfil</summary><form id="ed">${campo('nome','Nome',p.nome)}${campo('bio','Biografia',p.bio,'text','')}${campo('cidade','Cidade e estado',p.cidade)}${campo('generos','Gêneros',p.generos)}${campo('livro','Livro favorito',p.livro)}${p.tipo_inscricao==='autora'?area('links_livros','Links dos seus livros',p.links_livros):''}<label>Visual do perfil<select name="tema_perfil"><option value="classico" ${(p.tema_perfil||'classico')==='classico'?'selected':''}>Clássico</option><option value="dragons" ${p.tema_perfil==='dragons'?'selected':''}>Quarta Asa · academia de dragões (visual original)</option><option value="faerie" ${p.tema_perfil==='faerie'?'selected':''}>Reino feérico · fantasia</option><option value="romance" ${p.tema_perfil==='romance'?'selected':''}>Romance delicado</option><option value="mystery" ${p.tema_perfil==='mystery'?'selected':''}>Mistério e segredos</option><option value="cozy" ${p.tema_perfil==='cozy'?'selected':''}>Biblioteca aconchegante</option></select></label><label>Nova foto<input name="arq" type="file" accept="image/*"></label><button>Salvar perfil</button></form></details>`:''}
+ ${meu?`<details class="c"><summary>Editar perfil</summary><form id="ed">${campo('nome','Nome',p.nome)}${campo('bio','Biografia',p.bio,'text','')}${campo('cidade','Cidade e estado',p.cidade)}${campo('generos','Gêneros',p.generos)}${campo('livro','Livro favorito',p.livro)}${p.tipo_inscricao==='autora'?area('links_livros','Links dos seus livros',p.links_livros):''}<label>Visual do perfil<select name="tema_perfil"><option value="classico" ${(p.tema_perfil||'classico')==='classico'?'selected':''}>Clássico</option><option value="dragons" ${p.tema_perfil==='dragons'?'selected':''}>Quarta Asa · academia de dragões (visual original)</option><option value="faerie" ${p.tema_perfil==='faerie'?'selected':''}>Reino feérico · fantasia</option><option value="romance" ${p.tema_perfil==='romance'?'selected':''}>Romance delicado</option><option value="mystery" ${p.tema_perfil==='mystery'?'selected':''}>Mistério e segredos</option><option value="cozy" ${p.tema_perfil==='cozy'?'selected':''}>Biblioteca aconchegante</option></select></label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="aniversario_publico" style="width:auto" ${p.aniversario_publico?'checked':''}> Mostrar meu aniversário no Calendário Mágico</label><small>Se desmarcar, sua data não aparecerá para os outros integrantes.</small><label>Nova foto<input name="arq" type="file" accept="image/*"></label><button>Salvar perfil</button></form></details>`:''}
  <h2>Mural de recados</h2><form id="n"><textarea name="t" maxlength="1000" aria-label="Recado" placeholder="Deixe um recado com carinho 💜" required></textarea><button>Publicar recado</button></form>
  ${l.filter(r=>!r.pai).map(r=>cartao(r,1)+l.filter(f=>f.pai===r.id).reverse().map(f=>cartao(f)).join('')).join('')}`;
  selos(id);ligar(l);form('n',async d=>{await run(db.from('recados').insert({mural:id,texto:d.t}));rota()});
- if(meu)form('ed',async({arq,...d})=>{await run(db.from('perfis').update(d).eq('id',eu.id));if(arq.size)await enviar(arq);aviso('Perfil salvo');rota()})}
+ if(meu)form('ed',async({arq,aniversario_publico,...d})=>{d.aniversario_publico=!!aniversario_publico;await run(db.from('perfis').update(d).eq('id',eu.id));if(arq.size)await enviar(arq);aviso('Perfil salvo');rota()})}
 async function painel(){let l=[];try{l=await run(db.from('perfis').select('*').order('criado',{ascending:false}))}catch(e){console.error('Falha ao carregar integrantes do painel',e);aviso('Não foi possível carregar a lista de integrantes. As ferramentas administrativas continuam disponíveis.')}
  const integrantes=l.filter(p=>p.papel==='integrante');
  app.innerHTML=`<h2>Painel administrativo</h2>

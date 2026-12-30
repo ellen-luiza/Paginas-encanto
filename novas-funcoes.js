@@ -158,9 +158,35 @@ window.PaginasExtras = (() => {
   async function subAlem(kind){
     if(kind==='book'){
       const books=await ctx.run(ctx.db.from('livros').select('titulo,autor,sinopse'));
-      const generoDoLivro=s=>{const m=(s||'').match(/^\\[([^\\]]+)\\]/);return (m?.[1]||'').trim().toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')};
-      root.innerHTML='<h2>📖 O Livro que Escolhe Você</h2><p>Escolha o gênero e a Lexy vai sortear somente entre os livros dessa categoria. 💜</p><form id="book-choice"><label>Qual gênero você quer ler hoje?<select name="genero" required><option value="fantasia">Fantasia</option><option value="romantasia">Romantasia</option><option value="romance">Romance</option><option value="suspense">Suspense</option><option value="terror">Terror</option></select></label><button>Deixar a Lexy escolher</button></form>';
-      q('#book-choice').onsubmit=e=>{e.preventDefault();const genero=new FormData(e.currentTarget).get('genero'),pool=books.filter(b=>generoDoLivro(b.sinopse)===genero);const b=pool[Math.floor(Math.random()*pool.length)];root.querySelector('#book-result')?.remove();root.insertAdjacentHTML('beforeend',card(b?'<h3>💜 A Lexy escolheu: '+esc(b.titulo)+'</h3><p>'+esc(b.autor||'')+'</p><p>'+esc((b.sinopse||'').replace(/^\\[[^\\]]+\\]\\s*/,''))+'</p><small>Gênero: '+esc(genero.charAt(0).toUpperCase()+genero.slice(1))+'</small>':'<h3>🐉 Ainda não encontrei livros dessa categoria.</h3><p>Escolha outro gênero ou avise a administração para cadastrar mais livros nessa categoria.</p>').replace('<section class="c">','<section class="c" id="book-result">'))};
+      const normaliza=s=>(s||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().trim();
+      const generoDoLivro=s=>{
+        const tag=(s||'').match(/^\\[([^\\]]+)\\]/)?.[1]||'';
+        const t=normaliza(tag.replace(/^genre\\s+/i,''));
+        if(t.startsWith('romantasia')||t.startsWith('fantasia romantica'))return 'romantasia';
+        if(t.startsWith('fantasia'))return 'fantasia';
+        if(t.startsWith('romance'))return 'romance';
+        if(t.startsWith('suspense')||t.startsWith('terror / suspense'))return 'suspense';
+        if(t.startsWith('terror'))return 'terror';
+        return 'outros';
+      };
+      root.innerHTML='<h2>📖 O Livro que Escolhe Você</h2><p>Escolha o gênero e o ritmo da leitura. A Lexy só vai sortear livros da categoria escolhida. 💜</p><form id="book-choice"><label>Qual gênero você quer ler hoje?<select name="genero" required><option value="fantasia">Fantasia</option><option value="romantasia">Romantasia</option><option value="romance">Romance</option><option value="suspense">Suspense</option><option value="terror">Terror</option></select></label><label>Qual ritmo combina com você?<select name="ritmo" required><option value="leve">Leve</option><option value="intenso">Intenso</option><option value="reviravoltas">Cheio de reviravoltas</option></select></label><button>Deixar a Lexy escolher</button></form>';
+      q('#book-choice').onsubmit=e=>{
+        e.preventDefault();
+        const d=new FormData(e.currentTarget),genero=d.get('genero'),ritmo=d.get('ritmo');
+        const pool=books.filter(b=>generoDoLivro(b.sinopse)===genero);
+        const combina={
+          leve:/leve|divertid|humor|amizade|acolhedor|fofo|comedia|esperanca|descoberta|romance/i,
+          intenso:/guerra|batalha|morte|perigo|brutal|sombr|violencia|sobreviv|confronto|perda/i,
+          reviravoltas:/segredo|misterio|revelac|surpreend|investig|enigma|conspirac|trai[cç][aã]o/i
+        };
+        const afinidade=pool.filter(b=>combina[ritmo].test((b.titulo||'')+' '+(b.sinopse||'')));
+        const escolha=afinidade.length?afinidade:pool;
+        const b=escolha[Math.floor(Math.random()*escolha.length)];
+        root.querySelector('#book-result')?.remove();
+        const nomeGenero={fantasia:'Fantasia',romantasia:'Romantasia',romance:'Romance',suspense:'Suspense',terror:'Terror'}[genero];
+        const nomeRitmo={leve:'Leve',intenso:'Intenso',reviravoltas:'Cheio de reviravoltas'}[ritmo];
+        root.insertAdjacentHTML('beforeend',card(b?'<h3>💜 A Lexy escolheu: '+esc(b.titulo)+'</h3><p>'+esc(b.autor||'')+'</p><p>'+esc((b.sinopse||'').replace(/^\\[[^\\]]+\\]\\s*/,''))+'</p><small>Gênero: '+nomeGenero+' · Ritmo: '+nomeRitmo+'</small>':'<h3>🐉 Ainda não encontrei livros de '+nomeGenero+'.</h3><p>Não vou indicar um livro de outro gênero. Avise a administração para cadastrar mais títulos nessa categoria.</p>').replace('<section class="c">','<section class="c" id="book-result">'));
+      };
       return;
     }
     if(kind==='story'){

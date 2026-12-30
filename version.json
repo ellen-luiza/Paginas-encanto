@@ -1,5 +1,5 @@
 {
-  "version": "1.0.9",
+  "version": "1.1.0",
   "updated_at": "2026-12-30",
-  "message": "Encontros com chat ao vivo, votações, perguntas e mural de lembranças."
+  "message": "Chat dos encontros fechado por padrão e aberto apenas pela ADM."
 }

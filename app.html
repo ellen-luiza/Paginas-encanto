@@ -632,15 +632,50 @@ async function catalogo(){
   return 'Outros';
  };
  const resumo=s=>(s||'').replace(/^\[[^\]]+\]\s*/,'');
- app.innerHTML='<h2>📚 Catálogo de livros</h2><p>Uma biblioteca de mundos mágicos, amores, mistérios e histórias para arrepiar. Escolha sua próxima leitura! 🦋</p>'+
- '<div class="c"><input id="catalogo-q" placeholder="Buscar por título ou autora..." aria-label="Buscar livros"><select id="catalogo-f" aria-label="Filtrar gênero"><option value="">Todos os gêneros</option><option>Fantasia</option><option>Romantasia</option><option>Romance</option><option>Suspense</option><option>Terror</option><option>Distopia</option><option>Outros</option></select><small>'+rows.length+' livros no catálogo</small></div>'+
- '<div id="catalogo-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px">'+
- rows.map(o=>'<article class="c catalogo-livro" data-title="'+x((o.titulo+' '+(o.autor||'')).toLowerCase())+'" data-genre="'+grupo(o.sinopse)+'" style="margin:0;min-width:0;display:flex;flex-direction:column;gap:10px">'+
- '<a href="#livro/'+o.id+'" style="display:block;color:inherit;text-decoration:none"><div style="display:flex;gap:12px;align-items:flex-start">'+
- (o.capa?'<img src="'+x(o.capa)+'" alt="Capa de '+x(o.titulo)+'" loading="lazy" style="width:94px;height:142px;object-fit:cover;border-radius:9px;box-shadow:0 4px 12px #49315a22;flex-shrink:0">':'')+
- '<div style="min-width:0"><small>'+grupo(o.sinopse)+'</small><h3 style="margin:5px 0">'+x(o.titulo)+'</h3><b>'+x(o.autor||'Autoria não informada')+'</b></div></div><p style="margin-top:12px">'+x(resumo(o.sinopse))+'</p></a><a href="#livro/'+o.id+'" style="display:block;text-align:center;padding:9px 13px;border-radius:99px;background:#eee5f6;color:#60466d;font-weight:900;text-decoration:none">Ver detalhes e adicionar à estante ✨</a></article>').join('')+
+ const series=[
+  {nome:'Corte de Espinhos e Rosas',livros:['Corte de Espinhos e Rosas','Corte de Névoa e Fúria','Corte de Asas e Ruína','Corte de Gelo e Estrelas','Corte de Chamas Prateadas','Corte de Harmonias Partidas']},
+  {nome:'O Empyriano',livros:['Quarta Asa','Chama de Ferro','Tempestade de Ônix']},
+  {nome:'Trono de Vidro',livros:['Trono de Vidro','Coroa da Meia-Noite','Herdeira do Fogo','A Lâmina da Assassina','Rainha das Sombras','Império de Tempestades','Torre do Alvorecer','Reino de Cinzas']},
+  {nome:'Jogos Vorazes',livros:['Jogos Vorazes','Em Chamas','A Esperança','A Cantiga dos Pássaros e das Serpentes','Amanhecer na Colheita']},
+  {nome:'Harry Potter',livros:['Harry Potter e a Pedra Filosofal','Harry Potter e a Câmara Secreta','Harry Potter e o Prisioneiro de Azkaban','Harry Potter e o Cálice de Fogo','Harry Potter e a Ordem da Fênix','Harry Potter e o Enigma do Príncipe','Harry Potter e as Relíquias da Morte']},
+  {nome:'Estilhaça-me',livros:['Estilhaça-me','Liberta-me','Incendeia-me','Fragmenta-me','Desafia-me','Revela-me','Restaura-me','Decifra-me','Imagina-me']},
+  {nome:'Cidade da Lua Crescente',livros:['Casa de Terra e Sangue','Casa de Céu e Sopro','Casa de Chama e Sombra']},
+  {nome:'Como Eu Era Antes de Você',livros:['Como Eu Era Antes de Você','Depois de Você','Ainda Sou Eu']},
+  {nome:'O Povo do Ar',livros:['O Príncipe Cruel','O Rei Perverso','A Rainha do Nada']},
+  {nome:'Era uma Vez um Coração Partido',livros:['Era uma Vez um Coração Partido','A Balada do Felizes para Nunca','A Maldição do Verdadeiro Amor']},
+  {nome:'Cormoran Strike',livros:['O Chamado do Cuco','O Bicho-da-Seda','Vocação para o Mal','Branco Letal','Sangue Revolto','O Coração de Nanquim','O Túmulo Veloz','O Homem Marcado']},
+  {nome:'Crônicas Lunares',livros:['Cinder','Scarlet','Cress','Winter','Stars Above']},
+  {nome:'Divergente',livros:['Divergente','Insurgente','Convergente']},
+  {nome:'A Guerra da Papoula',livros:['A Guerra da Papoula','A República do Dragão','A Deusa em Chamas']},
+  {nome:'A Ponte entre Reinos',livros:['A Ponte entre Reinos','Um Destino Tatuado em Sangue','A Guerra sem Fim','O Herdeiro Inadequado','A Rainha Traidora']},
+  {nome:'A Serpente e as Asas Feitas de Noite',livros:['A Serpente e as Asas Feitas de Noite','Filha de Mundo Nenhum','As Cinzas e o Rei Maldito pelas Estrelas','A Andorinha e o Coração de Pedra']},
+  {nome:'Série Off-Campus',livros:['O Acordo','O Erro','O Jogo','A Conquista']},
+  {nome:'A Empregada',livros:['A Empregada','O Segredo da Empregada','A Empregada Está de Olho','O Casamento da Empregada']}
+ ];
+ const usados=new Set();
+ const blocos=[];
+ for(const s of series){
+  const itens=s.livros.map(t=>rows.find(o=>o.titulo.toLowerCase()===t.toLowerCase())).filter(Boolean);
+  if(!itens.length)continue;
+  itens.forEach(o=>usados.add(o.id));
+  blocos.push({nome:s.nome,itens});
+ }
+ const avulsos=rows.filter(o=>!usados.has(o.id));
+ const card=o=>'<article class="c catalogo-livro" data-title="'+x((o.titulo+' '+(o.autor||'')).toLowerCase())+'" data-genre="'+grupo(o.sinopse)+'" style="margin:0;min-width:0;display:flex;flex-direction:column;gap:10px">'+
+  '<a href="#livro/'+o.id+'" style="display:block;color:inherit;text-decoration:none"><div style="display:flex;gap:12px;align-items:flex-start">'+
+  (o.capa?'<img src="'+x(o.capa)+'" alt="Capa de '+x(o.titulo)+'" loading="lazy" style="width:94px;height:142px;object-fit:cover;border-radius:9px;box-shadow:0 4px 12px #49315a22;flex-shrink:0">':'')+
+  '<div style="min-width:0"><small>'+grupo(o.sinopse)+'</small><h3 style="margin:5px 0">'+x(o.titulo)+'</h3><b>'+x(o.autor||'Autoria não informada')+'</b></div></div><p style="margin-top:12px">'+x(resumo(o.sinopse))+'</p></a><a href="#livro/'+o.id+'" style="display:block;text-align:center;padding:9px 13px;border-radius:99px;background:#eee5f6;color:#60466d;font-weight:900;text-decoration:none">Ver detalhes e adicionar à estante ✨</a></article>';
+ app.innerHTML='<h2>📚 Catálogo de livros</h2><p>As séries vêm primeiro, cada uma organizada na ordem de leitura. Depois ficam os livros avulsos. 🦋</p>'+
+ '<div class="c"><input id="catalogo-q" placeholder="Buscar por título ou autora..." aria-label="Buscar livros"><select id="catalogo-f" aria-label="Filtrar gênero"><option value="">Todos os gêneros</option><option>Fantasia</option><option>Romantasia</option><option>Romance</option><option>Suspense</option><option>Terror</option><option>Distopia</option><option>Outros</option></select><small>'+rows.length+' livros no catálogo · '+blocos.length+' séries organizadas</small></div>'+
+ '<div id="catalogo-grid">'+blocos.map(s=>'<section class="catalogo-grupo" style="margin:18px 0"><h2 style="margin:8px 4px;color:#6a438f">'+x(s.nome)+'</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px">'+s.itens.map(card).join('')+'</div></section>').join('')+
+ (avulsos.length?'<section class="catalogo-grupo" style="margin:22px 0"><h2 style="margin:8px 4px;color:#6a438f">📖 Livros avulsos</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px">'+avulsos.map(card).join('')+'</div></section>':'')+
  '</div><p id="catalogo-vazio" hidden>Nenhum livro encontrado com esse filtro.</p>';
- const filtrar=()=>{const q=$('#catalogo-q').value.toLowerCase(),g=$('#catalogo-f').value;let n=0;app.querySelectorAll('.catalogo-livro').forEach(el=>{const ok=el.dataset.title.includes(q)&&(!g||el.dataset.genre===g);el.hidden=!ok;if(ok)n++});$('#catalogo-vazio').hidden=n>0};
+ const filtrar=()=>{
+  const q=$('#catalogo-q').value.toLowerCase(),g=$('#catalogo-f').value;let n=0;
+  app.querySelectorAll('.catalogo-livro').forEach(el=>{const ok=el.dataset.title.includes(q)&&(!g||el.dataset.genre===g);el.hidden=!ok;if(ok)n++});
+  app.querySelectorAll('.catalogo-grupo').forEach(sec=>{sec.hidden=!sec.querySelector('.catalogo-livro:not([hidden])')});
+  $('#catalogo-vazio').hidden=n>0;
+ };
  $('#catalogo-q').oninput=filtrar;$('#catalogo-f').onchange=filtrar;
 }
 async function detalheLivro(id){

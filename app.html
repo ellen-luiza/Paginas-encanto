@@ -560,6 +560,7 @@ header .menu-toggle svg,header .menu-toggle span{color:#51354f!important;fill:cu
 @keyframes fada-voa{0%{transform:translate3d(0,12px,0) rotate(-8deg)}50%{transform:translate3d(18px,-35px,0) rotate(8deg)}100%{transform:translate3d(-12px,-72px,0) rotate(-5deg)}}
 .mimo{opacity:.19!important;background:transparent!important;color:#8e77a8!important;border:1px solid #bca8d255!important;box-shadow:none!important;backdrop-filter:blur(1px);transition:opacity .2s,transform .2s}
 .mimo:hover,.mimo:focus-visible{opacity:.82!important;transform:scale(1.06);background:#fffdf7b8!important}
+body.menu-aberto .mimo{display:none!important}
 @media(prefers-reduced-motion:reduce){#ceu .b,#ceu .fada,#ceu .s{animation:none!important}}
 </style>
 <style id="lexy-sem-verde">
@@ -855,7 +856,7 @@ async function painel(){let l=[];try{l=await run(db.from('perfis').select('*').o
 const cab=document.createElement('header');
 cab.innerHTML='<img src="lexy-estrela.jpg" alt="Lexy"><div class="marca"><b>Páginas &amp; Encantos</b><small>Clube de leitura</small></div><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-clube"><span class="menu-glyph">☰</span><span class="menu-label">Menu</span></button>';
 document.body.insertBefore(cab,$('nav'));cab.append($('nav'));$('nav').id='menu-clube';
-const toggleMenu=(aberto)=>{const b=cab.querySelector('.menu-toggle');const abrir=typeof aberto==='boolean'?aberto:!cab.classList.contains('menu-open');cab.classList.toggle('menu-open',abrir);b.setAttribute('aria-expanded',String(abrir));b.querySelector('.menu-glyph').textContent=abrir?'✕':'☰'};
+const toggleMenu=(aberto)=>{const b=cab.querySelector('.menu-toggle');const abrir=typeof aberto==='boolean'?aberto:!cab.classList.contains('menu-open');cab.classList.toggle('menu-open',abrir);document.body.classList.toggle('menu-aberto',abrir);b.setAttribute('aria-expanded',String(abrir));b.querySelector('.menu-glyph').textContent=abrir?'✕':'☰'};
 cab.querySelector('.menu-toggle').onclick=()=>toggleMenu();
 $('nav').onclick=e=>{const b=e.target.closest('[data-h]');if(b){$('nav').querySelectorAll('details').forEach(d=>d.open=false);toggleMenu(false);location.hash=b.dataset.h}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
@@ -926,7 +927,7 @@ procurar=async()=>{document.querySelectorAll('.mimo').forEach(e=>e.remove());if(
  if(p!==pag())return;document.querySelectorAll('.mimo').forEach(e=>e.remove());
  [...livres,...fim.filter(f=>!livres.some(l=>String(l.id)===f.id))].filter(m=>!vistos.includes(String(m.id))).forEach(m=>{
   const b=document.createElement('button');b.className='mimo l';b.textContent=m.icone||'🔎';b.setAttribute('aria-label','Rastro escondido da Lexy');b.title='Um rastro escondido da Lexy';
-  b.style.cssText=`position:fixed;right:12px;bottom:${20+Math.random()*50}%;z-index:8;border-radius:50%;width:52px;height:52px;font-size:1.35rem;box-shadow:0 6px 18px #263a3533`;
+  b.style.cssText='position:fixed;right:12px;bottom:calc(110px + env(safe-area-inset-bottom,0px));z-index:8;border-radius:50%;width:52px;height:52px;font-size:1.35rem;box-shadow:0 6px 18px #263a3533';
   b.onclick=async()=>{b.disabled=true;
    let foi=(await db.rpc('mimos_esgotados',{p})).data?.some(f=>f.id===String(m.id)),t;
    if(!foi){const r=await db.rpc('pegar',{q:m.id});if(r.error){b.disabled=false;return aviso('Não deu certo: '+r.error.message)}t=r.data;foi=!t}

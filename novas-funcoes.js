@@ -136,7 +136,34 @@ window.PaginasExtras = (() => {
             await portais();
           }catch(error){b.disabled=false;console.error(error);alert('Não foi possível excluir o portal. Confira sua conexão e tente novamente.')}
         });
-        q('#portal-new').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget));for(const k of ['inicio','fim'])if(d[k])d[k]=new Date(d[k]).toISOString();else delete d[k];await ctx.run(ctx.db.from('portais').insert(d));await portais()};
+        q('#portal-new').onsubmit=async e=>{
+          e.preventDefault();
+          const f=e.currentTarget,b=f.querySelector('button');
+          if(b)b.disabled=true;
+          try{
+            const {data:sessionData,error:sessionError}=await ctx.db.auth.getSession();
+            if(sessionError)throw sessionError;
+            let session=sessionData?.session;
+            if(!session?.access_token){
+              const refreshed=await ctx.db.auth.refreshSession();
+              if(refreshed.error)throw refreshed.error;
+              session=refreshed.data?.session;
+            }
+            if(!session?.access_token||session.user?.id!==ctx.eu.id){
+              throw new Error('Sua sessão de administradora não foi confirmada. Saia da conta, entre novamente e tente salvar o portal.');
+            }
+            const d=Object.fromEntries(new FormData(f));
+            for(const k of ['inicio','fim'])if(d[k])d[k]=new Date(d[k]).toISOString();else delete d[k];
+            await ctx.run(ctx.db.from('portais').insert(d));
+            alert('Portal criado com sucesso! 💜');
+            await portais();
+          }catch(error){
+            console.error('Falha ao criar portal:',error);
+            alert('Não foi possível criar o portal: '+(error?.message||'verifique sua sessão e tente novamente.'));
+          }finally{
+            if(b)b.disabled=false;
+          }
+        };
       }
     };
     const openPortal=async(id)=>{

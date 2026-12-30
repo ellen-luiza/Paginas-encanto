@@ -926,7 +926,7 @@ async function escolhaLivroDoMes(mimoId,mensagem){
 }
 procurar=async()=>{document.querySelectorAll('.mimo').forEach(e=>e.remove());if(eu?.status!=='aprovado')return;
  const pag=()=>location.hash.slice(1).split('/')[0]||'inicio',p=pag(),k='rastros-lexy-vistos-'+eu.id;
- if(p==='inicio')return;
+ if(p==='inicio'||p==='calendario')return;
  let vistos=[];try{vistos=JSON.parse(localStorage.getItem(k))||[]}catch{}
  const livres=await run(db.rpc('mimos_aqui',{p})),fim=(await db.rpc('mimos_esgotados',{p})).data||[];
  if(p!==pag())return;document.querySelectorAll('.mimo').forEach(e=>e.remove());
@@ -945,7 +945,7 @@ procurar=async()=>{document.querySelectorAll('.mimo').forEach(e=>e.remove());if(
   document.body.append(b)})};
 
 if(!URL_SB||!CHAVE)app.innerHTML='<img class="hero" src="lexy-capa.jpg" alt="Lexy"><h1>Quase pronto 🦋</h1><p>Falta ligar o banco: preencha o config.js (passos no banco.sql).</p>';
-else{db=supabase.createClient(URL_SB,CHAVE);db.auth.onAuthStateChange(e=>{if(e==='PASSWORD_RECOVERY'){recuperando=true;setTimeout(novaSenha,800)}});onhashchange=()=>rota().then(procurar).then(depois)}
+else{db=supabase.createClient(URL_SB,CHAVE);db.auth.onAuthStateChange(e=>{if(e==='PASSWORD_RECOVERY'){recuperando=true;setTimeout(novaSenha,800)}})}
 </script><div id="ceu" aria-hidden="true"></div><script>
 for(let i=0;i<24;i++){
  const e=document.createElement('span'),w=18+Math.random()*18,c=['#a47be0','#ee86ae','#efbd2c'][i%3];

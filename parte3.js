@@ -92,7 +92,7 @@ async function catalogo(){
   '<div id="catalogo-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px">'+
   rows.map(o=>'<article class="c catalogo-livro" data-title="'+x((o.titulo+' '+o.autor).toLowerCase())+'" data-genre="'+grupo(o.sinopse)+'" style="margin:0;min-width:0">'+
    '<div style="display:flex;gap:12px;align-items:flex-start">'+
-    '<img class="catalogo-capa" src="'+x(o.capa||'')+'" data-isbn="'+x(o.isbn||'')+'" data-title="'+x(o.titulo)+'" data-author="'+x(o.autor||'')+'" alt="Capa de '+x(o.titulo)+'" loading="lazy" style="width:94px;height:142px;object-fit:cover;border-radius:9px;box-shadow:0 4px 12px #49315a22;flex-shrink:0;background:#f0e8f8">+
+    '<img class="catalogo-capa" src="'+x(o.capa||'')+'" data-isbn="'+x(o.isbn||'')+'" data-title="'+x(o.titulo)+'" data-author="'+x(o.autor||'')+'" alt="Capa de '+x(o.titulo)+'" loading="lazy" style="width:94px;height:142px;object-fit:cover;border-radius:9px;box-shadow:0 4px 12px #49315a22;flex-shrink:0;background:#f0e8f8">'+
     '<div style="min-width:0"><small>'+grupo(o.sinopse)+'</small><h3 style="margin:5px 0">'+x(o.titulo)+'</h3><b>'+x(o.autor||'Autoria não informada')+'</b></div>'+
    '</div><p style="margin-top:12px">'+x(resumo(o.sinopse))+'</p></article>').join('')+
   '</div><p id="catalogo-vazio" hidden>Nenhum livro encontrado com esse filtro.</p>';

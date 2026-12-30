@@ -451,6 +451,19 @@ main{max-width:1060px!important;width:calc(100% - 32px)!important;padding:24px 1
 .lista-novidades article{padding:12px 0;border-bottom:1px solid #d1d6ca}.lista-novidades article:first-child{padding-top:0}.lista-novidades small{font-size:.62rem;letter-spacing:.14em;color:#a5684e;font-weight:900}.lista-novidades h3{margin:5px 0;color:#31594b;font-size:1rem}.lista-novidades p,.sem-novidade{margin:0;color:#6c7b70;line-height:1.7;white-space:pre-wrap}.casa-rodape{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 0;color:#8b644d;font-size:.65rem;letter-spacing:.12em;font-weight:900}.casa-versao{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%;justify-content:flex-end;letter-spacing:0}.casa-versao button{font:800 .75rem Nunito,sans-serif;padding:7px 13px;background:#d9c9f2;color:#51354f;border:1px solid #cbb8e9;border-radius:999px}.casa-rodape span+span{letter-spacing:0;font-weight:500;color:#738075}
 @media(max-width:620px){main{width:calc(100% - 18px)!important;padding:14px 3px 40px!important}.casa-aberta{padding:21px 17px;border-radius:0 32px 0 32px}.casa-kicker{font-size:.56rem}.casa-layout{grid-template-columns:1fr;gap:10px;padding:26px 0}.casa-lexy{grid-row:1;min-height:195px}.casa-lexy img{width:180px}.casa-estrela{right:15%;top:0}.casa-copy h1{font-size:2.55rem}.casa-botoes a{flex:1;text-align:center}.quadro-novidades{grid-template-columns:1fr;gap:12px;margin:30px 0}.casa-meta{font-size:.58rem}#menu-clube{grid-template-columns:1fr!important}}
 
+/* Rolagem independente do menu: o conteúdo da página fica parado enquanto o menu é percorrido */
+#menu-clube{
+  max-height:calc(100dvh - 120px)!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  align-content:start!important;
+  touch-action:pan-y;
+}
+@supports not (height:100dvh){
+  #menu-clube{max-height:calc(100vh - 120px)!important}
+}
 /* Camada de movimento dedicada: meteoros, pétalas e neve reais em CSS */
 .profile-stage{position:relative}
 .profile-stage>.theme-motion{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;contain:layout paint}

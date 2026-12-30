@@ -342,7 +342,7 @@ async function enviar(file){if(file.size>5e6){aviso('A foto precisa ter até 5 M
 async function carregar(){const{data}=await db.auth.getSession();eu=null;
  if(data.session)eu=await run(db.from('perfis').select().eq('id',data.session.user.id).single())}
 function menu(){const ap=eu?.status==='aprovado';
- $('nav').innerHTML=[['','Início'],...(ap?[['integrantes','Integrantes'],['amizade','Mural da Amizade'],['votacoes','Votações'],['leituras','Leituras'],['estante','Estante'],['templates','🎨 Templates para redes'],['feed','Feed'],['eventos','Eventos'],['mimos','Rastros da Lexy'],['busca','Pesquisar'],['p/'+eu.id,'Meu perfil']]:[]),...(eu?[['notificacoes','🔔 Ativar notificações']]:[]),...(adm()?[['admin','Painel'],['avisos-push','Enviar notificações']]:[]),...(eu?[['sair','Sair']]:[['entrar','Entrar'],['inscrever','Inscrever-se']])]
+ $('nav').innerHTML=[['','Início'],...(ap?[['integrantes','Integrantes'],['amizade','Mural da Amizade'],['votacoes','Votações'],['leituras','Leituras'],['estante','Estante'],['templates','✨ Estúdio de Templates'],['feed','Feed'],['eventos','Eventos'],['mimos','Rastros da Lexy'],['busca','Pesquisar'],['p/'+eu.id,'Meu perfil']]:[]),...(eu?[['notificacoes','🔔 Ativar notificações']]:[]),...(adm()?[['admin','Painel'],['avisos-push','Enviar notificações']]:[]),...(eu?[['sair','Sair']]:[['entrar','Entrar'],['inscrever','Inscrever-se']])]
  .map(([h,t])=>`<button class="l" onclick="location.hash='${h}'">${t}</button>`).join('')}
 
 const VAPID_PUBLIC_KEY='BHizsHGwG06eTR82Bqet_S1_joge_xW01m1w1KwzjOAFP3y0F7Y1FNG-01SFWvIQezY_SZkf-8bfuGmMTuTV0g4';
@@ -669,10 +669,11 @@ async function templates(){
  <section class="c">
   <h2>Prévia do seu template</h2>
   <div id="tpl-preview-wrap" style="display:grid;place-items:center;padding:8px;background:#f4edf4;border-radius:18px;overflow:hidden">
-   <div id="tpl-preview" style="width:min(100%,420px);aspect-ratio:1/1;position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(145deg,#e8ddf7,#fff0e6);color:#51354f;padding:26px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;border:7px solid #fff;box-shadow:0 8px 24px #51354f22">
-    <div><small id="tpl-kicker" style="letter-spacing:.2em;font-weight:900">PÁGINAS & ENCANTOS</small><h2 id="tpl-preview-title" style="font-size:1.6rem;margin:20px 0 8px">Uma história que ficou comigo...</h2></div>
-    <div style="display:grid;justify-items:center;gap:10px"><img id="tpl-person" alt="Foto da pessoa" style="display:none;width:104px;height:104px;object-fit:cover;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 18px #30203944"><img id="tpl-cover" alt="" style="display:none;width:95px;height:140px;object-fit:cover;border-radius:8px;box-shadow:0 8px 18px #30203944"><p id="tpl-preview-text" style="font:italic 1.05rem/1.5 Georgia,serif;max-width:100%;white-space:pre-wrap">Sua frase ou opinião vai aparecer aqui.</p><b id="tpl-preview-book">Escolha um livro</b></div>
-    <small id="tpl-preview-sign" style="font-weight:900">@ellyentrepaginas</small>
+   <div id="tpl-preview" style="width:min(100%,420px);aspect-ratio:1/1;position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(135deg,#e9def8,#fff2e7);color:#51354f;padding:28px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;border:8px solid #fff;box-shadow:0 12px 30px #51354f25">
+    <div style="position:absolute;right:-28px;top:-34px;width:145px;height:145px;border:1px solid #ffffffaa;border-radius:50%"></div>
+    <div style="position:relative"><small id="tpl-kicker" style="letter-spacing:.16em;font-weight:900;font-size:.65rem">PÁGINAS & ENCANTOS · CLUBE DO LIVRO</small><h2 id="tpl-preview-title" style="font:700 1.8rem/1.12 Georgia,serif;margin:18px 0 8px;max-width:95%">Uma história que ficou comigo...</h2><div style="width:54px;height:3px;background:#c5a7e8;border-radius:9px"></div></div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:16px;position:relative"><img id="tpl-person" alt="Foto da pessoa" style="display:none;width:112px;height:142px;object-fit:cover;border-radius:55px 55px 18px 18px;border:4px solid #fff;box-shadow:0 7px 18px #30203933"><img id="tpl-cover" alt="" style="display:none;width:100px;height:148px;object-fit:cover;border-radius:5px;box-shadow:0 9px 18px #30203955"><div style="min-width:0;flex:1"><p id="tpl-preview-text" style="font:italic 1rem/1.45 Georgia,serif;white-space:pre-wrap">Sua frase ou opinião vai aparecer aqui.</p><b id="tpl-preview-book" style="font-size:.75rem;letter-spacing:.03em">Escolha um livro</b></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffffbb;padding-top:12px;position:relative"><small style="font-weight:900;letter-spacing:.08em">LEITURA • AFETO • MAGIA</small><small id="tpl-preview-sign" style="font-weight:900">@ellyentrepaginas</small></div>
    </div>
   </div>
   <p style="font-size:.85rem;color:#8b7585">A prévia acompanha suas alterações. O arquivo será exportado em alta resolução.</p>
@@ -683,11 +684,10 @@ async function templates(){
  let selected=null,personPhoto=null;
  $t('tpl-photo').onchange=()=>{const f=$t('tpl-photo').files?.[0];if(!f){personPhoto=null;update();return}if(!f.type.startsWith('image/')){$t('tpl-status').textContent='Escolha um arquivo de imagem.';return}if(personPhoto)URL.revokeObjectURL(personPhoto);personPhoto=URL.createObjectURL(f);update()};
 
- let selected=null;
  const palettes={
   romantasy:['#eadcf8','#fff0e5','#5a3d68','#b99ad6'],
   romance:['#f8dce5','#fff5e9','#754b5c','#e5a9bd'],
-  fantasy:['#dce8df','#f6efd9','#405b50','#a8bda9'],
+  fantasy:['#e7e0f7','#fff1dc','#55436e','#c5a7e8'],
   dark:['#ded9e8','#f3e8df','#443b58','#a99ab9'],
   minimal:['#f3eee5','#fffdf7','#554a4d','#c7b9a8']
  };

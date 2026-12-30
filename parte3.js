@@ -1,6 +1,7 @@
 let recuperando=false;
 async function ativarPush(){
  try{
+  if(!(window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches)){aviso('Para ativar as notificações, primeiro instale o Páginas & Encantos na tela inicial como aplicativo. No iPhone: Safari → Compartilhar → Adicionar à Tela de Início. No Android: Chrome → ⋮ → Instalar aplicativo. Depois abra o ícone instalado e tente novamente. 💜');return}
   if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){aviso('Este navegador não oferece notificações push. No iPhone, adicione o clube à Tela de Início e abra pelo ícone.');return}
   if(!eu?.id){aviso('Entre na sua conta para ativar os avisos.');return}
   const permission=await Notification.requestPermission();

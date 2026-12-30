@@ -69,14 +69,40 @@ window.PaginasExtras = (() => {
     root.querySelectorAll('[data-act="theory-status"],[data-act="theory-drop"]').forEach(b=>b.onclick=async()=>{await ctx.run(ctx.db.from('teorias').update({status:b.dataset.act==='theory-status'?'confirmada':'descartada'}).eq('id',b.dataset.id));await teorias()});
     root.querySelectorAll('[data-act="theory-del"]').forEach(b=>b.onclick=async()=>{if(confirm('Excluir teoria?')){await ctx.run(ctx.db.from('teorias').delete().eq('id',b.dataset.id));await teorias()}});
   }
-  async function lexy(titulo='🐉 Cantinho da Lexy'){
-    const rows=await ctx.run(ctx.db.from('correspondencias').select('*').eq('usuario',ctx.eu.id).order('criado',{ascending:false}));
-    root.innerHTML='<h2>'+titulo+'</h2><div class="c" style="text-align:center"><img src="lexy-estrela.jpg" alt="Lexy" style="width:150px;height:150px;object-fit:contain"><h3>Oi, amiga leitora!</h3><p>Eu guardei recadinhos, missões e surpresas para você. 💜</p></div><h3>Suas cartas</h3>'+rows.map(r=>card('<b>💌 '+esc(r.titulo)+'</b><p>'+esc(r.mensagem)+'</p><small>'+new Date(r.criado).toLocaleString('pt-BR')+'</small>')).join('')||'<p>Ainda não há cartas para você. Volte para ver as novidades!</p>';
-    if(ctx.adm()){
-      const members=await ctx.run(ctx.db.from('perfis').select('id,nome,usuario').eq('status','aprovado').order('nome'));
-      root.insertAdjacentHTML('beforeend',card('<h3>Enviar recado da Lexy</h3><form id="letter"><label>Destinatária<select name="usuario">'+members.map(m=>'<option value="'+m.id+'">'+esc(m.nome)+' (@'+esc(m.usuario)+')</option>').join('')+'</select></label><label>Título<input name="titulo" required></label><label>Mensagem<textarea name="mensagem" required></textarea></label><button>Enviar carta</button></form>'));
-      q('#letter').onsubmit=async e=>{e.preventDefault();await ctx.run(ctx.db.from('correspondencias').insert(Object.fromEntries(new FormData(e.currentTarget))));await lexy()};
-    }
+  async function lexy(){
+    const missoes=[
+      'Leia um capítulo em um lugar aconchegante.',
+      'Escolha uma frase bonita da sua leitura atual.',
+      'Conte para alguém qual livro você indicaria hoje.',
+      'Separe 10 minutinhos para ler sem distrações.',
+      'Visite sua estante e escolha sua próxima aventura.',
+      'Releia um trecho que ficou guardado no coração.',
+      'Conheça um livro de um gênero que você quase nunca lê.'
+    ];
+    const dicas=[
+      'Se a história não te conquistar nas primeiras páginas, dê um tempinho para conhecer o mundo e os personagens.',
+      'Experimente alternar uma leitura mais intensa com outra leve.',
+      'Anote os nomes dos personagens: isso ajuda muito em histórias cheias de detalhes.',
+      'Leia no seu ritmo. Livro não é corrida, é viagem.'
+    ];
+    const mimos=[
+      'Você merece uma pausa, um abraço quentinho e uma boa história. 💜',
+      'Que nunca faltem páginas para descobrir e mundos para visitar!',
+      'A sua próxima leitura favorita pode estar a uma página de distância. ✨',
+      'Lembrete da Lexy: descansar também faz parte da aventura.'
+    ];
+    const dia=Math.floor(Date.now()/86400000);
+    const missao=missoes[dia%missoes.length];
+    const dica=dicas[dia%dicas.length];
+    const mimo=mimos[dia%mimos.length];
+    root.innerHTML='<h2>🐉 Cantinho da Lexy</h2>'+
+      '<section class="c" style="text-align:center"><img src="lexy-estrela.jpg" alt="Lexy" style="width:150px;height:150px;object-fit:contain"><h3>Oi, amiga leitora! 💜</h3><p>Que bom ter você no meu cantinho! Hoje preparei uma missão e um carinho especial para deixar seu dia mais mágico.</p></section>'+
+      card('<h3>✨ Missão literária do dia</h3><p>'+esc(missao)+'</p><small>Uma missão novinha a cada dia!</small>')+
+      card('<h3>📚 Dica de leitura da Lexy</h3><p>'+esc(dica)+'</p>')+
+      card('<h3>🎁 Um mimo para você</h3><p id="lexy-mimo">'+esc(mimo)+'</p><button type="button" class="l" id="lexy-surpresa">Quero outra surpresa ✨</button>')+
+      card('<h3>🌟 Diário de humor da Lexy</h3><p>Hoje estou: <strong>animada para viajar por novas histórias!</strong> 🦋</p><p>Me conta: qual livro combina com seu humor de hoje?</p><button type="button" class="l" id="lexy-humor">Escolher meu clima literário</button><p id="lexy-humor-result" aria-live="polite"></p>');
+    q('#lexy-surpresa').onclick=()=>{const opcoes=mimos.filter(v=>v!==q('#lexy-mimo').textContent);q('#lexy-mimo').textContent=opcoes[Math.floor(Math.random()*opcoes.length)]};
+    q('#lexy-humor').onclick=()=>{const climas=['🌷 Leve e aconchegante','🌙 Misterioso e cheio de suspense','🐉 Fantástico, com magia e aventura','💌 Romântico e cheio de emoções','⚔️ Intenso, com reviravoltas'];q('#lexy-humor-result').innerHTML='<select id="lexy-clima" aria-label="Seu clima literário">'+climas.map(v=>'<option>'+v+'</option>').join('')+'</select><p>Seu clima escolhido: <strong id="lexy-clima-escolhido">'+climas[0]+'</strong></p>';q('#lexy-clima').onchange=e=>q('#lexy-clima-escolhido').textContent=e.target.value};
   }
   async function correspondencia(){
     const rows=await ctx.run(ctx.db.from('correspondencias').select('*').eq('usuario',ctx.eu.id).order('criado',{ascending:false}));

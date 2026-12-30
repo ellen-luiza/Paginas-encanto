@@ -1143,19 +1143,28 @@ async function templates(){
 <script>
 /* Navegação consolidada: garante que os módulos estejam carregados antes de navegar. */
 onhashchange = async () => {
-  // Remove os rastros imediatamente ao sair de uma área; eles só voltam
-  // depois que a nova rota for carregada e procurar() confirmar o destino.
   document.querySelectorAll('.mimo').forEach(e => e.remove());
+
+  // Primeiro abre a página solicitada. Só um erro real da rota pode
+  // substituir o conteúdo principal pela mensagem de falha.
   try {
     await rota();
-    await procurar();
-    await depois();
   } catch (error) {
-    console.error('Erro de navegação Páginas & Encantos:', error);
+    console.error('Erro ao abrir a rota Páginas & Encantos:', error);
     const alvo = document.querySelector('main') || document.querySelector('#app') || document.body;
     alvo.innerHTML = '<section class="c"><h2>Não foi possível abrir esta página</h2><p>' +
       String(error?.message || 'Ocorreu um erro inesperado.').replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch])) +
       '</p><p>Tente novamente pelo menu. Se continuar, envie esta mensagem para a administração.</p><button type="button" onclick="location.hash=\'\'">Voltar ao início</button></section>';
+    return;
+  }
+
+  // Rotinas complementares (rastros, avisos e atualizações) não podem
+  // apagar uma página que já abriu corretamente se algum serviço falhar.
+  try {
+    await procurar();
+    await depois();
+  } catch (error) {
+    console.warn('A página abriu; uma rotina complementar não foi concluída:', error);
   }
 };
 onhashchange();

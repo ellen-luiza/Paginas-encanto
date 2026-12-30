@@ -78,6 +78,16 @@ window.PaginasExtras = (() => {
       q('#letter').onsubmit=async e=>{e.preventDefault();await ctx.run(ctx.db.from('correspondencias').insert(Object.fromEntries(new FormData(e.currentTarget))));await lexy()};
     }
   }
+  async function correspondencia(){
+    const rows=await ctx.run(ctx.db.from('correspondencias').select('*').eq('usuario',ctx.eu.id).order('criado',{ascending:false}));
+    root.innerHTML='<h2>💌 Correspondência de Outro Reino</h2><p>Mensagens especiais atravessam reinos para chegar até você. Abra suas cartas e guarde os recadinhos enviados pela administração. ✨</p>'+
+      (rows.length?rows.map(r=>card('<div style="font-size:1.7rem">✉️</div><h3>'+esc(r.titulo)+'</h3><p style="white-space:pre-wrap">'+esc(r.mensagem)+'</p><small>Recebida em '+new Date(r.criado).toLocaleString('pt-BR')+'</small>')).join(''):'<section class="c" style="text-align:center"><div style="font-size:3rem">🕊️</div><h3>Nenhuma carta chegou ainda</h3><p>Seu correio mágico está esperando a primeira mensagem. Volte em breve! 💜</p></section>');
+    if(ctx.adm()){
+      const members=await ctx.run(ctx.db.from('perfis').select('id,nome,usuario').eq('status','aprovado').order('nome'));
+      root.insertAdjacentHTML('beforeend',card('<h3>📮 Enviar correspondência</h3><form id="letter"><label>Destinatária<select name="usuario">'+members.map(m=>'<option value="'+m.id+'">'+esc(m.nome)+' (@'+esc(m.usuario)+')</option>').join('')+'</select></label><label>Assunto<input name="titulo" required placeholder="Uma mensagem especial..."></label><label>Mensagem<textarea name="mensagem" required></textarea></label><button>Enviar carta 💌</button></form>'));
+      q('#letter').onsubmit=async e=>{e.preventDefault();await ctx.run(ctx.db.from('correspondencias').insert(Object.fromEntries(new FormData(e.currentTarget))));await correspondencia()};
+    }
+  }
   async function portais(){
     const rows=await ctx.run(ctx.db.from('portais').select('*').order('criado',{ascending:false}));
     const mine=await ctx.run(ctx.db.from('portal_participacoes').select('*').eq('usuario',ctx.eu.id));
@@ -205,7 +215,7 @@ window.PaginasExtras = (() => {
     }
     if(kind==='case'){root.innerHTML='<h2>🕵️ O Caso da Página Perdida</h2><p>Uma investigação em fases será publicada pela administração nos Portais Secretos. Resolva os enigmas e registre sua participação em cada portal.</p><button id="case-go">Ver enigmas disponíveis</button>';q('#case-go').onclick=()=>location.hash='portais';return}
     if(kind==='court'){const rows=await ctx.run(ctx.db.from('teorias').select('*').order('criado',{ascending:false}));root.innerHTML='<h2>⚖️ Tribunal dos Personagens</h2><p>Use as teorias como acusações e defesas. Vote nos argumentos que merecem ser debatidos.</p>'+rows.map(t=>card('<h3>'+esc(t.personagem||t.titulo)+'</h3><p>'+esc(t.livro)+' · '+esc(t.capitulo||'sem capítulo indicado')+'</p><p>'+esc(t.texto)+'</p>'+btn('Debater teoria','court-open',t.id))).join('')||'<p>O tribunal aguarda seu primeiro caso no Laboratório de Teorias.</p>';root.querySelectorAll('[data-act="court-open"]').forEach(b=>b.onclick=()=>location.hash='teorias');return}
-    if(kind==='letters'){await lexy('💌 Correspondência de Outro Reino');return}
+    if(kind==='letters'){await correspondencia();return}
     if(kind==='shelf'){
       const [rows,mine,all]=await Promise.all([ctx.run(ctx.db.from('estante_impossivel').select('*').eq('ativo',true)),ctx.run(ctx.db.from('estante_contribuicoes').select('*').eq('usuario',ctx.eu.id)),ctx.run(ctx.db.from('estante_contribuicoes').select('estante,contribuicao'))]);
       root.innerHTML='<h2>📚 A Estante Impossível</h2>'+rows.map(s=>{const total=all.filter(v=>v.estante===s.id).reduce((n,v)=>n+v.contribuicao,0),pct=Math.min(100,Math.round(total*100/s.meta));return card('<h3>'+esc(s.titulo)+'</h3><p>'+esc(s.descricao||'')+'</p><p>'+total+' de '+s.meta+' contribuições ('+pct+'%)</p><progress max="100" value="'+pct+'" style="width:100%"></progress>'+(total>=s.meta?'<p>✨ Estante desbloqueada!</p>': '')+(mine.some(m=>m.estante===s.id)?'<p>Você já contribuiu. 💜</p>':btn('Contribuir com 1 página','shelf-add',s.id))) }).join('')||'<p>A administração ainda não abriu uma estante coletiva.</p>';

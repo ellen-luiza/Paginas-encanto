@@ -25,10 +25,22 @@ async function votacoes(){const[vs,ls,meus]=await Promise.all([run(db.from('vota
   await run(db.from('opcoes').insert(ids.map(livro=>({votacao:v.id,livro}))));votacoes()})}
 
 async function leituras(id){if(id)return leitura(+id);
- const[l,ls]=await Promise.all([run(db.from('leituras').select('*,livros(*)').order('inicio',{ascending:false})),run(db.from('livros').select())]);
- app.innerHTML='<h2>Leituras coletivas 📖</h2>'+(adm()&&ls.length?gaveta('Definir leitura',`<form id="nl">${sel('livro','Livro (cadastrado em Votações)',ls.map(b=>[b.id,b.titulo]))}${campo('inicio','Início','','date')}${campo('fim','Encerramento','','date')}${area('metas','Metas de leitura')}<button>Salvar leitura</button></form>`):'')
- +(l.map(r=>`<div class="c">${capa(r.livros.capa)}<h3><a href="#leituras/${r.id}">${x(r.livros.titulo)}</a></h3>${x(r.livros.autor)}<br>${dia(r.inicio)} a ${dia(r.fim)}</div>`).join('')||'<p>Nenhuma leitura definida. A administração cadastra o livro em Votações e define a leitura aqui.</p>');
- if($('#nl'))form('nl',async d=>{await run(db.from('leituras').insert(d));leituras()})}
+ const[l,ls]=await Promise.all([run(db.from('leituras').select('*,livros(*)').order('inicio',{ascending:false})),run(db.from('livros').select('id,titulo,autor').order('titulo'))]);
+ app.innerHTML='<h2>Leituras coletivas 📖</h2>'+(adm()?gaveta('Definir leitura',`<form id="nl">${sel('livro','Livro', [['','Selecione um livro'],...ls.map(b=>[b.id,b.titulo+(b.autor?' — '+b.autor:'')]),['__novo__','＋ Adicionar outro livro']] )}<div id="nl-novo" hidden><p><b>Novo livro</b></p>${campo('novo_titulo','Título do livro')}${campo('novo_autor','Autor','', 'text','')}${area('novo_sinopse','Sinopse (opcional)')} ${campo('novo_capa','Link da capa (opcional)','','url','')}</div>${campo('inicio','Início','','date')}${campo('fim','Encerramento','','date')}${area('metas','Metas de leitura')}<button>Salvar leitura</button></form>`):'')
+ +(l.map(r=>`<div class="c">${capa(r.livros?.capa)}<h3><a href="#leituras/${r.id}">${x(r.livros?.titulo||'Livro')}</a></h3>${x(r.livros?.autor)}<br>${dia(r.inicio)} a ${dia(r.fim)}</div>`).join('')||'<p>Nenhuma leitura definida no momento.</p>');
+ const escolha=$('#nl [name=livro]'),novo=$('#nl-novo');
+ if(escolha)escolha.onchange=()=>{novo.hidden=escolha.value!=='__novo__';};
+ if($('#nl'))form('nl',async d=>{
+  if(!d.inicio||!d.fim)return aviso('Informe as datas da leitura.');
+  if(d.livro==='__novo__'){
+   if(!d.novo_titulo.trim())return aviso('Informe o título do novo livro.');
+   const b=await run(db.from('livros').insert({titulo:d.novo_titulo.trim(),autor:d.novo_autor.trim()||null,sinopse:d.novo_sinopse.trim()||null,capa:d.novo_capa.trim()||null}).select('id').single());
+   d.livro=b.id;
+  }else if(!d.livro)return aviso('Escolha um livro ou adicione outro.');
+  for(const k of ['novo_titulo','novo_autor','novo_sinopse','novo_capa'])delete d[k];
+  await run(db.from('leituras').insert({livro:+d.livro,inicio:d.inicio,fim:d.fim,metas:d.metas||null}));
+  aviso('Leitura coletiva criada! 💜');leituras();
+ })}
 async function leitura(id){const[r,p,c]=await Promise.all([run(db.from('leituras').select('*,livros(*)').eq('id',id).single()),run(db.from('progresso').select('*,perfis(usuario,foto)').eq('leitura',id)),run(db.from('comentarios').select('*,perfis(usuario,foto)').eq('leitura',id).order('criado',{ascending:false}))]);
  const m=p.find(o=>o.usuario===eu.id)||{pct:0};
  app.innerHTML=`<div class="c">${capa(r.livros.capa)}<h2>${x(r.livros.titulo)}</h2>${x(r.livros.autor)}<p>${x(r.livros.sinopse)}</p><p>${dia(r.inicio)} a ${dia(r.fim)}</p><b>Metas:</b> ${x(r.metas)}</div>

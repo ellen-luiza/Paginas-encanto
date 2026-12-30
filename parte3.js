@@ -72,3 +72,32 @@ async function painelPush(){
  app.innerHTML='<h2>🔔 Enviar notificações</h2><p>Envie um aviso para todos os aparelhos que ativaram as notificações do Páginas &amp; Encantos.</p><form id="push-form" class="c">'+campo('titulo','Título da notificação','🐉 A Lexy deixou um rastro!')+area('mensagem','Mensagem','Tem um novo tesouro escondido no clube. Venha descobrir!')+'<button type="submit">Enviar notificação agora</button></form><div class="c"><b>Como funciona</b><p>As integrantes precisam entrar no clube e tocar em “Ativar avisos”. O envio só alcança aparelhos que autorizaram as notificações.</p></div>';
  form('push-form',async d=>{const b=$('#push-form button');b.disabled=true;b.textContent='Enviando…';try{const r=await db.functions.invoke('send-push-notification',{body:{title:d.titulo,message:d.mensagem,url:'/Paginas-encanto/app.html#mimos'}});if(r.error)throw r.error;if(r.data?.error)throw new Error(r.data.error);aviso('Enviado para '+r.data.sent+' aparelho(s). Falhas: '+r.data.failed+'.');}finally{b.disabled=false;b.textContent='Enviar notificação agora'}});
 }
+
+async function catalogo(){
+ const rows=await run(db.from('livros').select('id,titulo,autor,sinopse,capa').order('titulo'));
+ const grupo=s=>{
+  const t=(s||'').match(/^\\[([^\\]]+)\\]/)?.[1]?.toUpperCase()||'OUTROS';
+  if(t.includes('ROMANTASIA'))return 'Romantasia';
+  if(t.includes('FANTASIA'))return 'Fantasia';
+  if(t.includes('ROMANCE'))return 'Romance';
+  if(t.includes('SUSPENSE'))return 'Suspense';
+  if(t.includes('TERROR'))return 'Terror';
+  return 'Outros';
+ };
+ const resumo=s=>(s||'').replace(/^\\[[^\\]]+\\]\\s*/,'');
+ app.innerHTML='<h2>📚 Catálogo de livros</h2><p>Uma biblioteca de mundos mágicos, amores, mistérios e histórias para arrepiar. Escolha sua próxima leitura! 🦋</p>'+
+  '<div class="c"><input id="catalogo-q" placeholder="Buscar por título ou autora..." aria-label="Buscar livros"><select id="catalogo-f" aria-label="Filtrar gênero"><option value="">Todos os gêneros</option><option>Fantasia</option><option>Romantasia</option><option>Romance</option><option>Suspense</option><option>Terror</option></select><small>'+rows.length+' livros no catálogo</small></div>'+
+  '<div id="catalogo-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px">'+
+  rows.map(o=>'<article class="c catalogo-livro" data-title="'+x((o.titulo+' '+o.autor).toLowerCase())+'" data-genre="'+grupo(o.sinopse)+'" style="margin:0;min-width:0">'+
+   '<div style="display:flex;gap:12px;align-items:flex-start">'+
+    (o.capa?'<img src="'+x(o.capa)+'" alt="Capa de '+x(o.titulo)+'" loading="lazy" style="width:94px;height:142px;object-fit:cover;border-radius:9px;box-shadow:0 4px 12px #49315a22;flex-shrink:0">':'')+
+    '<div style="min-width:0"><small>'+grupo(o.sinopse)+'</small><h3 style="margin:5px 0">'+x(o.titulo)+'</h3><b>'+x(o.autor||'Autoria não informada')+'</b></div>'+
+   '</div><p style="margin-top:12px">'+x(resumo(o.sinopse))+'</p></article>').join('')+
+  '</div><p id="catalogo-vazio" hidden>Nenhum livro encontrado com esse filtro.</p>';
+ const filtrar=()=>{
+  const q=$('#catalogo-q').value.toLowerCase(),g=$('#catalogo-f').value;let n=0;
+  app.querySelectorAll('.catalogo-livro').forEach(el=>{const ok=el.dataset.title.includes(q)&&(!g||el.dataset.genre===g);el.hidden=!ok;if(ok)n++});
+  $('#catalogo-vazio').hidden=n>0;
+ };
+ $('#catalogo-q').oninput=filtrar;$('#catalogo-f').onchange=filtrar;
+}

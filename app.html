@@ -557,19 +557,26 @@ header .menu-toggle svg,header .menu-toggle span{color:#51354f!important;fill:cu
 </style>
 
 <style id="pe-ano-novo-style">
-/* Celebração de Ano Novo: fogos delicados em todas as telas do clube */
-#pe-ano-novo{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none;contain:strict}
-#pe-ano-novo .pe-ny-burst{position:absolute;width:2px;height:2px;border-radius:50%;left:var(--x);top:var(--y)}
-#pe-ano-novo .pe-ny-spark{position:absolute;left:0;top:0;width:5px;height:5px;border-radius:50%;background:var(--c);box-shadow:0 0 8px 2px var(--c);opacity:0;animation:pe-ny-firework 4.8s ease-out infinite;animation-delay:var(--delay)}
-#pe-ano-novo .pe-ny-spark:nth-child(3n){width:3px;height:3px}
-#pe-ano-novo .pe-ny-glass{position:absolute;font-size:clamp(23px,4vw,34px);filter:drop-shadow(0 3px 8px #9b6b8733);opacity:.72;animation:pe-ny-toast 5s ease-in-out infinite}
-#pe-ano-novo .pe-ny-glass.one{right:5%;top:18%;animation-delay:-1.7s}
-#pe-ano-novo .pe-ny-glass.two{left:5%;bottom:14%;animation-delay:-3.2s}
-#pe-ano-novo .pe-ny-confetti{position:absolute;width:5px;height:10px;border-radius:3px;background:var(--c);left:var(--x);top:-20px;opacity:0;animation:pe-ny-confetti 9s linear infinite;animation-delay:var(--delay)}
-@keyframes pe-ny-firework{0%,8%{opacity:0;transform:translate(0,0) scale(.35)}14%{opacity:1}62%{opacity:.85}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.1)}}
-@keyframes pe-ny-toast{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-10px) rotate(8deg)}}
-@keyframes pe-ny-confetti{0%{opacity:0;transform:translate3d(0,-10px,0) rotate(0)}8%{opacity:.8}90%{opacity:.65}100%{opacity:0;transform:translate3d(var(--sway),110vh,0) rotate(520deg)}}
-@media(prefers-reduced-motion:reduce){#pe-ano-novo .pe-ny-spark,#pe-ano-novo .pe-ny-glass,#pe-ano-novo .pe-ny-confetti{animation:none}#pe-ano-novo .pe-ny-glass{opacity:.45}}
+/* Réveillon Páginas & Encantos — fogos, brilho e confetes */
+#pe-ano-novo{position:fixed;inset:0;z-index:8;overflow:hidden;pointer-events:none}
+#pe-ano-novo:before,#pe-ano-novo:after{content:"✦  ✧  ✦  ✧  ✦";position:absolute;left:0;right:0;text-align:center;letter-spacing:clamp(12px,5vw,54px);font-size:clamp(13px,2.4vw,23px);color:#d7b65d;text-shadow:0 0 10px #f7d982;opacity:.75}
+#pe-ano-novo:before{top:calc(9px + env(safe-area-inset-top,0px))}
+#pe-ano-novo:after{bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:rotate(180deg)}
+#pe-ano-novo .pe-ny-burst{position:absolute;left:var(--x);top:var(--y);width:0;height:0}
+#pe-ano-novo .pe-ny-burst:after{content:"";position:absolute;left:0;top:0;width:12px;height:12px;border:2px solid var(--ring);border-radius:50%;transform:translate(-50%,-50%) scale(.1);opacity:0;animation:pe-ny-ring 4.4s ease-out infinite;animation-delay:var(--delay)}
+#pe-ano-novo .pe-ny-spark{position:absolute;left:0;top:0;width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 9px 3px var(--c),0 0 22px 5px color-mix(in srgb,var(--c),transparent 45%);opacity:0;animation:pe-ny-firework 4.4s cubic-bezier(.12,.62,.28,1) infinite;animation-delay:var(--delay)}
+#pe-ano-novo .pe-ny-spark:nth-child(3n){width:5px;height:5px}
+#pe-ano-novo .pe-ny-confetti{position:absolute;width:7px;height:13px;border-radius:3px;background:var(--c);left:var(--x);top:-22px;opacity:0;box-shadow:0 0 7px #fff7;animation:pe-ny-confetti 8s linear infinite;animation-delay:var(--delay)}
+#pe-ano-novo .pe-ny-deco{position:absolute;font-size:clamp(25px,5vw,42px);filter:drop-shadow(0 4px 9px #69445a55);animation:pe-ny-toast 4.5s ease-in-out infinite}
+#pe-ano-novo .pe-ny-deco.bottle{right:4%;top:30%;animation-delay:-1.2s}
+#pe-ano-novo .pe-ny-deco.glass{left:4%;bottom:27%;animation-delay:-2.8s}
+#pe-ano-novo .pe-ny-deco.star{right:12%;bottom:12%;font-size:25px;animation-delay:-.8s}
+#pe-ano-novo .pe-ny-ribbon{position:absolute;left:50%;top:calc(74px + env(safe-area-inset-top,0px));transform:translateX(-50%);padding:7px 15px;border:1px solid #e6d39a;border-radius:999px;background:#fffaf0e8;color:#76516d;font:900 clamp(10px,2.4vw,13px) Nunito,sans-serif;letter-spacing:.12em;white-space:nowrap;box-shadow:0 4px 18px #67445a20}
+@keyframes pe-ny-firework{0%,7%{opacity:0;transform:translate(0,0) scale(.25)}13%{opacity:1}50%{opacity:.95}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.12)}}
+@keyframes pe-ny-ring{0%,8%{opacity:0;transform:translate(-50%,-50%) scale(.1)}16%{opacity:.85}100%{opacity:0;transform:translate(-50%,-50%) scale(9)}}
+@keyframes pe-ny-confetti{0%{opacity:0;transform:translate3d(0,-10px,0) rotate(0)}8%{opacity:.9}88%{opacity:.8}100%{opacity:0;transform:translate3d(var(--sway),110vh,0) rotate(650deg)}}
+@keyframes pe-ny-toast{0%,100%{transform:translateY(0) rotate(-9deg)}50%{transform:translateY(-14px) rotate(9deg)}}
+@media(prefers-reduced-motion:reduce){#pe-ano-novo .pe-ny-spark,#pe-ano-novo .pe-ny-burst:after,#pe-ano-novo .pe-ny-deco,#pe-ano-novo .pe-ny-confetti{animation:none}#pe-ano-novo .pe-ny-deco{opacity:.55}}
 </style>
 </head><body><div id="m" role="status"></div><nav></nav><main>Abrindo o livro… 🦋</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -1232,12 +1239,14 @@ onhashchange();
 <script id="pe-ano-novo-script">
 (()=>{if(document.getElementById('pe-ano-novo'))return;
  const layer=document.createElement('div');layer.id='pe-ano-novo';layer.setAttribute('aria-hidden','true');
- const colors=['#f5d36c','#fff0c2','#e8b6d4','#c9b5f0','#f29c83'];
- const bursts=[[17,24],[78,19],[53,43],[87,68]];
- bursts.forEach(([x,y],b)=>{const burst=document.createElement('div');burst.className='pe-ny-burst';burst.style.setProperty('--x',x+'%');burst.style.setProperty('--y',y+'%');
-  for(let i=0;i<16;i++){const p=document.createElement('i');p.className='pe-ny-spark';const a=(Math.PI*2*i)/16+(b*.19),d=42+(i%4)*13;p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');p.style.setProperty('--c',colors[(i+b)%colors.length]);p.style.setProperty('--delay',(-((b*1.05)+(i*.055)))+'s');burst.append(p)}layer.append(burst)});
-  for(let i=0;i<18;i++){const c=document.createElement('i');c.className='pe-ny-confetti';c.style.setProperty('--x',((i*37)%97)+'%');c.style.setProperty('--c',colors[i%colors.length]);c.style.setProperty('--delay',(-i*.48)+'s');c.style.setProperty('--sway',((i%2?1:-1)*(18+(i%5)*9))+'px');layer.append(c)}
-  const g1=document.createElement('span');g1.className='pe-ny-glass one';g1.textContent='🥂';const g2=document.createElement('span');g2.className='pe-ny-glass two';g2.textContent='✨';layer.append(g1,g2);document.body.append(layer);
+ const colors=['#f7cf55','#fff0b5','#eaa6cb','#c6a7f2','#ff947d','#a9d9d0'];
+ const bursts=[[14,25,0],[50,17,-1.1],[83,28,-2.2],[28,61,-3.3],[70,67,-.55],[93,49,-1.65]];
+ bursts.forEach(([x,y,delay],b)=>{const burst=document.createElement('div');burst.className='pe-ny-burst';burst.style.setProperty('--x',x+'%');burst.style.setProperty('--y',y+'%');burst.style.setProperty('--delay',delay+'s');burst.style.setProperty('--ring',colors[(b+1)%colors.length]);
+  for(let i=0;i<24;i++){const p=document.createElement('i');p.className='pe-ny-spark';const a=(Math.PI*2*i)/24,d=65+(i%4)*17;p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');p.style.setProperty('--c',colors[(i+b)%colors.length]);burst.append(p)}layer.append(burst)});
+  for(let i=0;i<38;i++){const c=document.createElement('i');c.className='pe-ny-confetti';c.style.setProperty('--x',((i*29)%100)+'%');c.style.setProperty('--c',colors[i%colors.length]);c.style.setProperty('--delay',(-i*.31)+'s');c.style.setProperty('--sway',((i%2?1:-1)*(24+(i%6)*10))+'px');layer.append(c)}
+  const ribbon=document.createElement('div');ribbon.className='pe-ny-ribbon';ribbon.textContent='✧ CONTAGEM REGRESSIVA PARA 2027 ✧';layer.append(ribbon);
+  [['🍾','bottle'],['🥂','glass'],['✨','star']].forEach(([v,k])=>{const el=document.createElement('span');el.className='pe-ny-deco '+k;el.textContent=v;layer.append(el)});
+  document.body.append(layer);
 })();
 </script>
 </body></html>

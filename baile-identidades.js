@@ -105,7 +105,6 @@
       if(button.id==='bi-download'&&atual){salvarCartao(atual);return}
       if(button.id==='bi-edit'&&atual){personalidade=perfis[atual.personalidade_slug]||null;respostas=Array.isArray(atual.respostas)?atual.respostas:(atual.respostas?.quiz||[]);registro=atual.respostas?.registro||{};abrirIdentidade();return}
       if(button.id==='bi-retake'&&atual){iniciarQuiz();return}
-      if(button.id==='bi-delete'&&atual){excluirIdentidade(button);return}
     };
     const deleteButton=wrap.querySelector('#bi-delete');
     if(deleteButton)deleteButton.addEventListener('click',()=>excluirIdentidade(deleteButton));

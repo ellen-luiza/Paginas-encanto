@@ -397,7 +397,8 @@ async function inicio(){const[n,av,eq]=await Promise.all([run(db.rpc('total')),r
  <p>${eu?`Que bom te ver, ${x(eu.nome)}! ✨`:'Onde cada página guarda um encanto e cada leitora faz parte da história.'}</p><p><b>${n}</b> integrante(s) no clube</p><div id="cm-home"></div>
  <h2>Comunicados</h2>${av.map(a=>`<div class="c"><h3>${x(a.titulo)}</h3>${x(a.texto)}</div>`).join('')||'<p>Nenhum comunicado por enquanto.</p>'}
  ${eq.length?'<h2>Administração</h2>'+eq.map(p=>`<p>${img(p)}${x(p.nome)}</p>`).join(''):''}`;
- window.CalendarioMagico?.home(db);`}
+ window.CalendarioMagico?.home(db);
+}
 async function vitrine(){if(eu||!$('.hero'))return;const l=await run(db.rpc('vitrine'));app.insertAdjacentHTML('beforeend',l.map(o=>`<div class="c"><b>${x(o.tipo)}:</b> ${x(o.titulo)}</div>`).join(''))}
 function entrar(){app.innerHTML=`<h2>Entrar</h2><form id="e">${campo('email','E-mail','','email')}${campo('password','Senha','','password')}<button>Entrar</button></form>`;
  form('e',async d=>{await run(db.auth.signInWithPassword(d));location.hash=''});app.insertAdjacentHTML('beforeend','<p><a onclick="esqueci()">Esqueci minha senha</a></p>')}

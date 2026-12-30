@@ -555,6 +555,22 @@ header .menu-toggle svg,header .menu-toggle span{color:#51354f!important;fill:cu
 .home-mascot-wrap,.home-mascot-wrap img,.entrada-lexy img,.capa-mascote img{background:#fffaf5!important;background-image:none!important;border-color:#d9c9f2!important;box-shadow:none!important}
 .casa-lexy,.casa-lexy img{background:transparent!important;background-image:none!important;box-shadow:none!important;filter:none!important;mix-blend-mode:normal!important}
 </style>
+
+<style id="pe-ano-novo-style">
+/* Celebração de Ano Novo: fogos delicados em todas as telas do clube */
+#pe-ano-novo{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none;contain:strict}
+#pe-ano-novo .pe-ny-burst{position:absolute;width:2px;height:2px;border-radius:50%;left:var(--x);top:var(--y)}
+#pe-ano-novo .pe-ny-spark{position:absolute;left:0;top:0;width:5px;height:5px;border-radius:50%;background:var(--c);box-shadow:0 0 8px 2px var(--c);opacity:0;animation:pe-ny-firework 4.8s ease-out infinite;animation-delay:var(--delay)}
+#pe-ano-novo .pe-ny-spark:nth-child(3n){width:3px;height:3px}
+#pe-ano-novo .pe-ny-glass{position:absolute;font-size:clamp(23px,4vw,34px);filter:drop-shadow(0 3px 8px #9b6b8733);opacity:.72;animation:pe-ny-toast 5s ease-in-out infinite}
+#pe-ano-novo .pe-ny-glass.one{right:5%;top:18%;animation-delay:-1.7s}
+#pe-ano-novo .pe-ny-glass.two{left:5%;bottom:14%;animation-delay:-3.2s}
+#pe-ano-novo .pe-ny-confetti{position:absolute;width:5px;height:10px;border-radius:3px;background:var(--c);left:var(--x);top:-20px;opacity:0;animation:pe-ny-confetti 9s linear infinite;animation-delay:var(--delay)}
+@keyframes pe-ny-firework{0%,8%{opacity:0;transform:translate(0,0) scale(.35)}14%{opacity:1}62%{opacity:.85}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.1)}}
+@keyframes pe-ny-toast{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-10px) rotate(8deg)}}
+@keyframes pe-ny-confetti{0%{opacity:0;transform:translate3d(0,-10px,0) rotate(0)}8%{opacity:.8}90%{opacity:.65}100%{opacity:0;transform:translate3d(var(--sway),110vh,0) rotate(520deg)}}
+@media(prefers-reduced-motion:reduce){#pe-ano-novo .pe-ny-spark,#pe-ano-novo .pe-ny-glass,#pe-ano-novo .pe-ny-confetti{animation:none}#pe-ano-novo .pe-ny-glass{opacity:.45}}
+</style>
 </head><body><div id="m" role="status"></div><nav></nav><main>Abrindo o livro… 🦋</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script><script src="parte1.js?v=20261230-campos-visiveis"></script><script src="parte2.js?v=20261230-encontro-sala-fix"></script><script src="parte3.js"></script><script src="parte4.js"></script><script src="calendario-magico.js?v=20261230-calendario-forcado-home"></script>
@@ -1210,6 +1226,18 @@ onhashchange();
   const rodape=document.getElementById('rodape-versao');
   if(rodape)rodape.textContent='✨ Páginas & Encantos · versão não verificada agora. 🦋';
  }
+})();
+</script>
+
+<script id="pe-ano-novo-script">
+(()=>{if(document.getElementById('pe-ano-novo'))return;
+ const layer=document.createElement('div');layer.id='pe-ano-novo';layer.setAttribute('aria-hidden','true');
+ const colors=['#f5d36c','#fff0c2','#e8b6d4','#c9b5f0','#f29c83'];
+ const bursts=[[17,24],[78,19],[53,43],[87,68]];
+ bursts.forEach(([x,y],b)=>{const burst=document.createElement('div');burst.className='pe-ny-burst';burst.style.setProperty('--x',x+'%');burst.style.setProperty('--y',y+'%');
+  for(let i=0;i<16;i++){const p=document.createElement('i');p.className='pe-ny-spark';const a=(Math.PI*2*i)/16+(b*.19),d=42+(i%4)*13;p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');p.style.setProperty('--c',colors[(i+b)%colors.length]);p.style.setProperty('--delay',(-((b*1.05)+(i*.055)))+'s');burst.append(p)}layer.append(burst)});
+  for(let i=0;i<18;i++){const c=document.createElement('i');c.className='pe-ny-confetti';c.style.setProperty('--x',((i*37)%97)+'%');c.style.setProperty('--c',colors[i%colors.length]);c.style.setProperty('--delay',(-i*.48)+'s');c.style.setProperty('--sway',((i%2?1:-1)*(18+(i%5)*9))+'px');layer.append(c)}
+  const g1=document.createElement('span');g1.className='pe-ny-glass one';g1.textContent='🥂';const g2=document.createElement('span');g2.className='pe-ny-glass two';g2.textContent='✨';layer.append(g1,g2);document.body.append(layer);
 })();
 </script>
 </body></html>

@@ -596,11 +596,11 @@ async function catalogo(){
 async function detalheLivro(id){
  const book=await run(db.from('livros').select('id,titulo,autor,sinopse,capa').eq('id',id).single());
  if(!book){app.innerHTML='<div class="c"><h2>Livro não encontrado</h2><a href="#catalogo">Voltar ao catálogo</a></div>';return}
- const tag=(book.sinopse||'').match(/^\\[([^\\]]+)\\]/)?.[1]||'Livro';
- const descricao=(book.sinopse||'').replace(/^\\[[^\\]]+\\]\\s*/,'');
+ const tag=(book.sinopse||'').match(/^\[([^\]]+)\]/)?.[1]||'Livro';
+ const descricao=(book.sinopse||'').replace(/^\[[^\]]+\]\s*/,'');
  const minhas=await run(db.from('estante').select('*').eq('usuario',eu.id).eq('titulo',book.titulo));
  const mine=(minhas||[]).find(o=>(o.autor||'')===(book.autor||''))||null;
- const todas=await run(db.from('estante').select('usuario,status,nota,resenha').eq('titulo',book.titulo));
+ const todas=await run(db.from('estante').select('usuario,autor,status,nota,resenha').eq('titulo',book.titulo));
  const opinioes=(todas||[]).filter(o=>(o.autor||'')===(book.autor||'')&&String(o.resenha||'').trim());
  const ids=[...new Set(opinioes.map(o=>o.usuario))];
  const perfis=ids.length?await run(db.from('perfis').select('id,nome,usuario').in('id',ids)):[];

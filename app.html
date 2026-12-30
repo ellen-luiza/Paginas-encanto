@@ -1157,6 +1157,14 @@ onhashchange = async () => {
   }
 };
 onhashchange();
+// Fallback de navegação do Calendário Mágico: funciona mesmo se o onclick inline não disparar.
+document.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button || !button.textContent.includes('Abrir calendário e mural')) return;
+  event.preventDefault();
+  if (location.hash === '#calendario') onhashchange();
+  else location.hash = 'calendario';
+});
 </script>
 
 

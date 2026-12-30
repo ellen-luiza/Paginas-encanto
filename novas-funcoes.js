@@ -108,6 +108,7 @@ window.PaginasExtras = (() => {
       ctx.run(ctx.db.from('encontro_votos').select('*'))
     ]);
     const nome=u=>profiles.find(p=>p.id===u)?.nome||'Integrante';
+    const pollById=Object.fromEntries(polls.map(p=>[p.id,p]));
     const renderMessage=m=>'<div class="c" data-message-id="'+m.id+'" style="margin:6px 0;padding:9px"><b>'+esc(nome(m.usuario))+'</b><small style="opacity:.7"> · '+dataHora(m.criado)+'</small><p style="margin:5px 0 0;white-space:pre-wrap">'+esc(m.mensagem)+'</p></div>';
     root.innerHTML='<button type="button" class="l" id="meet-back">← Voltar aos encontros</button><h2>☕ '+esc(ev.titulo)+'</h2><p>'+esc(ev.tipo||'Encontro literário')+' · '+dataHora(ev.data)+'</p><p>'+esc(ev.descricao||'')+'</p>'+
       '<section class="c"><h3>💬 Conversa ao vivo</h3><p>Converse com as integrantes durante o encontro.</p><div id="meet-messages" style="max-height:340px;overflow:auto">'+(msgs.map(renderMessage).join('')||'<p id="meet-empty">A conversa começa aqui. Mande a primeira mensagem! 💜</p>')+'</div><form id="meet-send"><textarea name="mensagem" maxlength="1200" rows="2" required placeholder="Escreva sua mensagem..."></textarea><button>Enviar mensagem ✨</button></form></section>'+
@@ -122,10 +123,23 @@ window.PaginasExtras = (() => {
     q('#meet-question').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget));await ctx.run(ctx.db.from('encontro_perguntas').insert({evento:+id,usuario:ctx.eu.id,pergunta:d.pergunta,capitulo:d.capitulo||null,anonima:e.currentTarget.elements.anonima.checked}));await encontroSala(id)};
     q('#meet-memory').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget));await ctx.run(ctx.db.from('encontro_memorias').insert({evento:+id,usuario:ctx.eu.id,texto:d.texto}));await encontroSala(id)};
     const chat=q('#meet-messages');
-    liveChannel=ctx.db.channel('encontro-chat-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'encontro_mensagens',filter:'evento=eq.'+id},payload=>{
-      const m=payload.new;if(!m||chat.querySelector('[data-message-id="'+m.id+'"]'))return;
-      q('#meet-empty')?.remove();chat.insertAdjacentHTML('beforeend',renderMessage(m));chat.scrollTop=chat.scrollHeight;
-    }).subscribe();
+    liveChannel=ctx.db.channel('encontro-chat-'+id)
+      .on('postgres_changes',{event:'INSERT',schema:'public',table:'encontro_mensagens',filter:'evento=eq.'+id},payload=>{
+        const m=payload.new;if(!m||chat.querySelector('[data-message-id="'+m.id+'"]'))return;
+        q('#meet-empty')?.remove();chat.insertAdjacentHTML('beforeend',renderMessage(m));chat.scrollTop=chat.scrollHeight;
+      })
+      .on('postgres_changes',{event:'*',schema:'public',table:'encontro_votos'},async()=>{
+        const fresh=await ctx.run(ctx.db.from('encontro_votos').select('*'));
+        root.querySelectorAll('[data-vote]').forEach(b=>{
+          const p=pollById[b.dataset.vote],op=Number(b.dataset.option);
+          if(!p)return;
+          const total=fresh.filter(v=>v.votacao===p.id&&v.opcao===op).length;
+          const mine=fresh.find(v=>v.votacao===p.id&&v.usuario===ctx.eu.id);
+          b.textContent=(p.opcoes[op]||'Opção')+' · '+total+' votos'+(mine?.opcao===op?' ✓':'');
+        });
+      })
+      .on('postgres_changes',{event:'INSERT',schema:'public',table:'encontro_votacoes',filter:'evento=eq.'+id},()=>encontroSala(id))
+      .subscribe();
   }
   async function alem(){
     root.innerHTML='<h2>✨ Além das Páginas</h2><p>Experiências interativas para transformar a leitura em aventura.</p>'+

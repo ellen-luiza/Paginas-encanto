@@ -50,7 +50,7 @@ function busca(){app.innerHTML=`<h2>Pesquisar 🔎</h2><form id="bs">${campo('q'
   let out='';for(const[nome,c,m]of fontes)for(const o of await run(c)){const[h,r]=m(o);out+=`<div class="c"><small>${nome}</small><br><a href="#${h}">${x(r)}</a></div>`}
   $('#rs').innerHTML=out||'<p>Nada encontrado.</p>'})}
 
-async function gestao(){const[ps,av,...tot]=await Promise.all([run(db.from('perfis').select().order('nome')),run(db.from('avisos').select().order('criado',{ascending:false}).limit(10)),...['posts','recados','livros','eventos'].map(async t=>(await db.from(t).select('*',{count:'exact',head:true})).count)]);
+async function gestao(){const[ps,av]=await Promise.all([run(db.from('perfis').select().order('nome')),run(db.from('avisos').select().order('criado',{ascending:false}).limit(10))]);const tot=await Promise.all(['posts','recados','livros','eventos'].map(async t=>{const r=await db.from(t).select('id',{count:'exact',head:true});return r.error?0:(r.count??0)}));
  const dono=eu.papel==='principal',m=ps.filter(p=>p.papel!=='principal');
  app.insertAdjacentHTML('beforeend',`<div class="c"><h3>Estatísticas</h3>${ps.filter(p=>p.status==='aprovado').length} integrantes · ${ps.filter(p=>p.status==='pendente').length} pendentes · ${tot[0]} publicações · ${tot[1]} recados · ${tot[2]} livros · ${tot[3]} eventos</div>`
  +gaveta('Destacar comunicados',av.map(a=>`<p>${x(a.titulo)} <button class="l" data-d="${a.id}">${a.destaque?'Remover destaque':'Destacar'}</button></p>`).join(''))

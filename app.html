@@ -582,7 +582,7 @@ body.menu-aberto .mimo{display:none!important}
 </style>
 </head><body><div id="m" role="status"></div><nav></nav><main>Abrindo o livro… 🦋</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script><script src="parte1.js?v=20261230-campos-visiveis"></script><script src="parte2.js?v=20261230-encontro-sala-fix"></script><script src="parte3.js?v=20261230-capas-sem-troca-automatica-2"></script><script src="parte4.js"></script><script src="calendario-magico.js?v=20261230-calendario-forcado-home"></script>
+<script src="config.js"></script><script src="parte1.js?v=20261230-campos-visiveis"></script><script src="parte2.js?v=20261230-encontro-sala-fix"></script><script src="parte3.js?v=20261230-capas-sem-troca-automatica-2"></script><script src="parte4.js"></script><script src="calendario-magico.js?v=20261230-aniversarios-home-2"></script>
 <script>
 let db, eu=null;
 const $=s=>document.querySelector(s), app=$('main');
@@ -669,7 +669,7 @@ async function rota(){const[h,id]=location.hash.slice(1).split('/');
  if(eu&&eu.status==='aprovado'&&!document.getElementById('cm-home')){
   const card=document.createElement('section');card.id='cm-home';card.style.cssText='display:block;margin:18px 0;padding:18px;background:linear-gradient(135deg,#f5e9ff,#fff4e8);border:2px solid #e5d5ef;border-radius:24px;box-shadow:0 5px 0 #eaddec';
   card.innerHTML='<div style="display:flex;align-items:center;gap:12px"><img src="lexy-estrela.jpg" alt="Lexy" style="width:76px;height:76px;object-fit:contain;border-radius:18px"><div><h2 style="margin:0;color:#63466d">🗓️ Calendário Mágico</h2><p style="margin:4px 0;color:#806b78">Feriados, aniversários, encontros e surpresas da Lexy.</p></div></div><div style="margin:12px 0;color:#684f68">🎆 Ano Novo · 🐰 Páscoa · 🎄 Natal · 🎂 Aniversários do clube</div><button type="button" onclick="location.hash=\'calendario\'" style="width:100%">Abrir calendário e mural ✨</button>';
-  app.appendChild(card);try{window.CalendarioMagico?.home(db)}catch(err){console.warn('Calendário da página inicial:',err)}
+  app.appendChild(card);try{window.CalendarioMagico?.home(db,eu)}catch(err){console.warn('Calendário da página inicial:',err)}
  }
  const calendarioHome=document.getElementById('cm-home');if(calendarioHome)app.appendChild(calendarioHome);
  await vitrine();
@@ -679,7 +679,7 @@ async function inicio(){
  <div style="display:flex;align-items:center;gap:12px"><img src="lexy-estrela.jpg" alt="Lexy" style="width:76px;height:76px;object-fit:contain;border-radius:18px"><div><h2 style="margin:0;color:#63466d">🗓️ Calendário Mágico</h2><p style="margin:4px 0;color:#806b78">Feriados, aniversários, encontros e surpresas da Lexy.</p></div></div>
  <div id="cm-home-events" style="margin:12px 0;color:#684f68">🎆 Ano Novo · 🐰 Páscoa · 🎄 Natal · 🎂 Aniversários do clube</div>
  <button type="button" onclick="location.hash='calendario'" style="width:100%">Abrir calendário e mural ✨</button></section><div id="inicio-conteudo"><p>Carregando a biblioteca encantada…</p></div>`;
- try{window.CalendarioMagico?.home(db)}catch(e){console.warn('Calendário:',e)}
+ try{window.CalendarioMagico?.home(db,eu)}catch(e){console.warn('Calendário:',e)}
  const [nr,ar,er]=await Promise.allSettled([run(db.rpc('total')),run(db.from('avisos').select().order('criado',{ascending:false}).limit(5)),eu?run(db.from('perfis').select().neq('papel','integrante')):Promise.resolve([])]);
  const n=nr.status==='fulfilled'?nr.value:'—',av=ar.status==='fulfilled'?(ar.value||[]):[],eq=er.status==='fulfilled'?(er.value||[]):[];
  const alvo=document.getElementById('inicio-conteudo');if(!alvo)return;

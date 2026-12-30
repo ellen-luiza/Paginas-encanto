@@ -1135,6 +1135,9 @@ async function templates(){
 <script>
 /* Navegação consolidada: garante que os módulos estejam carregados antes de navegar. */
 onhashchange = async () => {
+  // Remove os rastros imediatamente ao sair de uma área; eles só voltam
+  // depois que a nova rota for carregada e procurar() confirmar o destino.
+  document.querySelectorAll('.mimo').forEach(e => e.remove());
   try {
     await rota();
     await procurar();

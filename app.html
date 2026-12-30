@@ -1268,21 +1268,52 @@ onhashchange();
  bursts.forEach(([x,y,delay],b)=>{const burst=document.createElement('div');burst.className='pe-ny-burst';burst.style.setProperty('--x',x+'%');burst.style.setProperty('--y',y+'%');burst.style.setProperty('--delay',delay+'s');burst.style.setProperty('--ring',colors[b%colors.length]);
   for(let i=0;i<18;i++){const p=document.createElement('i');p.className='pe-ny-spark';const angle=(Math.PI*2*i)/18,distance=48+(i%3)*13;p.style.setProperty('--dx',Math.cos(angle)*distance+'px');p.style.setProperty('--dy',Math.sin(angle)*distance+'px');p.style.setProperty('--c',colors[(i+b)%colors.length]);burst.append(p)}layer.append(burst)});
  document.body.append(layer);
- const faixa=document.createElement('button');faixa.type='button';faixa.id='pe-contagem-2027';faixa.textContent='✨ Contagem regressiva para 2027 · toque para ver ✨';faixa.setAttribute('aria-label','Abrir contagem regressiva para 2027');
+ const faixa=document.createElement('button');faixa.type='button';faixa.id='pe-contagem-2027';faixa.textContent='✨ Contagem regressiva para 2027 ✨';faixa.setAttribute('aria-label','Abrir contagem regressiva para 2027');
  const header=document.querySelector('header');if(header)header.insertAdjacentElement('afterend',faixa);else document.body.insertBefore(faixa,document.body.firstChild);
  const modal=document.createElement('div');modal.id='pe-count-modal';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Contagem regressiva para 2027');
  modal.innerHTML='<section class="pe-count-card"><button class="pe-count-close" type="button" aria-label="Fechar">×</button><p class="pe-count-kicker">Páginas &amp; Encantos apresenta</p><h2>Falta pouco para 2027!</h2><p class="pe-count-sub">A Lexy está de olho em cada segundinho…</p><div class="pe-count-lexy"><img src="lexy-estrela.jpg" alt="Lexy, a mascote do clube"><div class="pe-count-watch" aria-hidden="true"><span>2027</span></div></div><div class="pe-count-digits" aria-live="off"><div class="pe-count-unit"><b data-time="dias">00</b><small>dias</small></div><div class="pe-count-unit"><b data-time="horas">00</b><small>horas</small></div><div class="pe-count-unit"><b data-time="minutos">00</b><small>min</small></div><div class="pe-count-unit"><b data-time="segundos">00</b><small>seg</small></div></div><p class="pe-count-foot">✨ Um novo capítulo está prestes a começar. ✨</p></section>';
  document.body.append(modal);
  const card=modal.querySelector('.pe-count-card'),close=modal.querySelector('.pe-count-close');let timer=null;
  const alvo=new Date(2027,0,1,0,0,0,0).getTime();
- const atualizar=()=>{let restante=Math.max(0,alvo-Date.now());const d=Math.floor(restante/86400000);restante%=86400000;const h=Math.floor(restante/3600000);restante%=3600000;const m=Math.floor(restante/60000);const sec=Math.floor((restante%60000)/1000);modal.querySelector('[data-time="dias"]').textContent=String(d).padStart(2,'0');modal.querySelector('[data-time="horas"]').textContent=String(h).padStart(2,'0');modal.querySelector('[data-time="minutos"]').textContent=String(m).padStart(2,'0');modal.querySelector('[data-time="segundos"]').textContent=String(sec).padStart(2,'0');if(alvo-Date.now()<=0){modal.querySelector('h2').textContent='Feliz 2027!';modal.querySelector('.pe-count-sub').textContent='Um novo capítulo começou!';if(timer){clearInterval(timer);timer=null}}};
- const abrir=()=>{modal.classList.add('aberto');document.body.style.overflow='hidden';atualizar();if(!timer)timer=setInterval(atualizar,1000);close.focus()};
+ let festaMostrada=false;
+ const festa=document.createElement('div');festa.id='pe-festa-2027';festa.setAttribute('role','dialog');festa.setAttribute('aria-modal','true');festa.setAttribute('aria-label','Feliz Ano Novo 2027');
+ festa.innerHTML='<div class="pe-festa-cena"><div class="pe-festa-fogos" aria-hidden="true"></div><div class="pe-festa-conteudo"><img src="lexy-estrela.jpg" alt="Lexy comemorando o Ano Novo"><p class="pe-festa-kicker">Páginas &amp; Encantos</p><h1>FELIZ<br>ANO NOVO!</h1><strong>2027</strong><p>Que este novo capítulo seja cheio de magia, livros e sonhos realizados! ✨</p><button type="button" class="pe-festa-fechar">Continuar celebrando</button></div></div>';
+ document.body.append(festa);
+ const fogos=festa.querySelector('.pe-festa-fogos');
+ for(let n=0;n<16;n++){const b=document.createElement('i');b.className='pe-festa-burst';b.style.setProperty('--x',(5+(n*37)%90)+'%');b.style.setProperty('--y',(8+(n*23)%74)+'%');b.style.setProperty('--delay',(-((n*0.73)%5))+'s');b.style.setProperty('--scale',(0.65+(n%4)*0.22));for(let k=0;k<22;k++){const p=document.createElement('i');p.style.setProperty('--angle',(k*360/22)+'deg');p.style.setProperty('--dist',(65+(k%4)*19)+'px');b.append(p)}fogos.append(b)}
+ const celebrar=()=>{if(festaMostrada)return;festaMostrada=true;festa.classList.add('pe-festa-ativa');festa.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';if(timer){clearInterval(timer);timer=null}if(modal.classList.contains('aberto')){modal.classList.remove('aberto')}};
+ festa.querySelector('.pe-festa-fechar').addEventListener('click',()=>{festa.classList.remove('pe-festa-ativa');festa.setAttribute('aria-hidden','true');document.body.style.overflow=''});
+ const atualizar=()=>{let restante=Math.max(0,alvo-Date.now());const d=Math.floor(restante/86400000);restante%=86400000;const h=Math.floor(restante/3600000);restante%=3600000;const m=Math.floor(restante/60000);const sec=Math.floor((restante%60000)/1000);modal.querySelector('[data-time="dias"]').textContent=String(d).padStart(2,'0');modal.querySelector('[data-time="horas"]').textContent=String(h).padStart(2,'0');modal.querySelector('[data-time="minutos"]').textContent=String(m).padStart(2,'0');modal.querySelector('[data-time="segundos"]').textContent=String(sec).padStart(2,'0');if(Date.now()>=alvo){modal.querySelector('h2').textContent='Feliz 2027!';modal.querySelector('.pe-count-sub').textContent='Um novo capítulo começou!';celebrar()}};
+ const abrir=()=>{if(Date.now()>=alvo){celebrar();return}modal.classList.add('aberto');document.body.style.overflow='hidden';atualizar();if(!timer)timer=setInterval(atualizar,250);close.focus()};
  const fechar=()=>{modal.classList.remove('aberto');document.body.style.overflow='';if(timer){clearInterval(timer);timer=null}faixa.focus()};
  faixa.addEventListener('click',abrir);close.addEventListener('click',fechar);modal.addEventListener('click',e=>{if(e.target===modal)fechar()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('aberto'))fechar()});
  const atualizarVisibilidade=()=>{const estaNoPerfil=/^#p(?:\/|$)/.test(location.hash);layer.style.display=estaNoPerfil?'none':'';faixa.hidden=estaNoPerfil;if(estaNoPerfil&&modal.classList.contains('aberto'))fechar()};atualizarVisibilidade();window.addEventListener('hashchange',atualizarVisibilidade);
 })();
 </script>
-</body></html>
+
+<style id="pe-festa-2027-style">
+#pe-festa-2027{position:fixed;inset:0;z-index:100000;display:none;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#4c2c72 0%,#211432 55%,#100b20 100%);color:#fff}
+#pe-festa-2027.pe-festa-ativa{display:grid;place-items:center;animation:pe-festa-aparecer .8s ease both}
+.pe-festa-cena{position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:100dvh;overflow:hidden}
+.pe-festa-fogos{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.pe-festa-burst{position:absolute;left:var(--x);top:var(--y);width:8px;height:8px;transform:scale(var(--scale));animation:pe-festa-pisca 3.2s ease-in-out var(--delay) infinite}
+.pe-festa-burst>i{position:absolute;left:0;top:0;width:5px;height:13px;border-radius:8px;background:linear-gradient(#fff9d6,#f4c75b);box-shadow:0 0 12px #f9d9ff;transform:rotate(var(--angle)) translateY(calc(var(--dist)*-1));transform-origin:center 0;animation:pe-festa-raio 2.4s ease-out var(--delay) infinite}
+.pe-festa-burst:nth-child(3n)>i{background:linear-gradient(#fff,#e6c9ff);box-shadow:0 0 13px #d9b7ff}
+.pe-festa-burst:nth-child(3n+1)>i{background:linear-gradient(#fff,#f6aeca);box-shadow:0 0 13px #f6aeca}
+.pe-festa-conteudo{position:relative;z-index:2;width:min(620px,94vw);padding:20px 18px;text-align:center;display:flex;align-items:center;flex-direction:column;text-shadow:0 3px 18px #160b2c}
+.pe-festa-conteudo img{width:clamp(125px,25vw,205px);height:clamp(125px,25vw,205px);object-fit:contain;filter:drop-shadow(0 0 22px #f3d6ff);animation:pe-lexy-pula 1.6s ease-in-out infinite}
+.pe-festa-kicker{margin:3px 0 7px;color:#f9e9b9;font-size:.82rem;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+.pe-festa-conteudo h1{margin:0;font:900 clamp(2.5rem,10vw,5.8rem)/.92 Nunito,sans-serif;letter-spacing:.035em;color:#fff8d7;text-shadow:0 0 8px #fff,0 0 20px #e8c3ff,0 0 42px #d8a8ff,0 6px 0 #8a5db6;animation:pe-feliz-brilha 1.5s ease-in-out infinite alternate}
+.pe-festa-conteudo>strong{font:900 clamp(3.4rem,13vw,7rem)/1 'Young Serif',Georgia,serif;color:#f9d77c;text-shadow:0 0 10px #fff4b0,0 0 28px #ffd45a,0 5px 0 #966b39}
+.pe-festa-conteudo>p:not(.pe-festa-kicker){max-width:440px;margin:10px auto 16px;color:#fff5e8;font-size:clamp(.9rem,2.7vw,1.08rem)}
+.pe-festa-fechar{background:#fff3d4!important;color:#5a3a6b!important;border:2px solid #fff!important;box-shadow:0 4px 18px #e8c6ff55}
+@keyframes pe-festa-aparecer{from{opacity:0}to{opacity:1}}
+@keyframes pe-festa-raio{0%,100%{opacity:0;transform:rotate(var(--angle)) translateY(0) scale(.1)}18%{opacity:1}65%{opacity:.95;transform:rotate(var(--angle)) translateY(calc(var(--dist)*-1)) scale(1)}}
+@keyframes pe-festa-pisca{0%,100%{opacity:0}15%,70%{opacity:1}}
+@keyframes pe-feliz-brilha{from{filter:brightness(1);transform:scale(.98)}to{filter:brightness(1.45);transform:scale(1.035)}}
+@keyframes pe-lexy-pula{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){#pe-festa-2027 *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style></body></html>
 <style>
 /* Movimento dos universos do perfil: não desligar pela preferência global do aparelho */
 .profile-stage{--glow-a:#d8c4ff;--glow-b:#fff0d8}

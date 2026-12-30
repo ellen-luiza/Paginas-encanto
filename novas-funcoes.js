@@ -7,7 +7,7 @@ window.PaginasExtras = (() => {
   const q = s => root.querySelector(s);
   async function open(id, app, context) {
     ctx=context; root=app;
-    const pages = { conquistas, reacoes, teorias, lexy, portais, encontros, alem };
+    const pages = { conquistas, reacoes, teorias, lexy, portais, encontros, alem, passaporte, bau, reino, tribunal };
     try {
       if(id==='alem' && context.sub) await subAlem(context.sub);
       else if(id==='encontros' && context.sub) await encontroSala(context.sub);
@@ -188,5 +188,67 @@ window.PaginasExtras = (() => {
       root.querySelectorAll('[data-act="whatif-vote"]').forEach(b=>b.onclick=async()=>{await ctx.run(ctx.db.from('alternativa_votos').upsert({alternativa:+b.dataset.id,usuario:ctx.eu.id},{onConflict:'alternativa,usuario'}));alert('Voto registrado!')});
     }
   }
-  return { open, abrir:open, areas:['conquistas','reacoes','teorias','lexy','portais','encontros','alem'] };
+
+  async function passaporte(){
+    const [reads,events,reactions,stamps]=await Promise.all([
+      ctx.run(ctx.db.from('progresso').select('leitura').eq('usuario',ctx.eu.id).eq('pct',100)),
+      ctx.run(ctx.db.from('inscricoes').select('evento').eq('usuario',ctx.eu.id).eq('feito',true)),
+      ctx.run(ctx.db.from('reacoes').select('id').eq('usuario',ctx.eu.id)),
+      ctx.run(ctx.db.from('ganhas').select('conquista').eq('usuario',ctx.eu.id))
+    ]);
+    const nReads=new Set(reads.map(x=>x.leitura)).size,nEvents=events.length,nReactions=reactions.length,nBadges=stamps.length;
+    const defs=[
+      ['📖','Primeiro capítulo','Conclua sua primeira leitura.',nReads,1],
+      ['🌙','Viajante dos mundos','Conclua 3 leituras.',nReads,3],
+      ['🦋','Presença encantada','Participe de 1 encontro.',nEvents,1],
+      ['💌','Coração leitor','Registre 3 reações de leitura.',nReactions,3],
+      ['🏅','Colecionadora','Conquiste 3 medalhas do clube.',nBadges,3],
+      ['✨','Biblioteca viva','Conclua 5 leituras.',nReads,5]
+    ];
+    const earned=defs.filter(d=>d[3]>=d[4]).length;
+    root.innerHTML='<h2>🎟️ Passaporte Literário</h2><p>Seu passaporte de viagens por histórias, mundos e encontros. Cada conquista libera um carimbo especial!</p>'+
+      card('<div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>PASSAPORTE DE PÁGINAS &amp; ENCANTOS</b><span>🦋 ✨</span></div><h3>'+earned+' de '+defs.length+' carimbos conquistados</h3><progress max="'+defs.length+'" value="'+earned+'" style="width:100%"></progress><small>Continue lendo e participando para completar sua coleção.</small>')+
+      '<div class="tiles">'+defs.map(d=>'<div class="c" style="text-align:center;opacity:'+(d[3]>=d[4]?'1':'.72')+'"><div style="font-size:2.3rem">'+(d[3]>=d[4]?d[0]:'🔒')+'</div><b>'+esc(d[1])+'</b><p>'+esc(d[2])+'</p><small>'+(d[3]>=d[4]?'Carimbo conquistado!':'Progresso: '+Math.min(d[3],d[4])+'/'+d[4])+'</small></div>').join('')+'</div>';
+  }
+  async function bau(){
+    const [rows,found]=await Promise.all([
+      ctx.run(ctx.db.from('mimos').select('*').eq('ativo',true).order('criado',{ascending:false})),
+      ctx.run(ctx.db.from('achados').select('mimo,quando').eq('usuario',ctx.eu.id))
+    ]);
+    const eligible=rows.filter(m=>(!m.para||m.para===ctx.eu.id)&&(!m.vagas||found.filter(f=>f.mimo===m.id).length<m.vagas));
+    root.innerHTML='<h2>🎁 Baú Surpresa da Lexy</h2><div class="c" style="text-align:center"><img src="lexy-estrela.jpg" alt="Lexy" style="width:130px;height:130px;object-fit:contain"><h3>A Lexy preparou pequenos tesouros!</h3><p>Abra um presente disponível e descubra seu mimo. Cada surpresa pode ser resgatada uma única vez.</p></div>'+
+      (eligible.map(m=>{const mine=found.find(f=>f.mimo===m.id);return card('<h3>'+esc(m.icone||'🎁')+' '+esc(m.mensagem)+'</h3>'+(m.imagem?'<img src="'+esc(m.imagem)+'" alt="Mimo surpresa" style="max-width:100%;max-height:180px;object-fit:contain;border-radius:14px">':'')+(mine?'<p>✨ Você já encontrou este mimo em '+new Date(mine.quando).toLocaleDateString('pt-BR')+'.</p>':btn('Abrir meu presente 🎀','chest-open',m.id)))}).join('')||'<div class="c"><p>O baú está descansando por enquanto. A Lexy vai preparar novas surpresas! 💜</p></div>')+
+      '<p><b>Seus tesouros encontrados:</b> '+found.length+'</p>';
+    root.querySelectorAll('[data-act="chest-open"]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await ctx.run(ctx.db.from('achados').insert({mimo:+b.dataset.id,usuario:ctx.eu.id}));await bau()}catch(e){alert('Não foi possível abrir esse presente. Talvez ele já tenha sido resgatado ou encerrado.');b.disabled=false}});
+  }
+  async function reino(){
+    const [reads,events,reactions,votes,found]=await Promise.all([
+      ctx.run(ctx.db.from('progresso').select('leitura').eq('usuario',ctx.eu.id).eq('pct',100)),
+      ctx.run(ctx.db.from('inscricoes').select('evento').eq('usuario',ctx.eu.id).eq('feito',true)),
+      ctx.run(ctx.db.from('reacoes').select('id').eq('usuario',ctx.eu.id)),
+      ctx.run(ctx.db.from('tribunal_votos').select('caso').eq('usuario',ctx.eu.id)),
+      ctx.run(ctx.db.from('achados').select('id').eq('usuario',ctx.eu.id))
+    ]);
+    const r=new Set(reads.map(x=>x.leitura)).size,points=r*100+events.length*30+reactions.length*10+votes.length*5+found.length*20;
+    const levels=[['Visitante do Reino',0,'🌷'],['Aprendiz das Páginas',100,'📚'],['Exploradora de Mundos',250,'🗝️'],['Guardiã das Histórias',500,'🦋'],['Lenda de Páginas & Encantos',900,'👑']];
+    let level=levels[0];for(const l of levels)if(points>=l[1])level=l;
+    const next=levels.find(l=>l[1]>points),pct=next?Math.min(100,Math.round((points-level[1])/(next[1]-level[1])*100)):100;
+    root.innerHTML='<h2>🏰 Reino de Páginas &amp; Encantos</h2><div class="c" style="text-align:center;background:linear-gradient(135deg,#eee5fb,#fff0e8,#fff5d9)"><div style="font-size:3.5rem">🏰</div><h3>'+esc(level[0])+'</h3><p>Seu lugar neste reino cresce a cada aventura literária.</p><b style="font-size:1.8rem">'+points+' pontos mágicos</b><progress max="100" value="'+pct+'" style="width:100%"></progress><small>'+(next?(next[1]-points)+' pontos para '+esc(next[0]):'Você alcançou o título máximo!')+'</small></div>'+
+      '<div class="tiles">'+[['📖',r,'Leituras concluídas',100],['🦋',events.length,'Encontros realizados',30],['💌',reactions.length,'Reações registradas',10],['⚖️',votes.length,'Votos no tribunal',5],['🎁',found.length,'Tesouros encontrados',20]].map(v=>'<div><span>'+v[0]+'</span><b>'+v[1]+'</b><small>'+v[2]+'</small><small>+'+v[3]+' pontos cada</small></div>').join('')+'</div><p style="text-align:center">A cada participação, seu reino fica mais encantado. ✨</p>';
+  }
+  async function tribunal(){
+    const [cases,votes]=await Promise.all([
+      ctx.run(ctx.db.from('tribunal_casos').select('*').order('criado',{ascending:false})),
+      ctx.run(ctx.db.from('tribunal_votos').select('*'))
+    ]);
+    root.innerHTML='<h2>⚖️ Tribunal dos Personagens</h2><p>Um personagem está no banco dos réus! Leia a acusação e a defesa, depois dê seu veredito. Respeite os spoilers indicados.</p>'+
+      (cases.map(c=>{const v=votes.filter(z=>z.caso===c.id),mine=v.find(z=>z.usuario===ctx.eu.id),count=k=>v.filter(z=>z.veredito===k).length;return card('<small>'+esc(c.livro)+' · '+(c.status==='aberto'?'🟢 Julgamento aberto':'🔒 Julgamento encerrado')+'</small><h3>'+esc(c.titulo)+'</h3><h4>Réu: '+esc(c.personagem)+'</h4><p><b>Acusação:</b> '+esc(c.acusacao)+'</p><p><b>Defesa:</b> '+esc(c.defesa||'A defesa ainda não foi apresentada.')+'</p>'+(c.pergunta?'<p><b>Questão do júri:</b> '+esc(c.pergunta)+'</p>':'')+'<div class="tiles">'+[['culpado','⚖️ Culpado'],['inocente','🕊️ Inocente'],['inconclusivo','🔍 Inconclusivo']].map(([k,l])=>'<div><b>'+count(k)+'</b><small>'+l+'</small></div>').join('')+'</div>'+(c.status==='aberto'?'<form data-tribunal="'+c.id+'"><label>Seu veredito<select name="veredito"><option value="culpado">Culpado</option><option value="inocente">Inocente</option><option value="inconclusivo">Inconclusivo</option></select></label><label>Justificativa (opcional)<textarea name="justificativa" maxlength="800" placeholder="Apresente seus argumentos..."></textarea></label><button>'+(mine?'Atualizar meu voto':'Dar meu veredito')+'</button></form>':(mine?'<p>Seu veredito: '+esc(mine.veredito)+'</p>':'<p>Julgamento encerrado.</p>'))+(ctx.adm()?'<p>'+btn(c.status==='aberto'?'Encerrar julgamento':'Reabrir julgamento','court-toggle',c.id)+' '+btn('Excluir caso','court-delete',c.id)+'</p>':'') )}).join('')||'<div class="c"><p>O tribunal está vazio. A ADM ainda não abriu nenhum julgamento.</p></div>')+
+      (ctx.adm()?card('<h3>📜 Abrir novo julgamento</h3><form id="court-new"><label>Livro<input name="livro" required placeholder="Nome do livro"></label><label>Personagem no banco dos réus<input name="personagem" required></label><label>Título do caso<input name="titulo" required placeholder="O julgamento de..."></label><label>Acusação<textarea name="acusacao" required></textarea></label><label>Defesa<textarea name="defesa"></textarea></label><label>Questão para o júri<input name="pergunta"></label><button>Abrir julgamento</button></form>'):'');
+    root.querySelectorAll('[data-tribunal]').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));await ctx.run(ctx.db.from('tribunal_votos').upsert({caso:+f.dataset.tribunal,usuario:ctx.eu.id,...d},{onConflict:'caso,usuario'}));await tribunal()});
+    if(ctx.adm())q('#court-new').onsubmit=async e=>{e.preventDefault();await ctx.run(ctx.db.from('tribunal_casos').insert(Object.fromEntries(new FormData(e.currentTarget))));await tribunal()};
+    root.querySelectorAll('[data-act="court-toggle"]').forEach(b=>b.onclick=async()=>{const c=cases.find(v=>v.id===+b.dataset.id);await ctx.run(ctx.db.from('tribunal_casos').update({status:c.status==='aberto'?'encerrado':'aberto'}).eq('id',c.id));await tribunal()});
+    root.querySelectorAll('[data-act="court-delete"]').forEach(b=>b.onclick=async()=>{if(confirm('Excluir este julgamento e seus votos?')){await ctx.run(ctx.db.from('tribunal_casos').delete().eq('id',b.dataset.id));await tribunal()}});
+  }
+
+  return { open, abrir:open, areas:['conquistas','reacoes','teorias','lexy','portais','encontros','alem','passaporte','bau','reino','tribunal'] };
 })();

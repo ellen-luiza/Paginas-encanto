@@ -108,7 +108,14 @@
     };
     await carregarGaleria();
   }
-  function iniciarQuiz(){\n    respostas=[];etapa=0;personalidade=null;\n    const pool=[...bancoPerguntas];\n    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}\n    perguntasAtuais=pool.slice(0,8).map(q=>({...q,o:[...q.o].sort(()=>Math.random()-.5)}));\n    renderPergunta();\n  }\n  function renderPergunta(){
+  function iniciarQuiz(){
+    respostas=[];etapa=0;personalidade=null;
+    const pool=[...bancoPerguntas];
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+    perguntasAtuais=pool.slice(0,8).map(q=>({...q,o:[...q.o].sort(()=>Math.random()-.5)}));
+    renderPergunta();
+  }
+  function renderPergunta(){
     const wrap=host.querySelector('.bi-wrap');
     const q=perguntasAtuais[etapa], selected=respostas[etapa]?.choice;
     wrap.innerHTML='<section class="bi-hero"><div class="bi-kicker">BAILE DAS IDENTIDADES</div><h1>Descubra seu perfil literário</h1><p>Não existem respostas certas. Escolha o que combina mais com você.</p></section><section class="bi-panel"><div style="display:flex;justify-content:space-between;gap:8px"><b>Etapa '+(etapa+1)+' de '+perguntasAtuais.length+'</b><span class="bi-muted">'+Math.round((etapa/perguntas.length)*100)+'% concluído</span></div><div class="bi-progress"><span style="width:'+((etapa+1)/perguntas.length*100)+'%"></span></div><h2 style="font-size:1.2rem">'+esc(q.p)+'</h2><div>'+q.o.map((o,i)=>'<button type="button" class="bi-choice '+(selected===i?'selected':'')+'" data-bi-choice="'+i+'">'+esc(o[0])+'</button>').join('')+'</div><div class="bi-actions"><button type="button" class="l" id="bi-back" '+(etapa===0?'disabled':'')+'>Voltar</button><button type="button" id="bi-next" '+(selected==null?'disabled':'')+'>'+(etapa===perguntas.length-1?'Ver minha personalidade ✨':'Próxima pergunta')+'</button></div></section>';
@@ -157,7 +164,8 @@
         if(up.error)throw up.error;
         imagemAtual=db.storage.from('fotos').getPublicUrl(path).data.publicUrl;
       }
-      const dadosRegistro={nome:host.querySelector('#bi-name').value.trim(),reino:host.querySelector('#bi-realm').value.trim(),linhagem:host.querySelector('#bi-lineage').value.trim(),dom:host.querySelector('#bi-power').value.trim(),descricao:host.querySelector('#bi-description').value.trim(),numero:'PE-'+String(user.id).replace(/-/g,'').slice(-6).toUpperCase()};\n      const data={usuario:user.id,personagem:nome,obra:obra,personalidade:personalidade.nome,personalidade_slug:personalidade.slug,descricao:dadosRegistro.descricao||personalidade.descricao,frase:host.querySelector('#bi-phrase').value.trim()||personalidade.frase,template:modelo,imagem:imagemAtual,respostas:{quiz:respostas,registro:dadosRegistro},publico:host.querySelector('#bi-public').checked,atualizado:new Date().toISOString()};
+      const dadosRegistro={nome:host.querySelector('#bi-name').value.trim(),reino:host.querySelector('#bi-realm').value.trim(),linhagem:host.querySelector('#bi-lineage').value.trim(),dom:host.querySelector('#bi-power').value.trim(),descricao:host.querySelector('#bi-description').value.trim(),numero:'PE-'+String(user.id).replace(/-/g,'').slice(-6).toUpperCase()};
+      const data={usuario:user.id,personagem:nome,obra:obra,personalidade:personalidade.nome,personalidade_slug:personalidade.slug,descricao:dadosRegistro.descricao||personalidade.descricao,frase:host.querySelector('#bi-phrase').value.trim()||personalidade.frase,template:modelo,imagem:imagemAtual,respostas:{quiz:respostas,registro:dadosRegistro},publico:host.querySelector('#bi-public').checked,atualizado:new Date().toISOString()};
       const r=await db.from('identidades_literarias').upsert(data,{onConflict:'usuario'}).select('*').single();
       if(r.error)throw r.error;
       atual=r.data;await telaInicial();

@@ -125,7 +125,7 @@ window.PaginasExtras = (() => {
       if(ctx.adm())q('#portal-new').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget));for(const k of ['inicio','fim'])if(d[k])d[k]=new Date(d[k]).toISOString();else delete d[k];await ctx.run(ctx.db.from('portais').insert(d));await portais()};
     };
     const openPortal=async(id)=>{
-      const p=rows.find(v=>v.id===id),m=mine.find(v=>v.portal===id);
+      const p=rows.find(v=>v.id===id);let m=mine.find(v=>v.portal===id);
       if(!p)return renderList();
       if(id===6){
         let unlocked=!!m,found=new Set(),busy=false;
@@ -148,7 +148,7 @@ window.PaginasExtras = (() => {
           q('#garden-back').onclick=renderList;
           root.querySelectorAll('[data-garden]').forEach(b=>b.onclick=()=>{found.add(b.dataset.garden);renderGarden()});
           root.querySelectorAll('[data-key-spot]').forEach(b=>b.onclick=async()=>{if(keyFound)return;const spot=Number(b.dataset.keySpot);if(spot!==keySpot){const feedback=q('#garden-key-feedback');if(feedback)feedback.textContent='Esse objeto guarda uma pequena lembrança, mas não é a chave… continue procurando! 🦋';b.disabled=true;b.textContent='✨ Já investigado';return}try{await ctx.run(ctx.db.from('ganhas').upsert({conquista:1,usuario:ctx.eu.id},{onConflict:'conquista,usuario'}));keyFound=true;alert('🗝️ Você encontrou a chave escondida! O Selo Chave do Jardim Secreto foi liberado no seu Passaporte Literário.');renderGarden()}catch(error){alert('A chave foi encontrada, mas não conseguimos registrar o selo agora. Tente novamente.');console.error(error)}});
-          q('#garden-finish')?.addEventListener('click',async()=>{if(busy||m)return;busy=true;const result=await ctx.run(ctx.db.from('portal_participacoes').insert({portal:id,usuario:ctx.eu.id,resposta:p.resposta,concluido:true}));if(result?.error){busy=false;alert('Não foi possível registrar sua conquista. Tente novamente.');return}mine.push({portal:id,resposta:p.resposta,concluido:true});alert('✨ Você conquistou: '+(p.recompensa||'uma lembrança mágica!'));renderGarden()});
+          q('#garden-finish')?.addEventListener('click',async()=>{if(busy||m)return;busy=true;const button=q('#garden-finish');if(button)button.disabled=true;try{await ctx.run(ctx.db.from('portal_participacoes').upsert({portal:id,usuario:ctx.eu.id,resposta:p.resposta,concluido:true},{onConflict:'portal,usuario'}));m={portal:id,resposta:p.resposta,concluido:true};const at=mine.findIndex(v=>v.portal===id);if(at>=0)mine[at]=m;else mine.push(m);alert('✨ Você conquistou: '+(p.recompensa||'uma lembrança mágica!'));renderGarden()}catch(error){busy=false;if(button)button.disabled=false;alert('Não foi possível registrar sua conquista. Tente novamente.');console.error(error)}});
         };
         if(m){found=new Set(['flower','fountain','book']);renderGarden();return}
         root.innerHTML='<button type="button" class="l" id="garden-back">← Voltar aos portais</button><section class="c" style="text-align:center;background:linear-gradient(145deg,#25183f,#49316b);color:#fff;border:1px solid #bda4e8"><div style="font-size:3.5rem">🌙🗝️✨</div><small>UMA PASSAGEM AGUARDA</small><h2 style="color:#fff">'+esc(p.titulo)+'</h2><div style="font-size:2.5rem">🐉</div><b>Lexy diz:</b><p>“Encontrei um portal adormecido. Ele só vai se abrir quando alguém decifrar o enigma. Você aceita o desafio?”</p><div style="font-size:2rem">🚪🔒</div></section>'+

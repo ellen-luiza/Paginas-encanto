@@ -342,7 +342,7 @@ async function enviar(file){if(file.size>5e6){aviso('A foto precisa ter até 5 M
 async function carregar(){const{data}=await db.auth.getSession();eu=null;
  if(data.session)eu=await run(db.from('perfis').select().eq('id',data.session.user.id).single())}
 function menu(){const ap=eu?.status==='aprovado';
- $('nav').innerHTML=[['','Início'],...(ap?[['templates','✨ Estúdio de Templates'],['integrantes','Integrantes'],['amizade','Mural da Amizade'],['votacoes','Votações'],['leituras','Leituras'],['estante','Estante'],['feed','Feed'],['eventos','Eventos'],['mimos','Rastros da Lexy'],['busca','Pesquisar'],['p/'+eu.id,'Meu perfil']]:[]),...(eu?[['notificacoes','🔔 Ativar notificações']]:[]),...(adm()?[['admin','Painel'],['avisos-push','Enviar notificações']]:[]),...(eu?[['sair','Sair']]:[['entrar','Entrar'],['inscrever','Inscrever-se']])]
+ $('nav').innerHTML=[['','Início'],['templates','✨ Estúdio de Templates'],...(ap?[['integrantes','Integrantes'],['amizade','Mural da Amizade'],['votacoes','Votações'],['leituras','Leituras'],['estante','Estante'],['feed','Feed'],['eventos','Eventos'],['mimos','Rastros da Lexy'],['busca','Pesquisar'],['p/'+eu.id,'Meu perfil']]:[]),...(eu?[['notificacoes','🔔 Ativar notificações']]:[]),...(adm()?[['admin','Painel'],['avisos-push','Enviar notificações']]:[]),...(eu?[['sair','Sair']]:[['entrar','Entrar'],['inscrever','Inscrever-se']])]
  .map(([h,t])=>`<button class="l" onclick="location.hash='${h}'">${t}</button>`).join('')}
 
 const VAPID_PUBLIC_KEY='BHizsHGwG06eTR82Bqet_S1_joge_xW01m1w1KwzjOAFP3y0F7Y1FNG-01SFWvIQezY_SZkf-8bfuGmMTuTV0g4';

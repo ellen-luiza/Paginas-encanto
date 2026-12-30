@@ -838,7 +838,8 @@ async function perfil(id){const p=await run(db.from('perfis').select().eq('id',i
  }
  selos(id);ligar(l);form('n',async d=>{await run(db.from('recados').insert({mural:id,texto:d.t}));rota()});
  if(meu)form('ed',async({arq,aniversario_publico,...d})=>{d.aniversario_publico=!!aniversario_publico;await run(db.from('perfis').update(d).eq('id',eu.id));if(arq.size)await enviar(arq);aviso('Perfil salvo');rota()})}
-async function painel(){let l=[];try{l=await run(db.from('perfis').select('*').order('criado',{ascending:false}))}catch(e){console.error('Falha ao carregar integrantes do painel',e);aviso('Não foi possível carregar a lista de integrantes. As ferramentas administrativas continuam disponíveis.')}
+async function painel(){let l=[],avisos=[];try{l=await run(db.from('perfis').select('*').order('criado',{ascending:false}))}catch(e){console.error('Falha ao carregar integrantes do painel',e);aviso('Não foi possível carregar a lista de integrantes. As ferramentas administrativas continuam disponíveis.')}
+ try{avisos=await run(db.from('avisos').select().order('criado',{ascending:false}))}catch(e){console.error('Falha ao carregar comunicados',e);aviso('Não foi possível carregar os comunicados publicados.')}
  const integrantes=l.filter(p=>p.papel==='integrante');
  app.innerHTML=`<h2>Painel administrativo</h2>
  <section class="c"><h3>Criação rápida</h3><p>Acesse as ferramentas para criar e organizar as atividades do clube.</p>
@@ -847,10 +848,14 @@ async function painel(){let l=[];try{l=await run(db.from('perfis').select('*').o
  <button type="button" class="l" onclick="location.hash='eventos'">✨ Criar evento ou desafio</button>
  <button type="button" class="l" onclick="location.hash='avisos-push'">📣 Enviar notificações</button></section>
  <form id="av" class="c">${campo('titulo','Título do comunicado')}<textarea name="texto" aria-label="Texto" required></textarea><button>Publicar comunicado</button></form>
+ <section class="c"><h3>Comunicados publicados</h3>
+ ${avisos.length?avisos.map(a=>`<article class="c" id="aviso-admin-${x(a.id)}"><h3>${x(a.titulo)}</h3><p style="white-space:pre-wrap">${x(a.texto)}</p><button type="button" class="l" data-editar-aviso="${x(a.id)}">✏️ Editar comunicado</button></article>`).join(''):'<p>Nenhum comunicado publicado ainda.</p>'}
+ </section>
  <section class="c"><h3>Aprovar integrantes</h3><p>Solicitações recebidas para entrar no clube.</p>
  ${integrantes.length?integrantes.map(p=>`<div class="c">${img(p)}<b>${x(p.nome)}</b> @${x(p.usuario)}: ${p.status}<p><b>Inscrição:</b> ${x(p.tipo_inscricao||'Participante do clube')}<br><b>Nascimento:</b> ${x(p.data_nascimento||'Não informado')} · ${x(p.idade)} anos<br><b>Cidade:</b> ${x(p.cidade)}<br><b>Gêneros:</b> ${x(p.generos)}<br><b>Livro favorito:</b> ${x(p.livro)}<br><b>Apresentação:</b> ${x(p.bio)}<br><b>Motivo:</b> ${x(p.motivo)}<br><b>Redes:</b> ${x(p.redes)}<br><b>Links dos livros:</b> ${x(p.links_livros)}<br><b>Aceitou as regras:</b> ${p.aceite_regras?'Sim':'Verificar'}</p><button data-q="${p.id}" data-s="aprovado">${p.status==='aprovado'?'Manter aprovada':'Aprovar'}</button> <button class="l" data-q="${p.id}" data-s="recusado">${p.status==='aprovado'?'Suspender':'Recusar'}</button></div>`).join(''):'<p>Nenhuma solicitação de integrante cadastrada no momento.</p>'}
  </section>`;
  app.querySelectorAll('[data-q]').forEach(b=>b.onclick=async()=>{await run(db.rpc('avaliar',{quem:b.dataset.q,novo:b.dataset.s}));rota()});
+ app.querySelectorAll('[data-editar-aviso]').forEach(b=>b.onclick=()=>{const a=avisos.find(item=>String(item.id)===b.dataset.editarAviso),card=document.getElementById('aviso-admin-'+b.dataset.editarAviso);if(!a||!card)return;const id='editar-aviso-'+a.id;card.innerHTML=`<form id="${id}">${campo('titulo','Título do comunicado',a.titulo)}<label>Texto do comunicado<textarea name="texto" required>${x(a.texto)}</textarea></label><button>Salvar alterações</button> <button type="button" class="l" onclick="rota()">Cancelar</button></form>`;form(id,async d=>{await run(db.from('avisos').update(d).eq('id',a.id));aviso('Comunicado atualizado');rota()})});
  form('av',async d=>{await run(db.from('avisos').insert(d));aviso('Comunicado publicado');rota()})}
 // visual novo, wishlist e recadinhos da Lexy
 const cab=document.createElement('header');

@@ -58,8 +58,16 @@
       let y=625;y=wrapText(row.obra,y,850,45,'30px Arial')+72;y=wrapText((perfis[row.personalidade_slug]||{}).nome||row.personalidade,y,900,64,'bold 52px Arial')+75;y=wrapText(row.personagem,y,900,58,'bold 43px Arial')+58;y=wrapText((perfis[row.personalidade_slug]||{}).tracos||'Identidade literária',y,900,42,'bold 27px Arial')+75;wrapText('“'+(row.frase||'Minha história ainda está sendo escrita.')+'”',y,820,48,'italic 32px Georgia');
       ctx.font='bold 22px Arial';ctx.fillText('MINHA HISTÓRIA, MEU UNIVERSO.',540,1250);
       const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw new Error('Não foi possível gerar a imagem.');const file=new File([blob],'minha-identidade-literaria.png',{type:'image/png'});
-      if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Minha identidade literária',text:'Meu cartão do Baile das Identidades — Páginas & Encantos'})}
-      else{const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='minha-identidade-literaria.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);alert('Imagem gerada! No iPhone, se ela abrir em outra aba, toque e segure a imagem para salvá-la em Fotos.')}
+      let compartilhado=false;
+      if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+        try{await navigator.share({files:[file],title:'Minha identidade literária',text:'Meu cartão do Baile das Identidades — Páginas & Encantos'});compartilhado=true}
+        catch(shareError){if(shareError.name==='AbortError')return;console.warn('Compartilhamento nativo indisponível:',shareError)}
+      }
+      if(!compartilhado){
+        const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='minha-identidade-literaria.png';a.style.display='none';document.body.appendChild(a);a.click();a.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),60000);
+        alert('Sua imagem foi preparada! Se o download não começar automaticamente, abra a imagem e use a opção Salvar imagem do navegador para guardá-la na galeria ou em Fotos.');
+      }
     }catch(e){if(e.name!=='AbortError'){console.error(e);alert('Não foi possível preparar a imagem. Tente novamente.')}}finally{if(btn){btn.disabled=false;btn.textContent='Salvar imagem 📸'}}
   }
   async function telaInicial(){

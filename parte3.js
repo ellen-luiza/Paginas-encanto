@@ -102,4 +102,31 @@ async function catalogo(){
   $('#catalogo-vazio').hidden=n>0;
  };
  $('#catalogo-q').oninput=filtrar;$('#catalogo-f').onchange=filtrar;
+ // Busca a capa original no Google Livros, priorizando o ISBN da edição cadastrada.
+ const normalizar=s=>(s||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const conferirCapa=async img=>{
+  const titulo=img.dataset.title,autor=img.dataset.author;
+  const isbn=img.dataset.isbn||((img.getAttribute('src')||'').match(/isbn[/=:]([0-9Xx-]{10,17})/)||[])[1]||'';
+  let q=isbn?'isbn:'+isbn.replace(/[^0-9Xx]/g,''):'intitle:"'+titulo+'" inauthor:"'+autor+'"';
+  try{
+   let resposta=await fetch('https://www.googleapis.com/books/v1/volumes?'+new URLSearchParams({q,langRestrict:'pt',maxResults:'8',printType:'books'}));
+   if(!resposta.ok)throw new Error('Busca de capas indisponível');
+   let dados=await resposta.json(),itens=dados.items||[];
+   if(!itens.length&&isbn){q='intitle:"'+titulo+'" inauthor:"'+autor+'"';resposta=await fetch('https://www.googleapis.com/books/v1/volumes?'+new URLSearchParams({q,langRestrict:'pt',maxResults:'8',printType:'books'}));if(resposta.ok){dados=await resposta.json();itens=dados.items||[]}}
+   const nt=normalizar(titulo),na=normalizar(autor);
+   const livro=itens.find(v=>{
+    const vi=v.volumeInfo||{},vt=normalizar(vi.title),va=normalizar((vi.authors||[]).join(' '));
+    const tituloCerto=vt===nt||vt.includes(nt)||nt.includes(vt);
+    const autorCerto=!na||va.includes(na)||na.split(' ').filter(p=>p.length>3).some(p=>va.includes(p));
+    const isbnCerto=!isbn||(vi.industryIdentifiers||[]).some(z=>z.identifier.replace(/[^0-9Xx]/g,'')===isbn.replace(/[^0-9Xx]/g,''));
+    return tituloCerto&&autorCerto&&isbnCerto&&vi.imageLinks;
+   });
+   if(livro){const capas=livro.volumeInfo.imageLinks;img.src=(capas.extraLarge||capas.large||capas.medium||capas.thumbnail||capas.smallThumbnail).replace(/^http:/,'https:')}
+  }catch(e){console.warn('Não foi possível localizar a capa original de '+titulo,e)}
+ };
+ const capas=[...app.querySelectorAll('.catalogo-capa')];
+ if('IntersectionObserver' in window){
+  const observador=new IntersectionObserver(entradas=>entradas.forEach(e=>{if(e.isIntersecting){observador.unobserve(e.target);conferirCapa(e.target)}}),{rootMargin:'350px'});
+  capas.forEach(img=>observador.observe(img));
+ }else capas.forEach(conferirCapa);
 }

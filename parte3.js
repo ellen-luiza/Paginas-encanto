@@ -24,6 +24,7 @@ document.head.insertAdjacentHTML('beforeend','<style>.voa{position:fixed;pointer
 async function depois(){const h=location.hash.slice(1).split('/')[0];
  if(recuperando)return novaSenha();
  if(eu?.status!=='aprovado')return;
+ if(h==='calendario'){if(!app.querySelector('.rosto'))app.insertAdjacentHTML('afterbegin','<img class="rosto" src="'+pose(h)+'" alt="Lexy">');return;}
  await run(db.rpc('fechar_votacoes'));await run(db.rpc('conferir'));
  const n=(await run(db.from('notificacoes').select('id').eq('lida',false))).length;
  $('#sino')?.remove();$('nav').insertAdjacentHTML('beforeend',`<button id="sino" class="l" aria-label="Notificações" onclick="location.hash='notas'">🔔 ${n||''}</button>`);

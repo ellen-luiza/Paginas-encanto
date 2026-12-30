@@ -383,7 +383,7 @@ async function rota(){const[h,id]=location.hash.slice(1).split('/');
  if(eu&&!eu.foto&&h!=='p'&&h!=='admin'&&h!=='notificacoes')return semFoto();
  if(h==='entrar')return entrar(); if(h==='inscrever')return inscrever();
  if(eu&&eu.status!=='aprovado')return app.innerHTML=`<img class="hero" src="lexy-sono.jpg" alt="Lexy dormindo"><div class="c"><h2>${eu.status==='pendente'?'Sua solicitação está pendente':'Sua solicitação foi recusada'}</h2><p>${eu.status==='pendente'?'A administração vai analisar. Volte em breve 💜':'Fale com a administração do clube.'}</p></div>`;
- if(eu){if(['conquistas','reacoes','teorias','lexy','portais','encontros','alem'].includes(h))return window.PaginasExtras?.abrir(h,app,{db,eu,adm,run,x,form,campo,area,sel,gaveta,sub:id})||aviso('Carregando as experiências…');if(h==='notas')return sininho();if(h==='busca')return busca();if(h==='catalogo')return catalogo();if(h==='boasvindas')return boasvindas();if(h==='feed')return feed();if(h==='eventos')return eventos();if(h==='mimos')return mimos();if(h==='avisos-push'&&adm())return painelPush();if(h==='notificacoes')return notificacoes();if(h==='votacoes')return votacoes();if(h==='leituras')return leituras(id);if(h==='estante')return estante(id);if(h==='integrantes')return integrantes();if(h==='amizade')return amizade();if(h==='p')return perfil(id);if(h==='admin'&&adm())return painel().then(gestao)}
+ if(eu){if(['conquistas','reacoes','teorias','lexy','portais','encontros','alem'].includes(h))return window.PaginasExtras?.abrir(h,app,{db,eu,adm,run,x,form,campo,area,sel,gaveta,sub:id})||aviso('Carregando as experiências…');if(h==='notas')return sininho();if(h==='busca')return busca();if(h==='catalogo')return catalogo();if(h==='livro')return detalheLivro(+id);if(h==='boasvindas')return boasvindas();if(h==='feed')return feed();if(h==='eventos')return eventos();if(h==='mimos')return mimos();if(h==='avisos-push'&&adm())return painelPush();if(h==='notificacoes')return notificacoes();if(h==='votacoes')return votacoes();if(h==='leituras')return leituras(id);if(h==='estante')return estante(id);if(h==='integrantes')return integrantes();if(h==='amizade')return amizade();if(h==='p')return perfil(id);if(h==='admin'&&adm())return painel().then(gestao)}
  return inicio().then(vitrine)}
 async function inicio(){const[n,av,eq]=await Promise.all([run(db.rpc('total')),run(db.from('avisos').select().order('criado',{ascending:false}).limit(5)),eu?run(db.from('perfis').select().neq('papel','integrante')):[]]);
  app.innerHTML=`<img class="hero" src="lexy-estrela.jpg" alt="Lexy, dragãozinha lilás do clube"><h1>Páginas &amp; Encantos 🦋</h1>
@@ -585,12 +585,49 @@ async function catalogo(){
  app.innerHTML='<h2>📚 Catálogo de livros</h2><p>Uma biblioteca de mundos mágicos, amores, mistérios e histórias para arrepiar. Escolha sua próxima leitura! 🦋</p>'+
  '<div class="c"><input id="catalogo-q" placeholder="Buscar por título ou autora..." aria-label="Buscar livros"><select id="catalogo-f" aria-label="Filtrar gênero"><option value="">Todos os gêneros</option><option>Fantasia</option><option>Romantasia</option><option>Romance</option><option>Suspense</option><option>Terror</option><option>Distopia</option><option>Outros</option></select><small>'+rows.length+' livros no catálogo</small></div>'+
  '<div id="catalogo-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px">'+
- rows.map(o=>'<article class="c catalogo-livro" data-title="'+x((o.titulo+' '+(o.autor||'')).toLowerCase())+'" data-genre="'+grupo(o.sinopse)+'" style="margin:0;min-width:0"><div style="display:flex;gap:12px;align-items:flex-start">'+
+ rows.map(o=>'<article class="c catalogo-livro" data-title="'+x((o.titulo+' '+(o.autor||'')).toLowerCase())+'" data-genre="'+grupo(o.sinopse)+'" style="margin:0;min-width:0;display:flex;flex-direction:column;gap:10px">'+
+ '<a href="#livro/'+o.id+'" style="display:block;color:inherit;text-decoration:none"><div style="display:flex;gap:12px;align-items:flex-start">'+
  (o.capa?'<img src="'+x(o.capa)+'" alt="Capa de '+x(o.titulo)+'" loading="lazy" style="width:94px;height:142px;object-fit:cover;border-radius:9px;box-shadow:0 4px 12px #49315a22;flex-shrink:0">':'')+
- '<div style="min-width:0"><small>'+grupo(o.sinopse)+'</small><h3 style="margin:5px 0">'+x(o.titulo)+'</h3><b>'+x(o.autor||'Autoria não informada')+'</b></div></div><p style="margin-top:12px">'+x(resumo(o.sinopse))+'</p></article>').join('')+
+ '<div style="min-width:0"><small>'+grupo(o.sinopse)+'</small><h3 style="margin:5px 0">'+x(o.titulo)+'</h3><b>'+x(o.autor||'Autoria não informada')+'</b></div></div><p style="margin-top:12px">'+x(resumo(o.sinopse))+'</p></a><a href="#livro/'+o.id+'" style="display:block;text-align:center;padding:9px 13px;border-radius:99px;background:#eee5f6;color:#60466d;font-weight:900;text-decoration:none">Ver detalhes e adicionar à estante ✨</a></article>').join('')+
  '</div><p id="catalogo-vazio" hidden>Nenhum livro encontrado com esse filtro.</p>';
  const filtrar=()=>{const q=$('#catalogo-q').value.toLowerCase(),g=$('#catalogo-f').value;let n=0;app.querySelectorAll('.catalogo-livro').forEach(el=>{const ok=el.dataset.title.includes(q)&&(!g||el.dataset.genre===g);el.hidden=!ok;if(ok)n++});$('#catalogo-vazio').hidden=n>0};
  $('#catalogo-q').oninput=filtrar;$('#catalogo-f').onchange=filtrar;
+}
+async function detalheLivro(id){
+ const book=await run(db.from('livros').select('id,titulo,autor,sinopse,capa').eq('id',id).single());
+ if(!book){app.innerHTML='<div class="c"><h2>Livro não encontrado</h2><a href="#catalogo">Voltar ao catálogo</a></div>';return}
+ const tag=(book.sinopse||'').match(/^\\[([^\\]]+)\\]/)?.[1]||'Livro';
+ const descricao=(book.sinopse||'').replace(/^\\[[^\\]]+\\]\\s*/,'');
+ const minhas=await run(db.from('estante').select('*').eq('usuario',eu.id).eq('titulo',book.titulo));
+ const mine=(minhas||[]).find(o=>(o.autor||'')===(book.autor||''))||null;
+ const todas=await run(db.from('estante').select('usuario,status,nota,resenha').eq('titulo',book.titulo));
+ const opinioes=(todas||[]).filter(o=>(o.autor||'')===(book.autor||'')&&String(o.resenha||'').trim());
+ const ids=[...new Set(opinioes.map(o=>o.usuario))];
+ const perfis=ids.length?await run(db.from('perfis').select('id,nome,usuario').in('id',ids)):[];
+ const nome=id=>(perfis||[]).find(p=>p.id===id)?.nome||'Leitora do clube';
+ app.innerHTML='<p><a href="#catalogo">← Voltar ao catálogo</a></p>'+
+ '<section class="c" style="padding:20px;background:linear-gradient(135deg,#fffaf0,#f4eafa);border:1px solid #e4d7ec">'+
+ '<div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">'+
+ (book.capa?'<img src="'+x(book.capa)+'" alt="Capa de '+x(book.titulo)+'" style="width:min(42%,190px);min-width:115px;max-height:285px;object-fit:cover;border-radius:13px;box-shadow:0 8px 20px #49315a25">':'')+
+ '<div style="flex:1;min-width:160px"><small>'+x(tag)+'</small><h2 style="margin:7px 0">'+x(book.titulo)+'</h2><b>'+x(book.autor||'Autoria não informada')+'</b><p style="margin-top:14px">'+x(descricao)+'</p>'+
+ (mine?'<p style="font-weight:900;color:#795b8b">💜 Este livro já está na sua estante · '+x(mine.status)+'</p>':'<p style="font-weight:900;color:#795b8b">✨ Ainda não está na sua estante</p>')+
+ '</div></div></section>'+
+ '<section class="c"><h2>📚 Minha estante</h2><p>Escolha como está sua leitura, dê uma nota e conte o que achou.</p>'+
+ '<form id="livro-estante">'+
+ sel('status','Status de leitura',[['Quero ler','Quero ler'],['Lendo','Estou lendo'],['Lidos','Já li']],mine?.status||'Quero ler')+
+ notas(mine?.nota)+
+ area('resenha','Sua opinião ou resenha',mine?.resenha||'')+
+ '<button type="submit">'+(mine?'Salvar alterações':'Adicionar à minha estante')+'</button></form></section>'+
+ '<section class="c"><h2>💬 Opiniões das leitoras</h2>'+
+ (opinioes.length?opinioes.map(o=>'<article style="padding:12px 0;border-bottom:1px dashed #e3d5e8"><b>'+x(nome(o.usuario))+'</b> · <small>'+x(o.status)+'</small><p style="margin:6px 0;color:#9b7a35">'+(o.nota?'⭐'.repeat(o.nota):'Sem avaliação')+'</p><p style="white-space:pre-wrap">'+x(o.resenha)+'</p></article>').join(''):'<p class="scrap-empty">Ainda não há opiniões publicadas sobre este livro. Seja a primeira! 🦋</p>')+
+ '</section>';
+ form('livro-estante',async d=>{
+  const dados={titulo:book.titulo,autor:book.autor,genero:tag,capa:book.capa,status:d.status,nota:d.nota?+d.nota:null,resenha:d.resenha||''};
+  if(mine)await run(db.from('estante').update(dados).eq('id',mine.id).eq('usuario',eu.id));
+  else await run(db.from('estante').insert(dados));
+  aviso('Livro salvo na sua estante! 💜');
+  detalheLivro(id);
+ });
 }
 </script>
 <script src="novas-funcoes.js"></script>

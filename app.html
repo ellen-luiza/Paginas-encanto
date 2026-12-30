@@ -1367,3 +1367,22 @@ onhashchange();
 .profile-stage .scene-poppy{animation:leaf-breeze 8s ease-in-out infinite alternate}
 .profile-stage .scene-panem{animation:city-breathe 7s ease-in-out infinite alternate}
 </style>
+
+<style id="pe-whatsapp-comunidade-style">
+#pe-whatsapp-comunidade{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:9998;display:flex;align-items:center;gap:9px;max-width:calc(100vw - 32px);padding:12px 17px;border:2px solid #fff;border-radius:999px;background:linear-gradient(135deg,#25d366,#159b50);color:#fff;text-decoration:none;font:900 .92rem Nunito,sans-serif;box-shadow:0 5px 18px #174b2c45;transition:transform .2s,box-shadow .2s}
+#pe-whatsapp-comunidade:hover{transform:translateY(-3px);box-shadow:0 8px 22px #174b2c55}
+#pe-whatsapp-comunidade .pe-wa-icon{display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;border:2px solid #fff;border-radius:50%;font-size:17px;line-height:1}
+#pe-whatsapp-comunidade .pe-wa-label{white-space:nowrap}
+@media(max-width:390px){#pe-whatsapp-comunidade{right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:11px 14px;font-size:.84rem}}
+@media(prefers-reduced-motion:reduce){#pe-whatsapp-comunidade{transition:none}}
+</style>
+<script id="pe-whatsapp-comunidade">
+(()=>{if(document.getElementById('pe-whatsapp-comunidade'))return;
+ const a=document.createElement('a');a.id='pe-whatsapp-comunidade';
+ a.href='https://chat.whatsapp.com/BliA79asEA80Y8qCIhVq8x';
+ a.target='_blank';a.rel='noopener noreferrer';
+ a.setAttribute('aria-label','Entrar na comunidade de avisos do Páginas & Encantos no WhatsApp');
+ a.innerHTML='<span class="pe-wa-icon" aria-hidden="true">◉</span><span class="pe-wa-label">Comunidade de avisos</span>';
+ document.body.append(a);
+})();
+</script>

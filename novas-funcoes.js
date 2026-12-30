@@ -155,31 +155,33 @@ window.PaginasExtras = (() => {
           {icon:'🚪',name:'Portão de hera',x:91,y:43,zoom:'92% 40%',clue:'O portão está fechado. Há um brilho dourado entre as folhas, mas não é a chave.'}
         ];
         const renderPortalDoor=()=>{
-          root.innerHTML='<style>'+
-            '@keyframes portalDoorLeft{0%{transform:rotateY(0deg)}100%{transform:rotateY(-82deg)}}'+
-            '@keyframes portalDoorRight{0%{transform:rotateY(0deg)}100%{transform:rotateY(82deg)}}'+
-            '@keyframes portalGlow{0%{opacity:.18;transform:scale(.72)}65%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}'+
-            '@keyframes portalButtonReveal{0%{opacity:0;transform:translateY(18px) scale(.86);filter:blur(5px)}70%{opacity:1;transform:translateY(-3px) scale(1.04);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}'+
-            '@keyframes portalStarPulse{0%,100%{transform:scale(.7) rotate(0deg);opacity:.65}50%{transform:scale(1.25) rotate(18deg);opacity:1}}'+
-            '#portal-door-left{animation:portalDoorLeft 1.65s cubic-bezier(.2,.75,.25,1) .25s forwards}'+
-            '#portal-door-right{animation:portalDoorRight 1.65s cubic-bezier(.2,.75,.25,1) .25s forwards}'+
-            '#portal-door-glow{animation:portalGlow 1.5s ease-out .55s both}'+
-            '#portal-door-star{animation:portalStarPulse 1.4s ease-in-out infinite}'+
-            '#enter-enchanted-garden{opacity:0;animation:portalButtonReveal .75s cubic-bezier(.2,.8,.2,1) 2.05s forwards}'+
-            '@media(prefers-reduced-motion:reduce){#portal-door-left{animation:portalDoorLeft .01s forwards}#portal-door-right{animation:portalDoorRight .01s forwards}#portal-door-glow{animation:none;opacity:1}#enter-enchanted-garden{animation:portalButtonReveal .01s 0s forwards}}'+
-            '</style>'+
-            '<button type="button" class="l" id="garden-back">← Voltar aos portais</button>'+
+          root.innerHTML='<button type="button" class="l" id="garden-back">← Voltar aos portais</button>'+
             '<section class="c" style="text-align:center;background:radial-gradient(circle at 50% 35%,#76549a,#241536 78%);color:#fff;border:1px solid #d8b8ef;padding:20px;overflow:hidden">'+
             '<div style="font-size:1.8rem">✨ 🦋 ✨</div><h2 style="color:#fff">O portal foi despertado!</h2><p>A resposta estava certa. As fechaduras mágicas se desfazem e a porta começa a se abrir…</p>'+
-            '<div style="perspective:900px;margin:22px auto;width:min(230px,75%);height:230px;position:relative;background:linear-gradient(135deg,#caa7e8,#51336f);border:7px solid #d9b9f0;border-radius:110px 110px 8px 8px;box-shadow:0 0 30px #d9aaff">'+
-            '<div id="portal-door-glow" style="position:absolute;inset:8px;background:radial-gradient(circle,#fff8ff 0%,#e7baff 20%,#a76bd0 48%,#39204f 82%);border-radius:100px 100px 0 0;opacity:.18;box-shadow:0 0 35px 12px #e8baff"></div>'+
-            '<div id="portal-door-left" style="position:absolute;z-index:2;top:0;bottom:0;left:0;width:50%;transform-origin:left center;background:linear-gradient(90deg,#9d79bb,#4d326b);border:3px solid #e8d2fa;border-radius:95px 0 0 0;box-shadow:inset -8px 0 12px #2b173d;backface-visibility:visible"></div>'+
-            '<div id="portal-door-right" style="position:absolute;z-index:2;top:0;bottom:0;right:0;width:50%;transform-origin:right center;background:linear-gradient(90deg,#4d326b,#9d79bb);border:3px solid #e8d2fa;border-radius:0 95px 0 0;box-shadow:inset 8px 0 12px #2b173d;backface-visibility:visible"></div>'+
-            '<div id="portal-door-star" style="position:absolute;z-index:3;inset:43% 0 auto;font-size:2rem;text-shadow:0 0 16px #fff">🌟</div></div>'+
+            '<div id="portal-door-frame" style="perspective:1000px;margin:22px auto;width:min(230px,75%);height:230px;position:relative;background:linear-gradient(135deg,#caa7e8,#51336f);border:7px solid #d9b9f0;border-radius:110px 110px 8px 8px;box-shadow:0 0 30px #d9aaff;overflow:visible">'+
+            '<div id="portal-door-glow" style="position:absolute;z-index:0;inset:8px;background:radial-gradient(circle,#fff 0%,#e7baff 20%,#a76bd0 48%,#39204f 82%);border-radius:100px 100px 0 0;opacity:.12;transform:scale(.7);transition:opacity 1.2s ease,transform 1.2s ease;box-shadow:0 0 35px 12px #e8baff"></div>'+
+            '<div id="portal-door-left" style="position:absolute;z-index:2;top:0;bottom:0;left:0;width:50%;transform-origin:left center;transform:rotateY(0deg);transition:transform 1.8s cubic-bezier(.18,.72,.22,1);background:linear-gradient(90deg,#b99bd0,#67477f);border:3px solid #f0ddff;border-radius:95px 0 0 0;box-shadow:inset -8px 0 12px #2b173d;backface-visibility:visible"></div>'+
+            '<div id="portal-door-right" style="position:absolute;z-index:2;top:0;bottom:0;right:0;width:50%;transform-origin:right center;transform:rotateY(0deg);transition:transform 1.8s cubic-bezier(.18,.72,.22,1);background:linear-gradient(90deg,#67477f,#b99bd0);border:3px solid #f0ddff;border-radius:0 95px 0 0;box-shadow:inset 8px 0 12px #2b173d;backface-visibility:visible"></div>'+
+            '<div id="portal-door-star" style="position:absolute;z-index:3;left:0;right:0;top:43%;font-size:2rem;text-shadow:0 0 16px #fff;transition:opacity .35s ease,transform .5s ease">🌟</div></div>'+
             '<p><b>Lexy:</b> “Venha! O caminho para o Jardim Encantado está aberto!”</p>'+
-            '<button type="button" class="l" id="enter-enchanted-garden" style="display:inline-block;background:#e7c9ff;color:#39204f;border:0;border-radius:25px;padding:13px 22px;font-weight:bold;box-shadow:0 0 18px #e8caff">Entrar no portal ✨</button></section>';
+            '<button type="button" class="l" id="enter-enchanted-garden" style="display:inline-block;opacity:0;transform:translateY(18px) scale(.88);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);background:#e7c9ff;color:#39204f;border:0;border-radius:25px;padding:13px 22px;font-weight:bold;box-shadow:0 0 18px #e8caff">Entrar no portal ✨</button></section>';
           q('#garden-back').onclick=renderList;
           q('#enter-enchanted-garden').onclick=()=>renderGarden();
+          const left=q('#portal-door-left'),right=q('#portal-door-right'),glow=q('#portal-door-glow'),star=q('#portal-door-star'),enter=q('#enter-enchanted-garden');
+          // Força o navegador a pintar a porta fechada antes de iniciar a abertura.
+          void left.offsetWidth;
+          setTimeout(()=>{
+            left.style.transform='rotateY(-88deg)';
+            right.style.transform='rotateY(88deg)';
+            glow.style.opacity='1';
+            glow.style.transform='scale(1.08)';
+            star.style.opacity='0';
+            star.style.transform='scale(1.8) rotate(35deg)';
+          },450);
+          setTimeout(()=>{
+            enter.style.opacity='1';
+            enter.style.transform='translateY(0) scale(1)';
+          },2250);
         };
         const renderGarden=(spotIndex=null)=>{
           const explored=found.size;

@@ -1287,6 +1287,7 @@ onhashchange();
  const abrir=()=>{if(Date.now()>=alvo){celebrar();return}modal.classList.add('aberto');document.body.style.overflow='hidden';atualizar();if(!timer)timer=setInterval(atualizar,250);close.focus()};
  const fechar=()=>{modal.classList.remove('aberto');document.body.style.overflow='';if(timer){clearInterval(timer);timer=null}faixa.focus()};
  faixa.addEventListener('click',abrir);close.addEventListener('click',fechar);modal.addEventListener('click',e=>{if(e.target===modal)fechar()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('aberto'))fechar()});
+ if(!timer)timer=setInterval(atualizar,250);atualizar();
  const atualizarVisibilidade=()=>{const estaNoPerfil=/^#p(?:\/|$)/.test(location.hash);layer.style.display=estaNoPerfil?'none':'';faixa.hidden=estaNoPerfil;if(estaNoPerfil&&modal.classList.contains('aberto'))fechar()};atualizarVisibilidade();window.addEventListener('hashchange',atualizarVisibilidade);
 })();
 </script>

@@ -51,13 +51,14 @@ function busca(){app.innerHTML=`<h2>Pesquisar 🔎</h2><form id="bs">${campo('q'
   $('#rs').innerHTML=out||'<p>Nada encontrado.</p>'})}
 
 async function gestao(){const safe=async(q,fallback=[])=>{try{return await run(q)}catch(e){console.error('Falha ao carregar seção administrativa',e);return fallback}};const[ps,av]=await Promise.all([safe(db.from('perfis').select().order('nome')),safe(db.from('avisos').select().order('criado',{ascending:false}).limit(10))]);const tot=await Promise.all(['posts','recados','livros','eventos'].map(async t=>{try{const r=await db.from(t).select('id',{count:'exact',head:true});return r.error?0:(r.count??0)}catch(e){return 0}}));
- const dono=eu.papel==='principal',m=ps.filter(p=>p.papel!=='principal');
- app.insertAdjacentHTML('beforeend',`<div class="c"><h3>Estatísticas</h3>${ps.filter(p=>p.status==='aprovado').length} integrantes · ${ps.filter(p=>p.status==='pendente').length} pendentes · ${tot[0]} publicações · ${tot[1]} recados · ${tot[2]} livros · ${tot[3]} eventos</div>`
- +gaveta('Destacar comunicados',av.map(a=>`<p>${x(a.titulo)} <button class="l" data-d="${a.id}">${a.destaque?'Remover destaque':'Destacar'}</button></p>`).join(''))
+ const perfis=Array.isArray(ps)?ps:[],avisos=Array.isArray(av)?av:[];
+ const dono=eu.papel==='principal',m=perfis.filter(p=>p.papel!=='principal');
+ app.insertAdjacentHTML('beforeend',`<div class="c"><h3>Estatísticas</h3>${perfis.filter(p=>p.status==='aprovado').length} integrantes · ${perfis.filter(p=>p.status==='pendente').length} pendentes · ${tot[0]} publicações · ${tot[1]} recados · ${tot[2]} livros · ${tot[3]} eventos</div>`
+ +gaveta('Destacar comunicados',avisos.map(a=>`<p>${x(a.titulo)} <button class="l" data-d="${a.id}">${a.destaque?'Remover destaque':'Destacar'}</button></p>`).join(''))
  +gaveta('Gerenciar integrantes',m.map(p=>`<div class="c">${img(p)}<b>${x(p.nome)}</b> (${p.papel})${dono?sel('papel-'+p.id,'Papel',['integrante','moderador','admin'].map(t=>[t,t]),p.papel):''}${p.papel==='integrante'?`<br><button class="l" data-ed="${p.id}">Editar</button> <button class="l" data-rm="${p.id}">Remover</button>`:''}</div>`).join('')));
  const fim=async q=>{await run(q);location.hash='admin';rota().then(depois)};
  app.querySelectorAll('select[name^="papel-"]').forEach(s=>s.onchange=()=>fim(db.rpc('definir_papel',{quem:s.name.slice(6),novo:s.value})));
- acoes({d:id=>fim(db.from('avisos').update({destaque:!av.find(a=>a.id==id).destaque}).eq('id',id)),
+ acoes({d:id=>fim(db.from('avisos').update({destaque:!avisos.find(a=>a.id==id).destaque}).eq('id',id)),
   rm:(id,b)=>{if(b.textContent!=='Confirmar remoção')return b.textContent='Confirmar remoção';return fim(db.rpc('remover',{quem:id}))},
   ed:(id,b)=>{const p=m.find(p=>p.id===id);b.insertAdjacentHTML('beforebegin',`<form id="em">${campo('n','Nome',p.nome)}${campo('b','Biografia',p.bio,'text','')}<button>Salvar</button></form>`);form('em',d=>fim(db.rpc('editar_membro',{quem:id,...d})))}})}
 

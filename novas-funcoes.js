@@ -146,35 +146,35 @@ window.PaginasExtras = (() => {
           {icon:'🚪',name:'Portão coberto de hera',clue:'O portão está trancado por dentro. Talvez a chave que você procura abra uma passagem ainda mais secreta.'}
         ];
         const keySeed=String(ctx.eu.id||'leitora').split('').reduce((n,ch)=>(n*31+ch.charCodeAt(0))>>>0,7);
-        const keySpot=keySeed%keyObjects.length;
-        const renderGarden=()=>{
+        const keySpot=keySeed%6;
+        const gardenSpots=[
+          {icon:'🌳',name:'Árvore antiga',x:20,y:38,zoom:'20% 35%',clue:'No tronco há marcas de pequenas patinhas. Um bilhete diz: “Nem todo segredo está à vista.”'},
+          {icon:'🍄',name:'Cogumelos luminosos',x:12,y:69,zoom:'8% 75%',clue:'Sob os cogumelos só há orvalho brilhante e uma trilha de pó mágico.'},
+          {icon:'🏡',name:'Casinha das fadas',x:45,y:39,zoom:'48% 40%',clue:'A janela pisca em lilás. Parece que alguém passou por aqui, mas a chave não está na porta.'},
+          {icon:'🌉',name:'Ponte do lago',x:62,y:73,zoom:'62% 72%',clue:'Entre as tábuas da ponte há uma pequena inscrição: “Procure com carinho.”'},
+          {icon:'🏮',name:'Lanterna mágica',x:74,y:42,zoom:'76% 40%',clue:'A luz revela pegadas minúsculas que seguem em direção ao portão.'},
+          {icon:'🚪',name:'Portão de hera',x:91,y:43,zoom:'92% 40%',clue:'O portão está fechado. Há um brilho dourado entre as folhas, mas não é a chave.'}
+        ];
+        const renderGarden=(spotIndex=null)=>{
           const explored=found.size;
+          const selected=spotIndex===null?null:gardenSpots[spotIndex];
           root.innerHTML='<button type="button" class="l" id="garden-back">← Voltar aos portais</button>'+
-            '<section class="c" style="text-align:center;background:linear-gradient(155deg,#24163d,#4b326b 58%,#78609a);color:#fff;border:1px solid #cbb3ed;padding:20px;overflow:hidden"><div style="font-size:2.2rem">🌙 ✨ 🦋 ✨ 🌙</div><small style="letter-spacing:.16em">DO OUTRO LADO DO PORTAL</small><h2 style="color:#fff">🌿 O Jardim Encantado</h2><p>Uma trilha de pedrinhas atravessa o jardim. Ao fundo, uma casinha iluminada aparece entre árvores antigas, cogumelos e flores.</p><div style="font-size:2.7rem">🏡 🌳 🧚 🦋</div><p style="margin-bottom:0">🐉 <b>Lexy:</b> “A chave está escondida em algum cantinho deste jardim. Toque em tudo, investigue com atenção e não deixe nenhum segredo para trás!”</p></section>'+
-            '<section class="c" style="background:linear-gradient(180deg,#e9f5e7,#f5eafa);border:1px solid #c6b2dc;padding:14px"><div style="text-align:center;color:#49345e"><h3>🗺️ Explore cada cantinho</h3><p>Investigue os 12 lugares e objetos. Um deles guarda a chave secreta!</p><b data-garden-count>'+explored+' de 12 lugares investigados</b><progress max="12" value="'+explored+'" style="width:100%"></progress></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px">'+keyObjects.map((o,i)=>'<button type="button" class="l" data-key-spot="'+i+'" '+(found.has('spot-'+i)?'disabled':'')+' style="min-height:112px;padding:10px 4px;border:1px solid #c9b4dd;border-radius:16px;background:'+(found.has('spot-'+i)?'linear-gradient(145deg,#d9d1df,#eee8f1)':'linear-gradient(145deg,#fffdf5,#e9def7)')+';color:#49345e;box-shadow:0 3px 9px #44305a20"><span style="font-size:2rem">'+(found.has('spot-'+i)?'✨':o.icon)+'</span><br><b style="font-size:.78rem">'+esc(o.name)+'</b><br><small>'+(found.has('spot-'+i)?'Investigado':'Tocar para investigar')+'</small></button>').join('')+'</div><p id="garden-key-feedback" aria-live="polite" style="text-align:center;color:#49345e;margin:14px 0 0">🌸 A aventura começa! O que você vai investigar primeiro?</p></section>'+
+            '<section class="c" style="text-align:center;background:linear-gradient(145deg,#2b1945,#76549a);color:#fff;border:1px solid #d8b8ef;padding:16px"><div style="font-size:1.8rem">🦋 ✨ 🌙 ✨ 🦋</div><h2 style="color:#fff;margin:8px 0">🌿 O Jardim Encantado</h2><p style="margin:5px 0">Toque nos pontos brilhantes da imagem. Cada lugar abre uma visão aproximada para investigar.</p><b>🔎 ${explored} de 6 cantinhos explorados</b><progress max="6" value="${explored}" style="width:100%;accent-color:#d8a8ef"></progress></section>'+
+            (selected?'<section class="c" style="padding:12px;background:#f4eafa;border:1px solid #cdb4e2"><button type="button" class="l" id="garden-zoom-back">← Ver o jardim inteiro</button><h3 style="text-align:center;color:#4a315f">${selected.icon} ${esc(selected.name)}</h3><div style="height:250px;border-radius:16px;border:3px solid #c9a9df;background-image:url(https://ellen-luiza.github.io/Paginas-encanto/jardim-encantado.svg);background-size:280%;background-position:${selected.zoom};background-repeat:no-repeat;box-shadow:0 5px 18px #38224b33"></div><p id="garden-zoom-clue" style="text-align:center;color:#49345e">${found.has('spot-'+spotIndex)?esc(selected.clue):'Observe bem esta parte do jardim. Será que a chave está escondida aqui?'}</p><button type="button" class="l" id="garden-investigate" style="display:block;margin:10px auto;background:#6b4788;color:#fff;border-radius:24px;padding:12px 20px">${found.has('spot-'+spotIndex)?'Cantinho já investigado ✓':'Investigar este cantinho ✨'}</button></section>':'')+
+            '<section class="c" style="padding:10px;background:linear-gradient(180deg,#e9f5e7,#f5eafa);border:1px solid #c6b2dc"><div id="garden-map" style="position:relative;width:100%;aspect-ratio:3/2;overflow:hidden;border-radius:16px;border:2px solid #c9a9df;background:#302044"><img src="https://ellen-luiza.github.io/Paginas-encanto/jardim-encantado.svg" alt="Ilustração panorâmica do Jardim Encantado" style="width:100%;height:100%;object-fit:cover;display:block"/>${gardenSpots.map((o,i)=>'<button type="button" data-garden-spot="'+i+'" aria-label="Explorar '+esc(o.name)+'" style="position:absolute;left:'+o.x+'%;top:'+o.y+'%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;border:2px solid #fff;background:'+(found.has('spot-'+i)?'#8c76a5':'#713d9b')+';color:#fff;font-size:19px;box-shadow:0 0 0 5px #ead5ff88,0 2px 12px #1c102c99;cursor:pointer">'+(found.has('spot-'+i)?'✓':'⌕')+'</button>').join('')+'</div><p style="text-align:center;color:#49345e;margin:12px 0 4px">✨ Escolha um ponto na imagem para aproximar e investigar.</p></section>'+
             (keyFound?card('<div style="text-align:center;background:linear-gradient(145deg,#fff7d9,#f1e4ff);padding:16px;border-radius:16px"><div style="font-size:2.8rem">🗝️✨</div><h3>A chave foi encontrada!</h3><p>O selo especial já está guardado no seu Passaporte Literário. A Lexy está orgulhosa de você!</p><b>🏅 Chave da Câmara dos Segredos</b></div>'):'')+
-            (explored===12?card('<div style="text-align:center"><div style="font-size:2.5rem">🏆🌷</div><h3>Você explorou o jardim inteiro!</h3><p>Nenhum cantinho ficou sem investigação. A Lexy está muito orgulhosa da sua curiosidade!</p><button type="button" class="l" id="garden-finish" '+(m?'disabled':'')+'>'+(m?'Jornada concluída ✓':'Concluir aventura 🎀')+'</button></div>'):'');
+            (explored===6?card('<div style="text-align:center"><div style="font-size:2.5rem">🏆🌷</div><h3>Você explorou o jardim inteiro!</h3><p>Nenhum cantinho ficou sem investigação. A Lexy está muito orgulhosa!</p><button type="button" class="l" id="garden-finish" '+(m?'disabled':'')+'>'+(m?'Jornada concluída ✓':'Concluir aventura 🎀')+'</button></div>'):'');
           q('#garden-back').onclick=renderList;
-          root.querySelectorAll('[data-key-spot]').forEach(b=>b.onclick=async()=>{
-            const spot=Number(b.dataset.keySpot),item=keyObjects[spot];
-            found.add('spot-'+spot);
-            if(spot===keySpot){
-              try{
-                await ctx.run(ctx.db.from('ganhas').upsert({conquista:1,usuario:ctx.eu.id},{onConflict:'conquista,usuario'}));
-                keyFound=true;
-                renderGarden();
-                alert('🗝️ Você encontrou a chave escondida! O Selo Chave da Câmara dos Segredos foi liberado no seu Passaporte Literário. 💜');
-              }catch(error){found.delete('spot-'+spot);alert('A chave foi encontrada, mas não conseguimos registrar o selo agora. Tente novamente.');console.error(error)}
-            }else{
-              const feedback=q('#garden-key-feedback');
-              if(feedback)feedback.textContent=item.icon+' '+item.clue;
-              b.disabled=true;
-              b.innerHTML='<span style="font-size:2rem">✨</span><br><b style="font-size:.78rem">'+esc(item.name)+'</b><br><small>Investigado</small>';
-              b.style.background='linear-gradient(145deg,#d9d1df,#eee8f1)';
-              const progress=root.querySelector('progress');if(progress)progress.value=found.size;
-              const count=root.querySelector('[data-garden-count]');if(count)count.textContent=found.size+' de 12 lugares investigados';
-              if(found.size===12)renderGarden();
-            }
+          root.querySelectorAll('[data-garden-spot]').forEach(button=>button.onclick=()=>renderGarden(Number(button.dataset.gardenSpot)));
+          q('#garden-zoom-back')?.addEventListener('click',()=>renderGarden());
+          q('#garden-investigate')?.addEventListener('click',async()=>{
+            if(found.has('spot-'+spotIndex))return;
+            found.add('spot-'+spotIndex);
+            if(spotIndex===keySpot){
+              try{await ctx.run(ctx.db.from('ganhas').upsert({conquista:1,usuario:ctx.eu.id},{onConflict:'conquista,usuario'}));keyFound=true;alert('🗝️ Você encontrou a chave escondida! O selo foi liberado no seu Passaporte Literário. 💜');}
+              catch(error){found.delete('spot-'+spotIndex);alert('A chave foi encontrada, mas não conseguimos registrar o selo agora. Tente novamente.');console.error(error)}
+            }else{const clue=q('#garden-zoom-clue');if(clue)clue.textContent=selected.clue;}
+            renderGarden(spotIndex);
           });
           q('#garden-finish')?.addEventListener('click',async()=>{if(busy||m)return;busy=true;const button=q('#garden-finish');if(button)button.disabled=true;try{await ctx.run(ctx.db.from('portal_participacoes').upsert({portal:id,usuario:ctx.eu.id,resposta:p.resposta,concluido:true},{onConflict:'portal,usuario'}));m={portal:id,resposta:p.resposta,concluido:true};const at=mine.findIndex(v=>v.portal===id);if(at>=0)mine[at]=m;else mine.push(m);alert('✨ Você conquistou: '+(p.recompensa||'uma lembrança mágica!'));renderGarden()}catch(error){busy=false;if(button)button.disabled=false;alert('Não foi possível registrar sua conquista. Tente novamente.');console.error(error)}});
         };

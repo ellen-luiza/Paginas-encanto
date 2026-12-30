@@ -601,7 +601,7 @@ async function enviar(file){if(file.size>5e6){aviso('A foto precisa ter até 5 M
 async function carregar(){const{data}=await db.auth.getSession();eu=null;
  if(data.session)eu=await run(db.from('perfis').select().eq('id',data.session.user.id).single())}
 function menu(){const ap=eu?.status==='aprovado';
- $('nav').innerHTML=[['','Início'],['templates','✨ Estúdio de Templates'],...(ap?[['integrantes','Integrantes'],['amizade','Mural da Amizade'],['votacoes','Votações'],['leituras','Leituras'],['estante','Estante'],['feed','Feed'],['eventos','Eventos'],['calendario','🗓️ Calendário Mágico'],['encontros','☕ Encontros Literários'],['passaporte','🎟️ Passaporte Literário'],['bau','🎁 Baú da Lexy'],['portais','🪄 Portais Secretos'],['tribunal','⚖️ Tribunal dos Personagens'],['mimos','Rastros da Lexy'],['busca','Pesquisar'],['p/'+eu.id,'Meu perfil']]:[]),...(eu?[['notificacoes','🔔 Ativar notificações']]:[]),...(adm()?[['admin','Painel'],['avisos-push','Enviar notificações']]:[]),...(eu?[['sair','Sair']]:[['entrar','Entrar'],['inscrever','Inscrever-se']])]
+ $('nav').innerHTML=[['','Início'],['templates','✨ Estúdio de Templates'],...(ap?[['integrantes','Integrantes'],['amizade','Mural da Amizade'],['votacoes','Votações'],['leituras','Leituras'],['estante','Estante'],['feed','Feed'],['eventos','Eventos'],['calendario','🗓️ Calendário Mágico'],['encontros','☕ Encontros Literários'],['passaporte','🎟️ Passaporte Literário'],['bau','🎁 Baú da Lexy'],['portais','🪄 Portais Secretos'],['baile','🎭 Baile das Identidades'],['tribunal','⚖️ Tribunal dos Personagens'],['mimos','Rastros da Lexy'],['busca','Pesquisar'],['p/'+eu.id,'Meu perfil']]:[]),...(eu?[['notificacoes','🔔 Ativar notificações']]:[]),...(adm()?[['admin','Painel'],['avisos-push','Enviar notificações']]:[]),...(eu?[['sair','Sair']]:[['entrar','Entrar'],['inscrever','Inscrever-se']])]
  .map(([h,t])=>`<button class="l" onclick="location.hash='${h}'">${t}</button>`).join('')}
 
 const VAPID_PUBLIC_KEY='BHizsHGwG06eTR82Bqet_S1_joge_xW01m1w1KwzjOAFP3y0F7Y1FNG-01SFWvIQezY_SZkf-8bfuGmMTuTV0g4';
@@ -661,6 +661,7 @@ async function rota(){const[h,id]=location.hash.slice(1).split('/');
  if(h==='entrar')return entrar(); if(h==='inscrever')return inscrever();
  if(eu&&eu.status!=='aprovado')return app.innerHTML=`<img class="hero" src="lexy-sono.jpg" alt="Lexy dormindo"><div class="c"><h2>${eu.status==='pendente'?'Sua solicitação está pendente':'Sua solicitação foi recusada'}</h2><p>${eu.status==='pendente'?'A administração vai analisar. Volte em breve 💜':'Fale com a administração do clube.'}</p></div>`;
  if(h==='calendario'){if(!window.CalendarioMagico?.page){app.innerHTML='<section class="c"><h2>Calendário Mágico</h2><p>O calendário ainda está carregando. Atualize a página e tente novamente.</p></section>';return}return window.CalendarioMagico.page(db,eu,adm(),app)}
+ if(h==='baile'){if(!window.BaileIdentidades?.abrir){app.innerHTML='<section class="c"><h2>Baile das Identidades</h2><p>Esta experiência ainda está carregando. Atualize a página e tente novamente.</p></section>';return}return window.BaileIdentidades.abrir(db,eu,app)}
  if(eu&&!eu.foto&&h!=='p'&&h!=='admin'&&h!=='notificacoes'&&h!=='templates')return semFoto();
  if(h==='templates')return templates();
  if(eu){if(['conquistas','reacoes','teorias','lexy','portais','encontros','alem','passaporte','bau','reino','tribunal'].includes(h))return window.PaginasExtras?.abrir(h,app,{db,eu,adm,run,x,form,campo,area,sel,gaveta,sub:id})||aviso('Carregando as experiências…');if(h==='notas')return sininho();if(h==='busca')return busca();if(h==='catalogo')return catalogo();if(h==='templates')return templates();if(h==='livro')return detalheLivro(+id);if(h==='boasvindas')return boasvindas();if(h==='feed')return feed();if(h==='eventos')return eventos();if(h==='mimos')return mimos();if(h==='avisos-push'&&adm())return painelPush();if(h==='notificacoes')return notificacoes();if(h==='votacoes')return votacoes();if(h==='leituras')return leituras(id);if(h==='estante')return estante(id);if(h==='integrantes')return integrantes();if(h==='amizade')return amizade();if(h==='p')return perfil(id);if(h==='admin'&&adm())return painel().then(gestao)}
@@ -1138,6 +1139,7 @@ async function templates(){
 </script>
 
 <script src="novas-funcoes.js?v=20261230-sessao-portal-1"></script>
+<script src="baile-identidades.js?v=20261230-1"></script>
 <script>
 /* Navegação consolidada: garante que os módulos estejam carregados antes de navegar. */
 onhashchange = async () => {

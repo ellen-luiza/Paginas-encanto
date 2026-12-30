@@ -744,6 +744,8 @@ onhashchange();
 
 
 <style>
+#rodape-versao{max-width:820px;margin:24px auto 18px;padding:14px 16px;text-align:center;color:#927d88;font-size:.82rem}
+#rodape-versao strong{color:#765d83}
 #aviso-atualizacao{position:fixed;left:14px;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9999;max-width:520px;margin:auto;padding:17px 18px;background:#fffdf7;border:2px solid #d9c9f2;border-radius:22px;box-shadow:0 12px 38px #38243d30;color:#51354f}
 #aviso-atualizacao h2{font:800 1.15rem Nunito,sans-serif;margin:0 0 5px;color:#60446f}
 #aviso-atualizacao p{margin:0 0 12px;color:#806b78;font-size:.94rem}
@@ -751,14 +753,25 @@ onhashchange();
 #aviso-atualizacao button{flex:1;min-width:120px;padding:10px 14px}
 #aviso-atualizacao button.sec{background:#fff0df;border:1px solid #ead5bb;color:#684650}
 </style>
+<div id="rodape-versao" aria-live="polite">✨ Páginas &amp; Encantos · verificando versão… 🦋</div>
 <script>
 (async()=>{
  const chave='paginas-encantos-versao-vista';
  try{
-  const resposta=await fetch('./version.json?ver='+Date.now(),{cache:'no-store'});
-  if(!resposta.ok)return;
-  const info=await resposta.json(),versao=String(info.version||'');
+  let versao='',data='',mensagem='';
+  try{
+   const r=await fetch('https://api.github.com/repos/ellen-luiza/Paginas-encanto/commits/main',{cache:'no-store',headers:{'Accept':'application/vnd.github+json'}});
+   if(r.ok){const c=await r.json();versao=String(c.sha||'').slice(0,7);data=c.commit?.committer?.date||c.commit?.author?.date||'';mensagem=String(c.commit?.message||'').split('\\n')[0]}
+  }catch(_){}
+  if(!versao){
+   const r=await fetch('./version.json?ver='+Date.now(),{cache:'no-store'});
+   if(!r.ok)throw new Error('Versão indisponível');
+   const info=await r.json();versao=String(info.version||'');data=info.updated_at||'';mensagem=info.message||'';
+  }
   if(!versao)return;
+  const dataBonita=data?new Date(data).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
+  const rodape=document.getElementById('rodape-versao');
+  if(rodape)rodape.innerHTML='🦋 Páginas &amp; Encantos · <strong>versão '+versao+'</strong>'+(dataBonita?' · atualização de '+dataBonita:'')+(mensagem?' · '+mensagem.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch])):'');
   let anterior='';try{anterior=localStorage.getItem(chave)||''}catch{}
   if(anterior===versao)return;
   const mostrar=!!anterior;
@@ -766,11 +779,15 @@ onhashchange();
   if(!mostrar)return;
   const aviso=document.createElement('section');
   aviso.id='aviso-atualizacao';aviso.setAttribute('role','status');
-  aviso.innerHTML='<h2>✨ O Páginas & Encantos foi atualizado!</h2><p>A Lexy trouxe novidades e melhorias para o clube. Atualize a página para aproveitar a versão mais recente. 🦋</p><div class="acoes"><button type="button" id="confirmar-atualizacao">Atualizar agora</button><button type="button" class="sec" id="fechar-atualizacao">Depois</button></div>';
+  aviso.innerHTML='<h2>✨ O Páginas &amp; Encantos foi atualizado!</h2><p>A Lexy trouxe novidades e melhorias. A nova versão é <strong>'+versao+'</strong>. Toque em atualizar para abrir a versão mais recente. 🦋</p><div class="acoes"><button type="button" id="confirmar-atualizacao">Atualizar agora</button><button type="button" class="sec" id="fechar-atualizacao">Depois</button></div>';
   document.body.append(aviso);
-  document.getElementById('confirmar-atualizacao').onclick=()=>location.reload();
+  document.getElementById('confirmar-atualizacao').onclick=()=>{const u=new URL(location.href);u.searchParams.set('versao',versao);location.replace(u.href)};
   document.getElementById('fechar-atualizacao').onclick=()=>aviso.remove();
- }catch(erro){console.warn('Não foi possível verificar atualizações:',erro)}
+ }catch(erro){
+  console.warn('Não foi possível verificar atualizações:',erro);
+  const rodape=document.getElementById('rodape-versao');
+  if(rodape)rodape.textContent='✨ Páginas & Encantos · versão não verificada agora. 🦋';
+ }
 })();
 </script>
 </body></html>

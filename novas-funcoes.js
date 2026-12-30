@@ -127,7 +127,7 @@ window.PaginasExtras = (() => {
     const openPortal=async(id)=>{
       const p=rows.find(v=>v.id===id),m=mine.find(v=>v.portal===id);
       if(!p)return renderList();
-      if(id===5){
+      if(id===6){
         let unlocked=!!m,found=new Set(),busy=false;
         const keyRows=await ctx.run(ctx.db.from('ganhas').select('conquista').eq('usuario',ctx.eu.id).eq('conquista',1));
         let keyFound=keyRows.length>0;

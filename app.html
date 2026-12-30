@@ -380,7 +380,7 @@ async function rota(){const[h,id]=location.hash.slice(1).split('/');
  if(h==='sair'){await db.auth.signOut();eu=null;location.hash='';return}
  await carregar();menu();
  if(h==='templates')return templates();
- if(!eu&&h!==''&&h!=='entrar'&&h!=='inscrever'){
+ if(!eu&&h!=='entrar'&&h!=='inscrever'){
  location.hash='entrar';
  return;
 }

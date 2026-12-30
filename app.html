@@ -939,7 +939,7 @@ procurar=async()=>{document.querySelectorAll('.mimo').forEach(e=>e.remove());if(
   document.body.append(b)})};
 
 if(!URL_SB||!CHAVE)app.innerHTML='<img class="hero" src="lexy-capa.jpg" alt="Lexy"><h1>Quase pronto 🦋</h1><p>Falta ligar o banco: preencha o config.js (passos no banco.sql).</p>';
-else{db=supabase.createClient(URL_SB,CHAVE);db.auth.onAuthStateChange(e=>{if(e==='PASSWORD_RECOVERY'){recuperando=true;setTimeout(novaSenha,800)}});onhashchange=()=>rota().then(procurar).then(depois);onhashchange()}
+else{db=supabase.createClient(URL_SB,CHAVE);db.auth.onAuthStateChange(e=>{if(e==='PASSWORD_RECOVERY'){recuperando=true;setTimeout(novaSenha,800)}});onhashchange=()=>rota().then(procurar).then(depois)}
 </script><div id="ceu" aria-hidden="true"></div><script>
 for(let i=0;i<24;i++){
  const e=document.createElement('span'),w=18+Math.random()*18,c=['#a47be0','#ee86ae','#efbd2c'][i%3];
@@ -1131,7 +1131,7 @@ async function templates(){
 }
 </script>
 
-<script src="novas-funcoes.js?v=20261230-genero-ritmo-final-2"></script>
+<script src="novas-funcoes.js?v=20261230-genero-ritmo-final-3"></script>
 <script>
 /* Navegação consolidada: garante que os módulos estejam carregados antes de navegar. */
 onhashchange = async () => {

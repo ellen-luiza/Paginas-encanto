@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "updated_at": "2026-12-30",
-  "message": "Chat dos encontros fechado por padrão e aberto apenas pela ADM."
+  "message": "Sala interativa dos encontros conectada aos eventos e adicionada ao menu."
 }

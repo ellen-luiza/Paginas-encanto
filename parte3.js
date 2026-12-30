@@ -103,7 +103,7 @@ async function catalogo(){
  };
  $('#catalogo-q').oninput=filtrar;$('#catalogo-f').onchange=filtrar;
  // Busca a capa original no Google Livros, priorizando o ISBN da edição cadastrada.
- const normalizar=s=>(s||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const normalizar=s=>(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'');
  const conferirCapa=async img=>{
   const titulo=img.dataset.title,autor=img.dataset.author;
   const isbn=img.dataset.isbn||((img.getAttribute('src')||'').match(/isbn[/=:]([0-9Xx-]{10,17})/)||[])[1]||'';

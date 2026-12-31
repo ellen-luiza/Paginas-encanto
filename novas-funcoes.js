@@ -356,12 +356,12 @@ window.PaginasExtras = (() => {
       const normaliza=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
       const intensidadeAutomatica=b=>{
         const s=normaliza((b.sinopse||'')+' '+(b.titulo||''));
-        if(/terror|dark romance|18\+|credence|dracula|ghost story|hooked|it: a coisa|noite na taverna|homem de giz|iluminado|instituto|vilarejo|poltergeist|scarred|the predator|sweetest oblivion|twisted love|verity|suicidas|jantar secreto|dias perfeitos|uma vida pequena|nocticadia/.test(s))return 'muito-intensa';
-        if(/suspense|thriller|distopia|dark academia|fantasia sombria|guerra da papoula|paranormal|guerra dos mundos|quinta onda|morro dos ventos uivantes|cantiga dos passaros|amanhecer na colheita|conto da aia|historia secreta|babel|if we were villains| nona casa|imperio do vampiro|imperio dos malditos|alchemised/.test(s))return 'intensa';
+        if(/terror|18\+|credence|dracula|ghost story|hooked|it: a coisa|noite na taverna|homem de giz|iluminado|instituto|vilarejo|poltergeist|scarred|the predator|verity|suicidas|jantar secreto|dias perfeitos|uma vida pequena|nocticadia/.test(s))return 'muito-intensa';
+        if(/dark romance|sweetest oblivion|twisted love|suspense|thriller|distopia|dark academia|fantasia sombria|guerra da papoula|paranormal|guerra dos mundos|quinta onda|morro dos ventos uivantes|cantiga dos passaros|amanhecer na colheita|conto da aia|historia secreta|babel|if we were villains|nona casa|imperio do vampiro|imperio dos malditos|alchemised/.test(s))return 'intensa';
         if(/comedia romantica|romance jovem adulto|biblioteca dos sonhos secretos|pequena livraria dos sonhos|amor & gelato|amor por engano|apostando no amor|cafe da praia|teto para dois|melhor do que nos filmes|nada como nos filmes|heartstopper|jardim secreto|orgulho e preconceito|razao e sensibilidade|emma|jane eyre/.test(s))return 'leve';
         return 'moderada';
       };
-      const pendentes=books.filter(b=>!b.intensidade);
+      const pendentes=books.filter(b=>b.intensidade!==intensidadeAutomatica(b));
       for(const b of pendentes){
         const intensidade=intensidadeAutomatica(b);
         await ctx.run(ctx.db.from('livros').update({intensidade}).eq('id',b.id));

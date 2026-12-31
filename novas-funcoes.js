@@ -378,11 +378,18 @@ window.PaginasExtras = (() => {
         if(tag.includes('ficcao cientifica'))return 'ficcao-cientifica';
         if(tag.startsWith('paranormal'))return 'paranormal';
         if(tag.startsWith('classico'))return 'classico';
+        if(tag.startsWith('biografia')||tag.startsWith('historia'))return 'biografia-historia';
         if(tag.startsWith('drama'))return 'drama';
+        if(tag.startsWith('novela'))return 'novela';
+        if(tag.startsWith('poesia'))return 'poesia';
+        if(tag.startsWith('aventura'))return 'aventura';
+        if(tag.startsWith('autoajuda'))return 'autoajuda';
+        if(tag.startsWith('infantil'))return 'infantil';
+        if(tag.startsWith('religioso')||tag.startsWith('espiritual'))return 'religioso';
         if(tag.startsWith('ficcao'))return 'ficcao';
         return 'outros';
       };
-      const generos=[['fantasia','Fantasia'],['fantasia-epica','Fantasia épica'],['fantasia-sombria','Fantasia sombria'],['romantasia','Romantasia'],['dark-romance','Dark romance'],['dark-academia','Dark academia'],['romance','Romance'],['comedia-romantica','Comédia romântica'],['contemporaneo','Romance contemporâneo'],['historico','Romance histórico'],['romance-gotico','Romance gótico'],['new-adult','New adult'],['jovem-adulto','Jovem adulto'],['lgbtqia','Romance LGBTQIA+'],['suspense','Suspense e thriller'],['suspense-psicologico','Suspense psicológico'],['terror','Terror'],['terror-gotico','Terror gótico'],['distopia','Distopia'],['ficcao-cientifica','Ficção científica'],['paranormal','Paranormal'],['classico','Clássico'],['drama','Drama'],['ficcao','Ficção'],['outros','Outros']];
+      const generos=[['fantasia','Fantasia'],['fantasia-epica','Fantasia épica'],['fantasia-sombria','Fantasia sombria'],['romantasia','Romantasia'],['dark-romance','Dark romance'],['dark-academia','Dark academia'],['romance','Romance'],['comedia-romantica','Comédia romântica'],['contemporaneo','Romance contemporâneo'],['historico','Romance histórico'],['romance-gotico','Romance gótico'],['new-adult','New adult'],['jovem-adulto','Jovem adulto'],['lgbtqia','Romance LGBTQIA+'],['suspense','Suspense e thriller'],['suspense-psicologico','Suspense psicológico'],['terror','Terror'],['terror-gotico','Terror gótico'],['distopia','Distopia'],['ficcao-cientifica','Ficção científica'],['paranormal','Paranormal'],['classico','Clássico'],['biografia-historia','Biografia e história'],['drama','Drama'],['novela','Novela'],['poesia','Poesia'],['aventura','Aventura'],['autoajuda','Autoajuda e desenvolvimento pessoal'],['infantil','Infantil'],['religioso','Religioso e espiritual'],['ficcao','Ficção'],['outros','Outros']];
       root.innerHTML='<h2>📖 O Livro que Escolhe Você</h2><p>Escolha o gênero e a intensidade. A Lexy respeitará os dois filtros. 💜</p><form id="book-choice"><label>Gênero literário<select name="genero" required>'+generos.map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('')+'</select></label><label>Intensidade da leitura<select name="intensidade" required><option value="leve">🌷 Leve — tranquila e acolhedora</option><option value="moderada">🌙 Moderada — conflitos e emoções equilibrados</option><option value="intensa">🔥 Intensa — tensão e temas emocionalmente fortes</option><option value="muito-intensa">🖤 Muito intensa — conteúdo adulto ou perturbador</option></select></label><button>Deixar a Lexy escolher ✨</button></form>';
       q('#book-choice').onsubmit=e=>{
         e.preventDefault();
@@ -393,7 +400,7 @@ window.PaginasExtras = (() => {
           if(/18\+|dark romance|tortura|gore|violencia explicita|abuso|estupro/.test(t))return 4;
           if(/guerra|batalha|morte|perigo|brutal|sombr|violenc|sobreviv|confronto|trauma|assassin|sangue|terror|tensao/.test(t))return 3;
           if(/conflito|desafio|perda|segredo|relacionamento|mudanca|familia|escolha|drama/.test(t))return 2;
-          return 1;
+          return 2;
         };
         const alvo={'leve':1,'moderada':2,'intensa':3,'muito-intensa':4}[intensidade];
         const compativeis=pool.filter(b=>grau(b)===alvo);

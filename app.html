@@ -970,12 +970,20 @@ async function catalogo(){
  const rows=await run(db.from('livros').select('id,titulo,autor,sinopse,capa').order('titulo'));
  const grupo=s=>{
   const t=(s||'').match(/^\[([^\]]+)\]/)?.[1]?.toUpperCase()||'OUTROS';
+  if(t.includes('DARK ROMANCE'))return 'Dark romance';
+  if(t.includes('DARK ACADEMIA'))return 'Dark academia';
   if(t.includes('ROMANTASIA'))return 'Romantasia';
   if(t.includes('FANTASIA'))return 'Fantasia';
   if(t.includes('ROMANCE'))return 'Romance';
-  if(t.includes('SUSPENSE'))return 'Suspense';
-  if(t.includes('TERROR'))return 'Terror';
+  if(t.includes('SUSPENSE')||t.includes('THRILLER'))return 'Suspense e thriller';
+  if(t.includes('TERROR')||t.includes('HORROR'))return 'Terror';
   if(t.includes('DISTOPIA'))return 'Distopia';
+  if(t.includes('FICÇÃO CIENTÍFICA')||t.includes('FICCAO CIENTIFICA'))return 'Ficção científica';
+  if(t.includes('PARANORMAL'))return 'Paranormal';
+  if(t.includes('HISTÓRICO')||t.includes('HISTORICO'))return 'Romance histórico';
+  if(t.includes('YOUNG ADULT')||t.includes('JOVEM ADULTO'))return 'Jovem adulto';
+  if(t.includes('CONTEMPORÂNEO')||t.includes('CONTEMPORANEO'))return 'Romance contemporâneo';
+  if(t.includes('ACADEMIA'))return 'Dark academia';
   return 'Outros';
  };
  const resumo=s=>(s||'').replace(/^\[[^\]]+\]\s*/,'');
@@ -1014,7 +1022,7 @@ async function catalogo(){
   (o.capa?'<img src="'+x(o.capa)+'" alt="Capa de '+x(o.titulo)+'" loading="lazy" style="width:94px;height:142px;object-fit:cover;border-radius:9px;box-shadow:0 4px 12px #49315a22;flex-shrink:0">':'')+
   '<div style="min-width:0"><small>'+grupo(o.sinopse)+'</small><h3 style="margin:5px 0">'+x(o.titulo)+'</h3><b>'+x(o.autor||'Autoria não informada')+'</b></div></div><p style="margin-top:12px">'+x(resumo(o.sinopse))+'</p></a><a href="#livro/'+o.id+'" style="display:block;text-align:center;padding:9px 13px;border-radius:99px;background:#eee5f6;color:#60466d;font-weight:900;text-decoration:none">Ver detalhes e adicionar à estante ✨</a></article>';
  app.innerHTML='<h2>📚 Catálogo de livros</h2><p>As séries vêm primeiro, cada uma organizada na ordem de leitura. Depois ficam os livros avulsos. 🦋</p>'+
- '<div class="c"><input id="catalogo-q" placeholder="Buscar por título ou autora..." aria-label="Buscar livros"><select id="catalogo-f" aria-label="Filtrar gênero"><option value="">Todos os gêneros</option><option>Fantasia</option><option>Romantasia</option><option>Romance</option><option>Suspense</option><option>Terror</option><option>Distopia</option><option>Outros</option></select><small>'+rows.length+' livros no catálogo · '+blocos.length+' séries organizadas</small></div>'+
+ '<div class="c"><input id="catalogo-q" placeholder="Buscar por título ou autora..." aria-label="Buscar livros"><select id="catalogo-f" aria-label="Filtrar gênero"><option value="">Todos os gêneros</option><option>Fantasia</option><option>Romantasia</option><option>Romance</option><option>Dark romance</option><option>Dark academia</option><option>Romance contemporâneo</option><option>Romance histórico</option><option>Suspense e thriller</option><option>Terror</option><option>Distopia</option><option>Ficção científica</option><option>Paranormal</option><option>Jovem adulto</option><option>Outros</option></select><small>'+rows.length+' livros no catálogo · '+blocos.length+' séries organizadas</small></div>'+
  '<div id="catalogo-grid">'+blocos.map(s=>'<section class="catalogo-grupo" style="margin:18px 0"><h2 style="margin:8px 4px;color:#6a438f">'+x(s.nome)+'</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px">'+s.itens.map(card).join('')+'</div></section>').join('')+
  (avulsos.length?'<section class="catalogo-grupo" style="margin:22px 0"><h2 style="margin:8px 4px;color:#6a438f">📖 Livros avulsos</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px">'+avulsos.map(card).join('')+'</div></section>':'')+
  '</div><p id="catalogo-vazio" hidden>Nenhum livro encontrado com esse filtro.</p>';

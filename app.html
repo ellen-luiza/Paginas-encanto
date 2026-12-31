@@ -1017,9 +1017,21 @@ async function catalogo(){
   blocos.push({nome:s.nome,itens});
  }
  const avulsos=rows.filter(o=>!usados.has(o.id));
+ const capaFallback=o=>'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#e9def7"/><stop offset="1" stop-color="#f7dce8"/></linearGradient></defs><rect width="300" height="450" fill="url(#g)"/><path d="M20 20h260v410H20z" fill="none" stroke="#9b7caf" stroke-width="3"/><text x="150" y="190" text-anchor="middle" font-family="Georgia" font-size="22" fill="#60466d">'+String(o.titulo||'').replace(/[&<>]/g,' ') .slice(0,34)+'</text><text x="150" y="235" text-anchor="middle" font-family="Arial" font-size="13" fill="#806b83">PÁGINAS &amp; ENCANTOS</text></svg>');
+ const localizarCapas=async lista=>{
+  await Promise.all(lista.filter(o=>!o.capa).map(async o=>{
+   try{
+    const url='https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent('intitle:'+o.titulo+' inauthor:'+(o.autor||''))+'&maxResults=3&printType=books';
+    const res=await fetch(url);if(!res.ok)return;const data=await res.json();
+    const item=(data.items||[]).find(v=>v.volumeInfo?.imageLinks?.thumbnail||v.volumeInfo?.imageLinks?.smallThumbnail);
+    const raw=item?.volumeInfo?.imageLinks?.thumbnail||item?.volumeInfo?.imageLinks?.smallThumbnail;
+    if(raw){const img=raw.replace('http://','https://').replace('&edge=curl','');const el=app.querySelector('[data-cover-id="'+o.id+'"]');if(el){el.src=img;el.dataset.realCover='1'}}
+   }catch(e){console.warn('Não foi possível localizar a capa de '+o.titulo,e)}
+  }));
+ };
  const card=o=>'<article class="c catalogo-livro" data-title="'+x((o.titulo+' '+(o.autor||'')).toLowerCase())+'" data-genre="'+grupo(o.sinopse)+'" style="margin:0;min-width:0;display:flex;flex-direction:column;gap:10px">'+
   '<a href="#livro/'+o.id+'" style="display:block;color:inherit;text-decoration:none"><div style="display:flex;gap:12px;align-items:flex-start">'+
-  (o.capa?'<img src="'+x(o.capa)+'" alt="Capa de '+x(o.titulo)+'" loading="lazy" style="width:94px;height:142px;object-fit:cover;border-radius:9px;box-shadow:0 4px 12px #49315a22;flex-shrink:0">':'')+
+  '<img data-cover-id="'+o.id+'" src="'+x(o.capa||capaFallback(o))+'" alt="Capa de '+x(o.titulo)+'" loading="lazy" style="width:94px;height:142px;object-fit:cover;border-radius:9px;box-shadow:0 4px 12px #49315a22;flex-shrink:0">'+
   '<div style="min-width:0"><small>'+grupo(o.sinopse)+'</small><h3 style="margin:5px 0">'+x(o.titulo)+'</h3><b>'+x(o.autor||'Autoria não informada')+'</b></div></div><p style="margin-top:12px">'+x(resumo(o.sinopse))+'</p></a><a href="#livro/'+o.id+'" style="display:block;text-align:center;padding:9px 13px;border-radius:99px;background:#eee5f6;color:#60466d;font-weight:900;text-decoration:none">Ver detalhes e adicionar à estante ✨</a></article>';
  app.innerHTML='<h2>📚 Catálogo de livros</h2><p>As séries vêm primeiro, cada uma organizada na ordem de leitura. Depois ficam os livros avulsos. 🦋</p>'+
  '<div class="c"><input id="catalogo-q" placeholder="Buscar por título ou autora..." aria-label="Buscar livros"><select id="catalogo-f" aria-label="Filtrar gênero"><option value="">Todos os gêneros</option><option>Fantasia</option><option>Romantasia</option><option>Romance</option><option>Dark romance</option><option>Dark academia</option><option>Romance contemporâneo</option><option>Romance histórico</option><option>Suspense e thriller</option><option>Terror</option><option>Distopia</option><option>Ficção científica</option><option>Paranormal</option><option>Jovem adulto</option><option>Outros</option></select><small>'+rows.length+' livros no catálogo · '+blocos.length+' séries organizadas</small></div>'+
@@ -1033,6 +1045,7 @@ async function catalogo(){
   $('#catalogo-vazio').hidden=n>0;
  };
  $('#catalogo-q').oninput=filtrar;$('#catalogo-f').onchange=filtrar;
+ localizarCapas(rows);
 }
 async function detalheLivro(id){
  const book=await run(db.from('livros').select('id,titulo,autor,sinopse,capa').eq('id',id).single());
@@ -1049,7 +1062,7 @@ async function detalheLivro(id){
  app.innerHTML='<p><a href="#catalogo">← Voltar ao catálogo</a></p>'+
  '<section class="c" style="padding:20px;background:linear-gradient(135deg,#fffaf0,#f4eafa);border:1px solid #e4d7ec">'+
  '<div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">'+
- (book.capa?'<img src="'+x(book.capa)+'" alt="Capa de '+x(book.titulo)+'" style="width:min(42%,190px);min-width:115px;max-height:285px;object-fit:cover;border-radius:13px;box-shadow:0 8px 20px #49315a25">':'')+
+ '<img id="detalhe-livro-capa" src="'+x(book.capa||'')+'" alt="Capa de '+x(book.titulo)+'" style="width:min(42%,190px);min-width:115px;max-height:285px;object-fit:cover;border-radius:13px;box-shadow:0 8px 20px #49315a25">'+
  '<div style="flex:1;min-width:160px"><small>'+x(tag)+'</small><h2 style="margin:7px 0">'+x(book.titulo)+'</h2><b>'+x(book.autor||'Autoria não informada')+'</b><p style="margin-top:14px">'+x(descricao)+'</p>'+
  (mine?'<p style="font-weight:900;color:#795b8b">💜 Este livro já está na sua estante · '+x(mine.status)+'</p>':'<p style="font-weight:900;color:#795b8b">✨ Ainda não está na sua estante</p>')+
  '</div></div></section>'+
@@ -1062,6 +1075,11 @@ async function detalheLivro(id){
  '<section class="c"><h2>💬 Opiniões das leitoras</h2>'+
  (opinioes.length?opinioes.map(o=>'<article style="padding:12px 0;border-bottom:1px dashed #e3d5e8"><b>'+x(nome(o.usuario))+'</b> · <small>'+x(o.status)+'</small><p style="margin:6px 0;color:#9b7a35">'+(o.nota?'⭐'.repeat(o.nota):'Sem avaliação')+'</p><p style="white-space:pre-wrap">'+x(o.resenha)+'</p></article>').join(''):'<p class="scrap-empty">Ainda não há opiniões publicadas sobre este livro. Seja a primeira! 🦋</p>')+
  '</section>';
+ if(!book.capa){
+  const fallback='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450"><rect width="300" height="450" fill="#eadff5"/><rect x="18" y="18" width="264" height="414" fill="none" stroke="#9b7caf" stroke-width="3"/><text x="150" y="190" text-anchor="middle" font-family="Georgia" font-size="22" fill="#60466d">'+String(book.titulo||'').replace(/[&<>]/g,' ').slice(0,34)+'</text><text x="150" y="235" text-anchor="middle" font-family="Arial" font-size="13" fill="#806b83">PÁGINAS &amp; ENCANTOS</text></svg>');
+  const el=$('#detalhe-livro-capa');if(el)el.src=fallback;
+  try{const res=await fetch('https://www.googleapis.com/books/v1/volumes?q='+encodeURIComponent('intitle:'+book.titulo+' inauthor:'+(book.autor||''))+'&maxResults=3&printType=books');const data=await res.json();const item=(data.items||[]).find(v=>v.volumeInfo?.imageLinks?.thumbnail||v.volumeInfo?.imageLinks?.smallThumbnail);const raw=item?.volumeInfo?.imageLinks?.thumbnail||item?.volumeInfo?.imageLinks?.smallThumbnail;if(raw&&el)el.src=raw.replace('http://','https://').replace('&edge=curl','')}catch(e){console.warn('Capa não localizada',e)}
+ }
  form('livro-estante',async d=>{
   const dados={titulo:book.titulo,autor:book.autor,genero:tag,capa:book.capa,status:d.status,nota:d.nota?+d.nota:null,resenha:d.resenha||''};
   if(mine)await run(db.from('estante').update(dados).eq('id',mine.id).eq('usuario',eu.id));

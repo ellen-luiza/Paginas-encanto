@@ -467,7 +467,7 @@ window.PaginasExtras = (() => {
       const bookFor=a=>books.find(b=>normBook(b.titulo||b.nome)===normBook(a.livro))||books.find(b=>{const t=normBook(b.titulo||b.nome),q=normBook(a.livro);return q&&t&&(t.includes(q)||q.includes(t))});
       const coverFor=b=>{if(!b)return '';for(const k of ['capa','capa_url','imagem','imagem_url','cover','cover_url','url_capa','url_imagem','thumbnail','image','image_url']){const v=b[k];if(typeof v==='string'&&v.trim())return v.trim();if(v&&typeof v==='object'&&typeof v.url==='string')return v.url}return ''};
       const storyCard=a=>{
-        const count=votes.filter(v=>v.alternativa===a.id).length,liked=myVotes.some(v=>v.alternativa===a.id),cover=coverFor(bookFor(a));
+        const count=votes.filter(v=>v.alternativa===a.id).length,liked=myVotes.some(v=>v.usuario===ctx.eu.id&&v.alternativa===a.id),cover=a.capa_url||coverFor(bookFor(a));
         const art=cover?'<img src="'+esc(cover)+'" alt="Capa de '+esc(a.livro||'livro')+'">':'<span>✧</span><small>UMA OUTRA REALIDADE</small><b>'+esc(a.livro||'História alternativa')+'</b><i>✧ 🦋 ✧</i>';
         return '<article class="whatif-story"><div class="whatif-cover">'+art+'</div><div class="whatif-story-info"><small>UMA VERSÃO DE '+esc(a.livro||'')+'</small><h3>'+esc(a.prompt||'E se fosse diferente?')+'</h3><p>Por <b>'+esc(who(a.usuario))+'</b></p><div class="whatif-actions"><button type="button" data-read-story="'+a.id+'">📖 Abrir livro</button><button type="button" class="l" data-like-story="'+a.id+'">'+(liked?'💜 Curtido':'♡ Curtir')+' · '+count+'</button>'+(a.usuario===ctx.eu.id?'<button type="button" class="whatif-delete" data-delete-story="'+a.id+'">🗑️ Excluir</button>':'')+'</div></div></article>';
       };

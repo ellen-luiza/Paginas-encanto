@@ -355,16 +355,24 @@ window.PaginasExtras = (() => {
       const books=await ctx.run(ctx.db.from('livros').select('titulo,autor,sinopse'));
       const normaliza=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
       const generoDoLivro=s=>{
-        const tag=(s||'').match(/^\[([^\]]+)\]/)?.[1]||'';
-        const t=normaliza(tag.replace(/^genre\s+/i,''));
+        const tag=(s||'').match(/^\\[([^\\]]+)\\]/)?.[1]||'';
+        const t=normaliza(tag.replace(/^genre\\s+/i,''));
+        if(t.includes('dark romance'))return 'dark-romance';
+        if(t.includes('dark academia'))return 'dark-academia';
         if(t.startsWith('romantasia')||t.startsWith('fantasia romantica'))return 'romantasia';
         if(t.startsWith('fantasia'))return 'fantasia';
+        if(t.startsWith('romance historico')||t.startsWith('romance histórico'))return 'historico';
+        if(t.startsWith('romance contemporaneo')||t.startsWith('romance contemporâneo'))return 'contemporaneo';
         if(t.startsWith('romance'))return 'romance';
-        if(t.startsWith('suspense')||t.startsWith('terror / suspense'))return 'suspense';
-        if(t.startsWith('terror'))return 'terror';
+        if(t.startsWith('suspense')||t.startsWith('terror / suspense')||t.startsWith('thriller'))return 'suspense';
+        if(t.startsWith('terror')||t.startsWith('horror'))return 'terror';
+        if(t.startsWith('distopia'))return 'distopia';
+        if(t.startsWith('ficcao cientifica')||t.startsWith('ficção científica'))return 'ficcao-cientifica';
+        if(t.startsWith('paranormal'))return 'paranormal';
+        if(t.startsWith('jovem adulto')||t.startsWith('young adult'))return 'jovem-adulto';
         return 'outros';
       };
-      root.innerHTML='<h2>📖 O Livro que Escolhe Você</h2><p>Escolha o gênero e o ritmo da leitura. A Lexy só vai sortear livros da categoria escolhida. 💜</p><form id="book-choice"><label>Qual gênero você quer ler hoje?<select name="genero" required><option value="fantasia">Fantasia</option><option value="romantasia">Romantasia</option><option value="romance">Romance</option><option value="suspense">Suspense</option><option value="terror">Terror</option></select></label><label>Qual ritmo combina com você?<select name="ritmo" required><option value="leve">Leve</option><option value="intenso">Intenso</option><option value="reviravoltas">Cheio de reviravoltas</option></select></label><button>Deixar a Lexy escolher</button></form>';
+      root.innerHTML='<h2>📖 O Livro que Escolhe Você</h2><p>Escolha o gênero e o ritmo da leitura. A Lexy só vai sortear livros da categoria escolhida. 💜</p><form id="book-choice"><label>Qual gênero você quer ler hoje?<select name="genero" required><option value="fantasia">Fantasia</option><option value="romantasia">Romantasia</option><option value="romance">Romance</option><option value="dark-romance">Dark romance</option><option value="dark-academia">Dark academia</option><option value="contemporaneo">Romance contemporâneo</option><option value="historico">Romance histórico</option><option value="suspense">Suspense e thriller</option><option value="terror">Terror</option><option value="distopia">Distopia</option><option value="ficcao-cientifica">Ficção científica</option><option value="paranormal">Paranormal</option><option value="jovem-adulto">Jovem adulto</option></select></label><label>Qual ritmo combina com você?<select name="ritmo" required><option value="leve">Leve</option><option value="intenso">Intenso</option><option value="reviravoltas">Cheio de reviravoltas</option></select></label><button>Deixar a Lexy escolher</button></form>';
       q('#book-choice').onsubmit=e=>{
         e.preventDefault();
         const d=new FormData(e.currentTarget),genero=d.get('genero'),ritmo=d.get('ritmo');
@@ -378,7 +386,7 @@ window.PaginasExtras = (() => {
         const escolha=afinidade.length?afinidade:pool;
         const b=escolha[Math.floor(Math.random()*escolha.length)];
         root.querySelector('#book-result')?.remove();
-        const nomeGenero={fantasia:'Fantasia',romantasia:'Romantasia',romance:'Romance',suspense:'Suspense',terror:'Terror'}[genero];
+        const nomeGenero={fantasia:'Fantasia',romantasia:'Romantasia',romance:'Romance','dark-romance':'Dark romance','dark-academia':'Dark academia',contemporaneo:'Romance contemporâneo',historico:'Romance histórico',suspense:'Suspense e thriller',terror:'Terror',distopia:'Distopia','ficcao-cientifica':'Ficção científica',paranormal:'Paranormal','jovem-adulto':'Jovem adulto'}[genero];
         const nomeRitmo={leve:'Leve',intenso:'Intenso',reviravoltas:'Cheio de reviravoltas'}[ritmo];
         const resultado=b?'<h3>💜 A Lexy escolheu: '+esc(b.titulo)+'</h3><p>'+esc(b.autor||'')+'</p><p>'+esc((b.sinopse||'').replace(/^\[[^\]]+\]\s*/,''))+'</p><small>Gênero: '+nomeGenero+' · Ritmo: '+nomeRitmo+'</small>':'<h3>🐉 Ainda não encontrei livros de '+nomeGenero+'.</h3><p>Não vou indicar um livro de outro gênero. Avise a administração para cadastrar mais títulos nessa categoria.</p>';
         root.insertAdjacentHTML('beforeend',card(resultado).replace('<section class="c">','<section class="c" id="book-result">'));

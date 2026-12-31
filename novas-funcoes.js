@@ -352,10 +352,23 @@ window.PaginasExtras = (() => {
   }
   async function subAlem(kind){
     if(kind==='book'){
-      const books=await ctx.run(ctx.db.from('livros').select('id,titulo,autor,sinopse,intensidade').order('titulo'));
+      let books=await ctx.run(ctx.db.from('livros').select('id,titulo,autor,sinopse,intensidade').order('titulo'));
       const normaliza=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+      const intensidadeAutomatica=b=>{
+        const s=normaliza((b.sinopse||'')+' '+(b.titulo||''));
+        if(/terror|dark romance|18\+|credence|dracula|ghost story|hooked|it: a coisa|noite na taverna|homem de giz|iluminado|instituto|vilarejo|poltergeist|scarred|the predator|sweetest oblivion|twisted love|verity|suicidas|jantar secreto|dias perfeitos|uma vida pequena|nocticadia/.test(s))return 'muito-intensa';
+        if(/suspense|thriller|distopia|dark academia|fantasia sombria|guerra da papoula|paranormal|guerra dos mundos|quinta onda|morro dos ventos uivantes|cantiga dos passaros|amanhecer na colheita|conto da aia|historia secreta|babel|if we were villains| nona casa|imperio do vampiro|imperio dos malditos|alchemised/.test(s))return 'intensa';
+        if(/comedia romantica|romance jovem adulto|biblioteca dos sonhos secretos|pequena livraria dos sonhos|amor & gelato|amor por engano|apostando no amor|cafe da praia|teto para dois|melhor do que nos filmes|nada como nos filmes|heartstopper|jardim secreto|orgulho e preconceito|razao e sensibilidade|emma|jane eyre/.test(s))return 'leve';
+        return 'moderada';
+      };
+      const pendentes=books.filter(b=>!b.intensidade);
+      for(const b of pendentes){
+        const intensidade=intensidadeAutomatica(b);
+        await ctx.run(ctx.db.from('livros').update({intensidade}).eq('id',b.id));
+        b.intensidade=intensidade;
+      }
       const generoDoLivro=s=>{
-        const tag=normaliza((s||'').match(/^\[([^\]]+)\]/)?.[1]||'').replace(/^genre\\s+/,'');
+        const tag=normaliza((s||'').match(/^\[([^\]]+)\]/)?.[1]||'').replace(/^genre\s+/,'');
         if(tag.includes('dark romance'))return 'dark-romance';
         if(tag.includes('dark academia'))return 'dark-academia';
         if(tag.includes('fantasia sombria'))return 'fantasia-sombria';
@@ -392,9 +405,8 @@ window.PaginasExtras = (() => {
       };
       const generos=[['fantasia','Fantasia'],['fantasia-epica','Fantasia épica'],['fantasia-sombria','Fantasia sombria'],['romantasia','Romantasia'],['dark-romance','Dark romance'],['dark-academia','Dark academia'],['romance','Romance'],['comedia-romantica','Comédia romântica'],['contemporaneo','Romance contemporâneo'],['historico','Romance histórico'],['romance-gotico','Romance gótico'],['new-adult','New adult'],['jovem-adulto','Jovem adulto'],['lgbtqia','Romance LGBTQIA+'],['suspense','Suspense e thriller'],['suspense-psicologico','Suspense psicológico'],['terror','Terror'],['terror-gotico','Terror gótico'],['distopia','Distopia'],['ficcao-cientifica','Ficção científica'],['paranormal','Paranormal'],['classico','Clássico'],['biografia-historia','Biografia e história'],['drama','Drama'],['novela','Novela'],['poesia','Poesia'],['aventura','Aventura'],['autoajuda','Autoajuda e desenvolvimento pessoal'],['infantil','Infantil'],['religioso','Religioso e espiritual'],['ficcao','Ficção'],['outros','Outros']];
       const niveis=[['leve','🌷 Leve — tranquila e acolhedora'],['moderada','🌙 Moderada — conflitos e emoções equilibrados'],['intensa','🔥 Intensa — tensão e temas emocionalmente fortes'],['muito-intensa','🖤 Muito intensa — conteúdo adulto ou perturbador']];
-      root.innerHTML='<h2>📖 O Livro que Escolhe Você</h2><p>Escolha o gênero e a intensidade. A Lexy só indicará livros classificados pela administração. 💜</p><form id="book-choice"><label>Gênero literário<select name="genero" required>'+generos.map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('')+'</select></label><label>Intensidade da leitura<select name="intensidade" required>'+niveis.map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('')+'</select></label><button>Deixar a Lexy escolher ✨</button></form>';
-      if(ctx.adm())root.insertAdjacentHTML('beforeend',card('<h3>🛠️ Classificação de intensidade</h3><p>Classifique cada livro individualmente. Livros sem classificação não entram nas sugestões.</p><p><b>'+books.filter(b=>b.intensidade).length+' de '+books.length+'</b> livros classificados.</p><form id="book-intensity-admin"><label>Livro<select name="titulo" required><option value="">Escolha um livro</option>'+books.map(b=>'<option value="'+b.id+'">'+esc(b.titulo)+(b.intensidade?' — '+b.intensidade:' — não classificado')+'</option>').join('')+'</select></label><label>Intensidade<select name="intensidade" required>'+niveis.map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('')+'</select></label><button>Salvar classificação</button></form>'));
-      if(ctx.adm())q('#book-intensity-admin').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.currentTarget));await ctx.run(ctx.db.from('livros').update({intensidade:d.intensidade}).eq('id',Number(d.titulo)));await subAlem('book')};
+      root.innerHTML='<h2>📖 O Livro que Escolhe Você</h2><p>Escolha o gênero e a intensidade. A Lexy já organizou os livros do catálogo por intensidade para encontrar uma leitura que combine com seu momento. 💜 💜</p><form id="book-choice"><label>Gênero literário<select name="genero" required>'+generos.map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('')+'</select></label><label>Intensidade da leitura<select name="intensidade" required>'+niveis.map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('')+'</select></label><button>Deixar a Lexy escolher ✨</button></form>';
+
       q('#book-choice').onsubmit=e=>{
         e.preventDefault();
         const d=new FormData(e.currentTarget),genero=d.get('genero'),intensidade=d.get('intensidade');

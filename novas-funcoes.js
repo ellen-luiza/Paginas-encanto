@@ -355,7 +355,7 @@ window.PaginasExtras = (() => {
       const books=await ctx.run(ctx.db.from('livros').select('id,titulo,autor,sinopse,intensidade').order('titulo'));
       const normaliza=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
       const generoDoLivro=s=>{
-        const tag=normaliza((s||'').match(/^\\[([^\\]]+)\\]/)?.[1]||'').replace(/^genre\\s+/,'');
+        const tag=normaliza((s||'').match(/^\[([^\]]+)\]/)?.[1]||'').replace(/^genre\\s+/,'');
         if(tag.includes('dark romance'))return 'dark-romance';
         if(tag.includes('dark academia'))return 'dark-academia';
         if(tag.includes('fantasia sombria'))return 'fantasia-sombria';

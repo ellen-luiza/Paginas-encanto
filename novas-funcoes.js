@@ -403,7 +403,7 @@ window.PaginasExtras = (() => {
         const b=compativeis[Math.floor(Math.random()*compativeis.length)];
         root.querySelector('#book-result')?.remove();
         const nomeGenero=(generos.find(g=>g[0]===genero)||['','Outros'])[1],nomeIntensidade={leve:'Leve',moderada:'Moderada',intensa:'Intensa','muito-intensa':'Muito intensa'}[intensidade];
-        const resultado=b?'<h3>💜 A Lexy escolheu: '+esc(b.titulo)+'</h3><p>'+esc(b.autor||'')+'</p><p>'+esc((b.sinopse||'').replace(/^\\[[^\\]]+\\]\\s*/,''))+'</p><small>Gênero: '+nomeGenero+' · Intensidade: '+nomeIntensidade+'</small>':'<h3>🐉 Ainda não encontrei uma combinação.</h3><p>Não vou indicar livro de outro gênero ou intensidade. Ainda não há título cadastrado como <b>'+nomeGenero+'</b> com intensidade <b>'+nomeIntensidade+'</b>. Experimente outro nível ou avise a administração para ampliar essa categoria.</p>';
+        const resultado=b?'<h3>💜 A Lexy escolheu: '+esc(b.titulo)+'</h3><p>'+esc(b.autor||'')+'</p><p>'+esc((b.sinopse||'').replace(/^\[[^\]]+\]\s*/,''))+'</p><small>Gênero: '+nomeGenero+' · Intensidade: '+nomeIntensidade+'</small>':'<h3>🐉 Ainda não encontrei uma combinação.</h3><p>Não vou indicar livro de outro gênero ou intensidade. Ainda não há título cadastrado como <b>'+nomeGenero+'</b> com intensidade <b>'+nomeIntensidade+'</b>. Experimente outro nível ou avise a administração para ampliar essa categoria.</p>';
         root.insertAdjacentHTML('beforeend',card(resultado).replace('<section class="c">','<section class="c" id="book-result">'));
       };
       return;

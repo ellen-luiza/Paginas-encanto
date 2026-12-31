@@ -479,7 +479,7 @@ window.PaginasExtras = (() => {
         const a=rows.find(v=>String(v.id)===String(id));if(!a)return;
         const catalogBook=books.find(b=>(b.titulo||'').trim().toLocaleLowerCase('pt-BR')===(a.livro||'').trim().toLocaleLowerCase('pt-BR'));
         const cover=catalogBook?.capa||'';
-        const words=(a.texto||'').trim().split(/\\s+/).filter(Boolean),pages=[],pageSize=230;
+        const words=(a.texto||'').trim().split(/\s+/).filter(Boolean),pages=[],pageSize=85;
         for(let i=0;i<words.length;i+=pageSize)pages.push(words.slice(i,i+pageSize).join(' '));
         if(!pages.length)pages.push('Esta história ainda não tem texto.');
         let current=0,opened=false,startX=0,startY=0,dragging=false;
